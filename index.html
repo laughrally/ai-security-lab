@@ -173,7 +173,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=35438205bc">
+<link rel="stylesheet" href="/assets/app.css?v=665ad0b6f1">
 </head>
 <body>
 <script>/* ダークモードを本文の描画前に適用する（以前は読み込み後に切り替えて一瞬白く光った。2026-11-22） */try{var _t=localStorage.getItem('theme');if(_t==='dark'||(!_t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.body.classList.add('dark')}catch(e){}</script>
@@ -268,6 +268,8 @@
     <div class="form-title">法人・複数名でのお申し込み</div>
     <div class="form-sub">ご入力いただくと、受講申込確認書（PDF）をご担当者さま宛にお送りします。この時点ではお支払いは発生しません。</div>
     <div class="form-msg" id="corp-msg"></div>
+    <!-- 申し込みのあと、支払いページへのリンクを出す（受付のメッセージのすぐ下） -->
+    <div id="corp-pay" hidden></div>
 
     <div class="form-field">
       <label>会社名・団体名<span>*</span></label>
@@ -303,6 +305,13 @@
       <textarea id="corp-note" rows="3" maxlength="1000" placeholder="例：請求書の宛名・発行時期のご希望、受講開始のご予定など" style="width:100%;padding:10px;border:1px solid var(--border2);border-radius:8px;background:var(--bg2);color:var(--text);font-size:14px;resize:vertical;font-family:inherit"></textarea>
     </div>
 
+    <fieldset class="form-field corp-billing">
+      <legend>お支払いの時期<span>*</span></legend>
+      <label><input type="radio" name="corp-billing" value="now"><span><strong>すぐに支払う</strong>クレジットカードまたは銀行振込。お手続きが済むと、アカウントを発行します</span></label>
+      <label><input type="radio" name="corp-billing" value="later"><span><strong>あとで請求書を受け取る</strong>補助金・助成金の交付決定を待つ場合など。ご連絡をいただいてからお送りします</span></label>
+      <p id="corp-billing-note"></p>
+    </fieldset>
+
     <!-- 自動送信よけ。人間には見えない -->
     <div style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true">
       <label>Website</label>
@@ -326,7 +335,7 @@
     <button class="form-submit" id="corp-submit" onclick="corpSubmit()">この内容で申し込む</button>
     <div class="form-note" style="margin-top:14px">
       送信後、受講申込確認書（PDF）をメールでお送りします。<br>
-      請求書は別途お送りし、ご入金の確認後にアカウントを発行いたします。
+      ご入金の確認後、受講者さまごとにアカウントを発行いたします。
     </div>
   </div>
 </div>
@@ -2277,6 +2286,6 @@
 </footer>
 
 <script src="/assets/vendor/supabase-js-2.112.3.js"></script>
-<script type="module" src="/assets/app.mjs?v=8c7558b739"></script>
+<script type="module" src="/assets/app.mjs?v=0487c6249d"></script>
 </body>
 </html>
