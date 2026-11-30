@@ -9,7 +9,35 @@ function corpMsg(type, text){
   if(!el) return;
   el.className = 'form-msg' + (type ? ' ' + type : '');
   el.textContent = text || '';
-  if(!text) el.style.display = 'none';
+  // 表示するかは CSS（.form-msg.error / .success）に任せる。ここで display を付けると、次に出すメッセージまで隠れる
+  el.style.display = '';
+  // 申し込みボタンは長いフォームの下にあるので、上にあるメッセージが見える位置まで動かす
+  if(text) el.scrollIntoView({ block: 'center' });
+}
+
+// Stripe の請求書ページのURLだけを通す
+function stripeInvoiceUrl(v){
+  try{
+    const u = new URL(String(v || ''));
+    return u.protocol === 'https:' && u.hostname === 'invoice.stripe.com' ? u.href : null;
+  }catch(e){ return null; }
+}
+
+// 申し込みのあと、支払いページへのリンクを出す。リンクが無ければ隠す
+function corpShowPay(url){
+  const box = document.getElementById('corp-pay');
+  if(!box) return false;
+  const safe = stripeInvoiceUrl(url);
+  box.textContent = '';
+  box.hidden = !safe;
+  if(!safe) return false;
+  const p = document.createElement('div');
+  p.textContent = '次のページから、クレジットカードまたは銀行振込でお支払いいただけます。請求書（PDF）も保存できます。同じリンクをメールでもご案内します。';
+  const a = document.createElement('a');
+  a.href = safe; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.textContent = 'お支払いページを開く →';
+  box.append(p, a);
+  return true;
 }
 
 function corpAddRow(name, email){
@@ -57,6 +85,8 @@ function openCorpModal(){
   ov.classList.remove('hidden');
   const wrap = document.getElementById('corp-rows');
   if(wrap && !wrap.children.length){ corpAddRow(); corpAddRow(); corpAddRow(); }
+  const billingNote = document.getElementById('corp-billing-note');
+  if(billingNote) billingNote.textContent = `備考にご記入がある場合や、${COURSE.rules.corpAutoMaxSeats + 1}名以上でお申し込みの場合などは、内容を確認してから請求書をメールでお送りします。`;
   corpMsg('', '');
   corpRecalc();
 }
@@ -74,6 +104,7 @@ async function corpSubmit(){
   const plan         = val('corp-plan');
   const note         = val('corp-note');
   const website      = val('corp-website');
+  const billing      = document.querySelector('input[name="corp-billing"]:checked')?.value || '';
   const isEmail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 
   if(!company)      { corpMsg('error','会社名・団体名をご入力ください。'); return; }
@@ -95,24 +126,31 @@ async function corpSubmit(){
     participants.push({ name:n, email:e });
   }
   if(!participants.length){ corpMsg('error','受講者を1名以上ご入力ください。'); return; }
+  if(!billing){ corpMsg('error','お支払いの時期をお選びください。'); return; }
 
   btn.disabled = true;
   const original = btn.textContent;
   btn.textContent = '送信中…';
   corpMsg('', '');
+  corpShowPay(null);
   try{
     const res = await fetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website }),
+      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website, billing }),
     });
     const data = await res.json().catch(() => ({}));
     if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }
-    corpMsg('success',
-      data.pdfIssued === false
-        ? `お申し込みを受け付けました（申込番号 ${data.appNo}）。受講申込確認書は担当者より改めてお送りします。`
-        : `お申し込みを受け付けました（申込番号 ${data.appNo}）。受講申込確認書を ${contactEmail} 宛にお送りしました。`
-    );
+    const canPay = corpShowPay(data.payUrl);
+    const doc = data.pdfIssued === false
+      ? '受講申込確認書は担当者より改めてお送りします。'
+      : `受講申込確認書を ${contactEmail} 宛にお送りしました。`;
+    const next = canPay ? '続けて、下のボタンからお支払いください。'
+      : billing === 'now' ? '内容を確認のうえ、請求書をメールでお送りします。'
+      : '請求書は、ご希望の時期にお送りします。準備が整いましたらご連絡ください。';
+    corpMsg('success', `お申し込みを受け付けました（申込番号 ${data.appNo}）。${doc}${next}`);
+    // 確認書のメールを送れなかったときは、支払いページのリンクもメールで届かない
+    if(canPay && data.pdfIssued === false) document.querySelector('#corp-pay div').textContent = '次のページから、クレジットカードまたは銀行振込でお支払いいただけます。メールをお送りできなかったため、このページを保存してください。';
     btn.textContent = '受付完了';
   }catch(err){
     corpMsg('error', err.message || 'お申し込みを受け付けられませんでした。時間をおいてお試しください。');

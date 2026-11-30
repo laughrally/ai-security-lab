@@ -46,6 +46,7 @@ const INLINE_ACTIONS = {
   podSpeed,
   podToggle,
   podVol,
+  provisionCorp,
   reloadLesson,
   reopenWork,
   requestCertificate,

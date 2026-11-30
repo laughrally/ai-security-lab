@@ -3,7 +3,7 @@
 // app.mjs を直接直さないこと（check-all.sh が食い違いを止める）。つないだ全体で1つの ES モジュールになる。
 // 冒頭の COURSE ブロックは course.json から書き出す
 // <COURSE:BEGIN> course/course-sync.py が course.json から書き出す。手で直さない
-const COURSE = {"free": ["intro", "lesson1"], "plans": {"basic": 5, "standard": 6, "premium": 7}, "workChapters": {"basic": 0, "standard": 6, "premium": 7}, "prices": {"basic": 9800, "standard": 59800, "premium": 149800}, "rules": {"quizMaxAttempts": 3, "workQuestions": 4, "testQuestions": 5, "testPass": 4, "testMaxAttempts": 3, "examQuestions": 60, "examPass": 48, "examMinutes": 60, "examCooldownHours": 24, "lessonMaxMinutes": 180, "corpMaxSeats": 50}, "chapters": [{"no": 0, "tag": "序章", "name": "なぜ今、AIセキュリティを学ぶ必要があるのか", "color": "var(--red)", "lessons": ["intro"]}, {"no": 1, "tag": "第1章", "name": "AIと情報漏洩の基礎知識", "color": "var(--red)", "lessons": ["lesson1", "lesson2", "lesson3", "lesson4"], "workGoal": "自社のAI利用実態マップ"}, {"no": 2, "tag": "第2章", "name": "ツール別リスクと設定", "color": "var(--amber)", "lessons": ["lesson5", "lesson6", "lesson7", "lesson8"], "workGoal": "入力禁止情報リスト"}, {"no": 3, "tag": "第3章", "name": "法律・著作権・ハルシネーション", "color": "var(--amber)", "lessons": ["lesson9", "lesson10", "lesson11"], "workGoal": "リスク評価シート"}, {"no": 4, "tag": "第4章", "name": "組織・ガイドライン整備", "color": "var(--blue)", "lessons": ["lesson12", "lesson13", "lesson14", "lesson15"], "workGoal": "社内AI利用ガイドライン"}, {"no": 5, "tag": "第5章", "name": "実践：事例研究とツール別ガイド", "color": "var(--blue)", "lessons": ["lesson16", "lesson17", "lesson28", "lesson29", "lesson30", "lesson31", "lesson32"], "workGoal": "AI導入計画メモ"}, {"no": 6, "tag": "第6章", "name": "AI攻撃手口と防衛策・管理者設定", "color": "#0ea5e9", "lessons": ["lesson18", "lesson19", "lesson20", "lesson21", "lesson22", "lesson33", "lesson34"], "badge": "Standard+", "workGoal": "インシデント対応フロー"}, {"no": 7, "tag": "第7章", "name": "AI技術とセキュリティの深層・開発", "color": "#8b5cf6", "lessons": ["lesson23", "lesson24", "lesson25", "lesson26", "lesson27", "lesson35", "lesson36"], "badge": "Premium", "workGoal": "AI活用ロードマップ"}], "titles": {"intro": "序章：なぜ今学ぶか", "lesson1": "入力情報はどこへ行くのか", "lesson2": "学習オフ設定の意味と限界", "lesson3": "シャドーAIとは何か", "lesson4": "クラウドAIとオンプレAIの違い", "lesson5": "ChatGPT各プランの違い", "lesson6": "Claude・Gemini・Copilot比較", "lesson7": "社外秘・個人情報の判断基準", "lesson8": "業種別リスク事例", "lesson9": "AIと個人情報保護法", "lesson10": "著作権侵害になるケース", "lesson11": "ハルシネーションと法的責任", "lesson12": "ガイドライン作成テンプレート", "lesson13": "インシデント初動対応フロー", "lesson14": "中小企業の最低限の体制", "lesson15": "今日からできる10のアクション", "lesson16": "よくある事例集（20事例）", "lesson17": "主要AIツール完全比較", "lesson18": "AIを使ったフィッシング詐欺", "lesson19": "プロンプトインジェクション攻撃", "lesson20": "ディープフェイクと音声詐欺", "lesson21": "AIエージェント・自動化ツールのリスク", "lesson22": "インシデント対応ロールプレイ", "lesson23": "LLMの仕組み入門", "lesson24": "プロンプトエンジニアリング基礎", "lesson25": "RAG・ファインチューニングのリスク", "lesson26": "業種別AIロードマップ", "lesson27": "MCPとAIエージェント最前線", "lesson28": "ChatGPTを安全に使う", "lesson29": "GeminiとGoogle Workspace", "lesson30": "CopilotとMicrosoft 365", "lesson31": "Claudeを安全に使う", "lesson32": "MetaのMuseとSNSのAI", "lesson33": "AIブラウザとエージェント機能", "lesson34": "管理者のための設定集", "lesson35": "Claude Codeを安全に使う", "lesson36": "AIコーディングと秘密情報"}};
+const COURSE = {"free": ["intro", "lesson1"], "plans": {"basic": 5, "standard": 6, "premium": 7}, "workChapters": {"basic": 0, "standard": 6, "premium": 7}, "prices": {"basic": 9800, "standard": 59800, "premium": 149800}, "rules": {"quizMaxAttempts": 3, "workQuestions": 4, "testQuestions": 5, "testPass": 4, "testMaxAttempts": 3, "examQuestions": 60, "examPass": 48, "examMinutes": 60, "examCooldownHours": 24, "lessonMaxMinutes": 180, "corpMaxSeats": 50, "corpAutoMaxSeats": 9}, "chapters": [{"no": 0, "tag": "序章", "name": "なぜ今、AIセキュリティを学ぶ必要があるのか", "color": "var(--red)", "lessons": ["intro"]}, {"no": 1, "tag": "第1章", "name": "AIと情報漏洩の基礎知識", "color": "var(--red)", "lessons": ["lesson1", "lesson2", "lesson3", "lesson4"], "workGoal": "自社のAI利用実態マップ"}, {"no": 2, "tag": "第2章", "name": "ツール別リスクと設定", "color": "var(--amber)", "lessons": ["lesson5", "lesson6", "lesson7", "lesson8"], "workGoal": "入力禁止情報リスト"}, {"no": 3, "tag": "第3章", "name": "法律・著作権・ハルシネーション", "color": "var(--amber)", "lessons": ["lesson9", "lesson10", "lesson11"], "workGoal": "リスク評価シート"}, {"no": 4, "tag": "第4章", "name": "組織・ガイドライン整備", "color": "var(--blue)", "lessons": ["lesson12", "lesson13", "lesson14", "lesson15"], "workGoal": "社内AI利用ガイドライン"}, {"no": 5, "tag": "第5章", "name": "実践：事例研究とツール別ガイド", "color": "var(--blue)", "lessons": ["lesson16", "lesson17", "lesson28", "lesson29", "lesson30", "lesson31", "lesson32"], "workGoal": "AI導入計画メモ"}, {"no": 6, "tag": "第6章", "name": "AI攻撃手口と防衛策・管理者設定", "color": "#0ea5e9", "lessons": ["lesson18", "lesson19", "lesson20", "lesson21", "lesson22", "lesson33", "lesson34"], "badge": "Standard+", "workGoal": "インシデント対応フロー"}, {"no": 7, "tag": "第7章", "name": "AI技術とセキュリティの深層・開発", "color": "#8b5cf6", "lessons": ["lesson23", "lesson24", "lesson25", "lesson26", "lesson27", "lesson35", "lesson36"], "badge": "Premium", "workGoal": "AI活用ロードマップ"}], "titles": {"intro": "序章：なぜ今学ぶか", "lesson1": "入力情報はどこへ行くのか", "lesson2": "学習オフ設定の意味と限界", "lesson3": "シャドーAIとは何か", "lesson4": "クラウドAIとオンプレAIの違い", "lesson5": "ChatGPT各プランの違い", "lesson6": "Claude・Gemini・Copilot比較", "lesson7": "社外秘・個人情報の判断基準", "lesson8": "業種別リスク事例", "lesson9": "AIと個人情報保護法", "lesson10": "著作権侵害になるケース", "lesson11": "ハルシネーションと法的責任", "lesson12": "ガイドライン作成テンプレート", "lesson13": "インシデント初動対応フロー", "lesson14": "中小企業の最低限の体制", "lesson15": "今日からできる10のアクション", "lesson16": "よくある事例集（20事例）", "lesson17": "主要AIツール完全比較", "lesson18": "AIを使ったフィッシング詐欺", "lesson19": "プロンプトインジェクション攻撃", "lesson20": "ディープフェイクと音声詐欺", "lesson21": "AIエージェント・自動化ツールのリスク", "lesson22": "インシデント対応ロールプレイ", "lesson23": "LLMの仕組み入門", "lesson24": "プロンプトエンジニアリング基礎", "lesson25": "RAG・ファインチューニングのリスク", "lesson26": "業種別AIロードマップ", "lesson27": "MCPとAIエージェント最前線", "lesson28": "ChatGPTを安全に使う", "lesson29": "GeminiとGoogle Workspace", "lesson30": "CopilotとMicrosoft 365", "lesson31": "Claudeを安全に使う", "lesson32": "MetaのMuseとSNSのAI", "lesson33": "AIブラウザとエージェント機能", "lesson34": "管理者のための設定集", "lesson35": "Claude Codeを安全に使う", "lesson36": "AIコーディングと秘密情報"}};
 const FREE_TABS = COURSE.free;
 // 受講順の内部ID（序章を除く）。内部IDは追加順なので番号順ではない。表示番号はこの並び順
 const ALL_LESSONS_LIST = COURSE.chapters.filter(c => c.no >= 1).flatMap(c => c.lessons);
@@ -4049,7 +4049,35 @@ function corpMsg(type, text){
   if(!el) return;
   el.className = 'form-msg' + (type ? ' ' + type : '');
   el.textContent = text || '';
-  if(!text) el.style.display = 'none';
+  // 表示するかは CSS（.form-msg.error / .success）に任せる。ここで display を付けると、次に出すメッセージまで隠れる
+  el.style.display = '';
+  // 申し込みボタンは長いフォームの下にあるので、上にあるメッセージが見える位置まで動かす
+  if(text) el.scrollIntoView({ block: 'center' });
+}
+
+// Stripe の請求書ページのURLだけを通す
+function stripeInvoiceUrl(v){
+  try{
+    const u = new URL(String(v || ''));
+    return u.protocol === 'https:' && u.hostname === 'invoice.stripe.com' ? u.href : null;
+  }catch(e){ return null; }
+}
+
+// 申し込みのあと、支払いページへのリンクを出す。リンクが無ければ隠す
+function corpShowPay(url){
+  const box = document.getElementById('corp-pay');
+  if(!box) return false;
+  const safe = stripeInvoiceUrl(url);
+  box.textContent = '';
+  box.hidden = !safe;
+  if(!safe) return false;
+  const p = document.createElement('div');
+  p.textContent = '次のページから、クレジットカードまたは銀行振込でお支払いいただけます。請求書（PDF）も保存できます。同じリンクをメールでもご案内します。';
+  const a = document.createElement('a');
+  a.href = safe; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.textContent = 'お支払いページを開く →';
+  box.append(p, a);
+  return true;
 }
 
 function corpAddRow(name, email){
@@ -4097,6 +4125,8 @@ function openCorpModal(){
   ov.classList.remove('hidden');
   const wrap = document.getElementById('corp-rows');
   if(wrap && !wrap.children.length){ corpAddRow(); corpAddRow(); corpAddRow(); }
+  const billingNote = document.getElementById('corp-billing-note');
+  if(billingNote) billingNote.textContent = `備考にご記入がある場合や、${COURSE.rules.corpAutoMaxSeats + 1}名以上でお申し込みの場合などは、内容を確認してから請求書をメールでお送りします。`;
   corpMsg('', '');
   corpRecalc();
 }
@@ -4114,6 +4144,7 @@ async function corpSubmit(){
   const plan         = val('corp-plan');
   const note         = val('corp-note');
   const website      = val('corp-website');
+  const billing      = document.querySelector('input[name="corp-billing"]:checked')?.value || '';
   const isEmail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 
   if(!company)      { corpMsg('error','会社名・団体名をご入力ください。'); return; }
@@ -4135,24 +4166,31 @@ async function corpSubmit(){
     participants.push({ name:n, email:e });
   }
   if(!participants.length){ corpMsg('error','受講者を1名以上ご入力ください。'); return; }
+  if(!billing){ corpMsg('error','お支払いの時期をお選びください。'); return; }
 
   btn.disabled = true;
   const original = btn.textContent;
   btn.textContent = '送信中…';
   corpMsg('', '');
+  corpShowPay(null);
   try{
     const res = await fetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website }),
+      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website, billing }),
     });
     const data = await res.json().catch(() => ({}));
     if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }
-    corpMsg('success',
-      data.pdfIssued === false
-        ? `お申し込みを受け付けました（申込番号 ${data.appNo}）。受講申込確認書は担当者より改めてお送りします。`
-        : `お申し込みを受け付けました（申込番号 ${data.appNo}）。受講申込確認書を ${contactEmail} 宛にお送りしました。`
-    );
+    const canPay = corpShowPay(data.payUrl);
+    const doc = data.pdfIssued === false
+      ? '受講申込確認書は担当者より改めてお送りします。'
+      : `受講申込確認書を ${contactEmail} 宛にお送りしました。`;
+    const next = canPay ? '続けて、下のボタンからお支払いください。'
+      : billing === 'now' ? '内容を確認のうえ、請求書をメールでお送りします。'
+      : '請求書は、ご希望の時期にお送りします。準備が整いましたらご連絡ください。';
+    corpMsg('success', `お申し込みを受け付けました（申込番号 ${data.appNo}）。${doc}${next}`);
+    // 確認書のメールを送れなかったときは、支払いページのリンクもメールで届かない
+    if(canPay && data.pdfIssued === false) document.querySelector('#corp-pay div').textContent = '次のページから、クレジットカードまたは銀行振込でお支払いいただけます。メールをお送りできなかったため、このページを保存してください。';
     btn.textContent = '受付完了';
   }catch(err){
     corpMsg('error', err.message || 'お申し込みを受け付けられませんでした。時間をおいてお試しください。');
@@ -4177,6 +4215,13 @@ const CORP_STATUS_JA = {
   cancelled:   'キャンセル',
 };
 
+// お支払いの時期（申込フォームの選択。auto は請求書を自動で確定した申込）
+const CORP_BILLING_JA = {
+  now:   'すぐに支払う',
+  later: 'あとで請求書を受け取る（お客さまの連絡を待つ）',
+  auto:  'すぐに支払う（支払いページを自動で案内済み）',
+};
+
 function corpAdminMsg(type, text){
   const el = document.getElementById('corp-admin-msg');
   if(!el) return;
@@ -4198,8 +4243,11 @@ async function loadCorpApplications(){
     list.innerHTML = rows.map(r => {
       const people = (r.participants || []).map(p => `${escHtml(p.name)}（${escHtml(p.email)}）`).join('<br>');
       const sent = !!r.invoice_sent_at;
+      // 請求済み・入金済みなのに発行が終わっていない申込は、入金を確かめてから発行し直せる
+      const retry = r.status === 'invoiced' || r.status === 'paid'
+        ? `<br><button onclick="provisionCorp('${escHtml(r.app_no)}', this)" style="margin-top:10px;background:transparent;color:var(--text2);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:12px;cursor:pointer">入金を確かめて発行する</button>` : '';
       const action = sent
-        ? `<span style="color:var(--green);font-weight:600">送信済み</span>${r.invoice_url ? `<br><a href="${escHtml(r.invoice_url)}" target="_blank" rel="noopener" style="font-size:12px">請求書を開く</a>` : ''}`
+        ? `<span style="color:var(--green);font-weight:600">${r.billing === 'auto' ? '自動で発行済み' : '送信済み'}</span>${r.invoice_url ? `<br><a href="${escHtml(r.invoice_url)}" target="_blank" rel="noopener" style="font-size:12px">請求書を開く</a>` : ''}`
         : `<button onclick="sendCorpInvoice('${escHtml(r.app_no)}', this)" style="background:var(--red-s);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">請求書を送る</button>`;
       return `<div style="border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;background:var(--bg2)">
         <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start">
@@ -4211,11 +4259,12 @@ async function loadCorpApplications(){
             <div style="line-height:1.9">
               ご担当者：${escHtml(r.contact_name)}（${escHtml(r.contact_email)}）<br>
               ${escHtml((CORP_PLANS[r.plan] || {}).label || r.plan)}　${r.seats}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
+              ${CORP_BILLING_JA[r.billing] ? `お支払い：${escHtml(CORP_BILLING_JA[r.billing])}<br>` : ''}
               <span style="color:var(--text4)">受講者</span><br>${people}
               ${r.note ? `<br><span style="color:var(--text4)">備考</span><br>${escHtml(r.note)}` : ''}
             </div>
           </div>
-          <div style="text-align:right">${action}</div>
+          <div style="text-align:right">${action}${retry}</div>
         </div>
       </div>`;
     }).join('');
@@ -4230,7 +4279,8 @@ async function loadCorpApplications(){
 async function sendCorpInvoice(appNo, btn){
   const row = (await apiFetch('/api/admin/applications', { method: 'GET' })).rows.find(r => r.app_no === appNo);
   const to = row ? row.contact_email : '';
-  if(!confirm(`${appNo} の請求書を確定して送信します。\n\n宛先：${to}\n金額：¥${Number(row?.total_price||0).toLocaleString('ja-JP')}（税込）\n\n送信後は取り消せません。よろしいですか？`)) return;
+  const wait = row?.billing === 'later' ? '⚠️ このお客さまは「あとで請求書を受け取る」を選んでいます。連絡が来ていることを確かめてください。\n\n' : '';
+  if(!confirm(`${wait}${appNo} の請求書を確定して送信します。\n\n宛先：${to}\n金額：¥${Number(row?.total_price||0).toLocaleString('ja-JP')}（税込）\n\n送信後は取り消せません。よろしいですか？`)) return;
   if(btn){ btn.disabled = true; btn.textContent = '送信中…'; }
   corpAdminMsg('', '');
   try{
@@ -4248,7 +4298,20 @@ async function sendCorpInvoice(appNo, btn){
   }
 }
 
-
+// Stripe で入金を確かめて、アカウントの発行をやり直す（入金されていなければ発行されない）
+async function provisionCorp(appNo, btn){
+  if(!confirm(`${appNo} の入金を Stripe で確かめて、アカウントを発行します。\n\n発行が済んだ受講者には、メールは送り直されません。\n入金の直後は自動で発行中のことがあるので、数分待ってから押してください。`)) return;
+  if(btn){ btn.disabled = true; btn.textContent = '確認中…'; }
+  corpAdminMsg('', '');
+  try{
+    const d = await apiFetch('/api/admin/corporate/provision', { method: 'POST', body: JSON.stringify({ appNo }) });
+    await loadCorpApplications();
+    corpAdminMsg('success', `${appNo} のアカウント（${d.seats}名分）を発行しました。`);
+  }catch(e){
+    corpAdminMsg('error', '発行できませんでした。' + (e.message ? `（${e.message}）` : ''));
+    if(btn){ btn.disabled = false; btn.textContent = '入金を確かめて発行する'; }
+  }
+}
 /* ===== 読みやすさ：文字の大きさ・レッスン内の目次・読んだ位置（2026-11-23） =====
    - 文字の大きさ（小・中・大）を上部のボタンで切り替える。端末ごとに覚える
    - 見出しが2つ以上あるレッスンは、目次を出す（広い画面は右の欄、狭い画面は本文の前に畳んで）
@@ -4656,6 +4719,7 @@ const INLINE_ACTIONS = {
   podSpeed,
   podToggle,
   podVol,
+  provisionCorp,
   reloadLesson,
   reopenWork,
   requestCertificate,

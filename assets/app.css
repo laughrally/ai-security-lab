@@ -1520,3 +1520,21 @@ footer a, .nright a, .fnav a{padding-block:4px;display:inline-block}
 .gl-lesson:hover{border-color:var(--text3);color:var(--text)}
 .gl-lesson.is-locked{cursor:default;color:var(--text4)}
 .gl-empty{color:var(--text3);margin-top:24px}
+
+/* =====================================================================
+   法人申込：お支払いの時期と、申し込み後の支払いページへのリンク（assets/src/17-corporate-apply）
+   ===================================================================== */
+.corp-billing{border:0;padding:0;min-width:0}
+.corp-billing legend{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;padding:0}
+.corp-billing legend span{color:var(--red);margin-left:3px}
+.corp-billing label{display:flex;gap:10px;align-items:flex-start;padding:12px;margin-bottom:8px;border:1px solid var(--border2);border-radius:8px;background:var(--bg2);cursor:pointer;font-weight:400}
+.corp-billing label:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.corp-billing label:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.corp-billing input[type="radio"]{width:18px;height:18px;margin:2px 0 0;flex:none;padding:0}
+.corp-billing label > span{color:var(--text3);font-size:12px;line-height:1.7;margin:0}
+.corp-billing strong{display:block;color:var(--text);font-size:14px}
+.corp-billing p{margin:0;font-size:11px;line-height:1.8;color:var(--text4)}
+#corp-pay{margin-bottom:20px;padding:16px;border:1px solid var(--border2);border-radius:10px;background:var(--bg2);color:var(--text2);font-size:13px;line-height:1.8}
+#corp-pay[hidden]{display:none}
+#corp-pay a{display:block;margin-top:10px;padding:13px;border-radius:8px;background:var(--red-s);color:#fff;text-align:center;text-decoration:none;font-size:14px;font-weight:700}
+#corp-pay a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
