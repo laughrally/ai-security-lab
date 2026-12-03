@@ -240,8 +240,8 @@
       <table style="width:100%;border-collapse:collapse">
         <tr><td style="padding:3px 0;color:var(--text3);white-space:nowrap;width:90px">商品</td><td id="legal-plan-name" style="padding:3px 0;font-weight:600;color:var(--text)">—</td></tr>
         <tr><td style="padding:3px 0;color:var(--text3)">金額</td><td id="legal-plan-price" style="padding:3px 0;font-weight:600;color:var(--text)">—</td></tr>
-        <tr><td style="padding:3px 0;color:var(--text3)">支払方法</td><td style="padding:3px 0">クレジットカード（即時決済）</td></tr>
-        <tr><td style="padding:3px 0;color:var(--text3)">提供時期</td><td style="padding:3px 0">決済完了後、パスワード設定メールを送信（通常数分以内）。設定完了後すぐご利用いただけます</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text3)">支払方法</td><td style="padding:3px 0">クレジットカード（1回払い・即時決済）または銀行振込。決済画面（Stripe）でお選びいただけます</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text3)">提供時期</td><td style="padding:3px 0">クレジットカードは決済の完了後、銀行振込はご入金の確認後に、パスワード設定メールを送信（通常数分以内）。設定完了後すぐご利用いただけます</td></tr>
         <tr><td style="padding:3px 0;color:var(--text3)">返金・解除</td><td style="padding:3px 0">デジタルコンテンツのため原則返金不可。サービスに重大な瑕疵がある場合を除く。</td></tr>
         <tr><td style="padding:3px 0;color:var(--text3)">販売事業者</td><td style="padding:3px 0">合同会社LaughRally（<a href="/tokusho.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">特定商取引法に基づく表記</a>）</td></tr>
       </table>
@@ -254,8 +254,8 @@
 
     <button class="form-submit" id="form-submit-btn" onclick="submitForm()" disabled style="opacity:0.5;cursor:not-allowed">決済画面へ進む →</button>
     <div class="form-note">
-      クレジットカード決済（Stripe）で安全にお支払いいただけます。<br>
-      決済完了後、ご登録のメールアドレスにパスワード設定用のリンクをお送りします。
+      決済画面（Stripe）で、クレジットカードまたは銀行振込をお選びいただけます。<br>
+      決済の完了（銀行振込はご入金の確認）後、ご登録のメールアドレスにパスワード設定用のリンクをお送りします。
     </div>
   </div>
 </div>
@@ -2117,7 +2117,8 @@
       <details class="faq">
         <summary>支払方法と、見積書・請求書・領収書の発行について</summary>
         <div class="faqa">
-          <p>クレジットカード（1回払い）と銀行振込に対応しています。いずれも法人名義でのお支払いが可能です。銀行振込の場合、お申し込み時に振込先が表示され、入金確認をもって決済完了となります。</p>
+          <p>個人のお申し込みは、決済画面（Stripe）でクレジットカード（1回払い）または銀行振込をお選びいただけます。銀行振込の場合は、決済画面に表示される振込先にお振り込みいただき、ご入金の確認をもって決済完了となります。</p>
+          <p>法人一括申込は、Stripe で発行する請求書でお支払いいただきます（支払期限は発行から14日）。いずれも法人名義でのお支払いが可能です。</p>
           <p>法人名を宛名とした<strong>見積書・請求書・領収書</strong>を発行できます。お申し込み前のお見積りも承ります。必要な場合は <a href="mailto:info@laughrally.tech">info@laughrally.tech</a> までご連絡ください。</p>
           <p class="faq-note">※当社は消費税の免税事業者です。適格請求書（インボイス）の発行はできません。発行する請求書・領収書は税込の総額表示となります。</p>
         </div>
