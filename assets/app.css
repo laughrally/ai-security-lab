@@ -1520,3 +1520,41 @@ footer a, .nright a, .fnav a{padding-block:4px;display:inline-block}
 .gl-lesson:hover{border-color:var(--text3);color:var(--text)}
 .gl-lesson.is-locked{cursor:default;color:var(--text4)}
 .gl-empty{color:var(--text3);margin-top:24px}
+
+/* =====================================================================
+   LP（最初のページ）のスマホでの読みやすさ（2026-12-04）
+   色とフォントは変えず、文字の大きさ・字間・行間・余白・並べ方だけを整える。
+   見出しが20px前後で字間を詰めていたため、圧縮されて見えていた
+   ===================================================================== */
+@media (max-width:600px){
+  /* 見出し：字間を詰めず、行間をとる。言葉の途中で折り返さない（対応しているブラウザだけ） */
+  .htitle{font-size:clamp(26px,7.2vw,31px);line-height:1.45;letter-spacing:.02em;margin-bottom:20px}
+  .stit{font-size:clamp(21px,5.8vw,24px);line-height:1.5;letter-spacing:.01em}
+  .htitle,.stit,.pttl,.cname,.lname{word-break:auto-phrase;text-wrap:balance}
+  .hdesc,.sdesc,.ptxt{word-break:auto-phrase;text-wrap:pretty}
+  .hdesc{font-size:15px;line-height:1.95}
+  /* 料金の目安：3つを横に詰めず、1行に1プラン */
+  .hprice{display:grid;grid-template-columns:1fr;gap:8px}
+  .hprice a{flex-direction:row;align-items:baseline;gap:10px;padding:12px 14px;font-size:15px}
+  .hprice a b{font-size:13px;min-width:74px}
+  .hprice a span{margin-left:auto;font-size:12.5px;text-align:right}
+  /* 数字の3枚：1枚ずつを低くして、最初の画面に詰め込まない */
+  .hright{gap:8px}
+  .hsc{padding:12px 16px;gap:14px;border-radius:12px}
+  .hscicon{width:38px;height:38px;font-size:18px;border-radius:10px}
+  .hscn{font-size:24px}
+  .hscl{font-size:13px;line-height:1.6}
+  /* 「心当たり」のカード：説明を番号の下から始めて、横幅を使う */
+  .pcard{padding:22px 18px 20px}
+  .pttl{font-size:15px;line-height:1.6}
+  .ptxt{padding-left:0;font-size:14px;line-height:1.85}
+  /* カリキュラム：章の番号を題名の上に置き、題名に横幅を渡す */
+  .chd{display:grid;grid-template-columns:1fr auto auto;column-gap:10px;row-gap:2px;padding:16px}
+  .ctag{grid-column:1/-1;min-width:0}
+  .cname{font-size:15px;line-height:1.55}
+  .lrow{gap:10px;padding:12px 16px}
+  .ln{min-width:22px}
+  .lname{font-size:14px;line-height:1.6}
+  /* 料金表の項目 */
+  .pcf li{font-size:14px;line-height:1.65}
+}
