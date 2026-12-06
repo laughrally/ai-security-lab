@@ -313,7 +313,7 @@ function goChapterTest(ch){
 // 受講実績の要約（修了条件・章ごとの提出／合格）をサーバーから取り直し、画面に反映する。
 // ログイン時の1回だけだと、その場でワーク提出・テスト合格・試験合格をしても修了証の申請ボタンが押せなかった
 async function refreshRecords(){
-  if(!currentUser || !(currentUserPlan === 'standard' || currentUserPlan === 'premium')) return;
+  if(!currentUser || !hasAdminFeatures()) return;
   try {
     const r = await apiFetch('/api/records', { method: 'GET' });
     const sm = r && r.summary;
@@ -370,7 +370,7 @@ function tabDenyReason(name){
   const paid = plan === 'basic' || plan === 'standard' || plan === 'premium';
   if(name === 'records' || name === 'glossary') return null;
   if(name === 'exam') return plan === 'premium' ? null : { msg: '認定試験は Premium プランで受験できます。', upgrade: true };
-  if(name === 'certificate') return (plan === 'standard' || plan === 'premium') ? null : { msg: '修了証は Standard 以上のプランで発行できます。', upgrade: true };
+  if(name === 'certificate') return hasAdminFeatures() ? null : { msg: plan === 'basic' ? '修了証は、受講管理オプションを付けると Basic でも発行できます（Standard 以上には含まれています）。' : '修了証は Standard 以上のプラン、または Basic＋受講管理オプションで発行できます。', upgrade: true };
   if(!paid) return { msg: '序章と L01 は無料でお読みいただけます。L02 以降はご購入後に受講できます。', upgrade: true };
   if(PREMIUM_TABS.includes(name) && plan !== 'premium') return { msg: 'このレッスンは Premium プランで受講できます。', upgrade: true };
   if(STANDARD_TABS.includes(name) && plan === 'basic') return { msg: 'このレッスンは Standard 以上のプランで受講できます。', upgrade: true };
@@ -398,7 +398,12 @@ function showPlans(reason){
   const rows = order.filter((p, i) => i > cur).map(p => `<div class="pp-row">
       <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">${yen(COURSE.prices[p])}（税込）</span></div>
       <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT[p])}<br>標準学習時間 ${escHtml(PLAN_HOURS[p])}${p === 'basic' ? '' : '・修了証あり'}</div></div>
-      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openFormModal('${FORM_PLAN_NAME[p]}')">申し込む</button></div>`).join('');
+      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openFormModal('${FORM_PLAN_NAME[p]}')">申し込む</button></div>`).join('')
+    // Basic をご契約中で、受講管理オプションをまだ付けていない方には、オプションの追加も出す
+    + (currentUserPlan === 'basic' && !currentAdminOption && ADMIN_OPTION_ON_SALE ? `<div class="pp-row">
+      <div class="pp-info"><div class="pp-name">受講管理オプション<span class="pp-price">${yen(ADMIN_OPTION.price)}（税込）</span></div>
+      <div class="pp-desc">いまの Basic に追加すると、全${PLAN_LESSON_COUNT.basic}レッスンの受講後に修了証PDFを発行できます（受講範囲は変わりません）</div></div>
+      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openAdminOptionForm()">追加する</button></div>` : '');
   const ov = document.createElement('div');
   ov.id = 'plan-pick-overlay';
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'pp-title');

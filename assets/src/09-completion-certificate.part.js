@@ -69,8 +69,8 @@ function nextStep(){
     if(!(_testResultCh[c] && _testResultCh[c].passed) && !(sm.testPassedList || []).includes(c)) return mk(`第${c}章の確認テスト`, `goChapterTest(${c})`, () => goChapterTest(c));
   }
   if(currentUserPlan === 'premium' && !(sm.examPassed || currentExamPassed)) return mk('認定試験', `switchTab('exam')`, () => window.switchTab('exam'));
+  if(hasAdminFeatures()) return mk('修了証の申請', `switchTab('certificate')`, () => window.switchTab('certificate'));
   if(currentUserPlan === 'basic') return mk('受講実績レポート（Basic の全レッスンを受講済み）', `switchTab('records')`, () => window.switchTab('records'));
-  if(currentUserPlan === 'standard' || currentUserPlan === 'premium') return mk('修了証の申請', `switchTab('certificate')`, () => window.switchTab('certificate'));
   return null;
 }
 window.nextStep = nextStep;
@@ -122,8 +122,8 @@ function updateCompletionUI(){
   if(examBadge) examBadge.textContent = plan === 'premium' ? '✅ ご契約のプランで受験できます' : '🔒 Premiumプラン限定';
   if(progFill) progFill.style.width = pct + '%';
 
-  // 修了証は Standard・Premium だけ
-  if(plan !== 'standard' && plan !== 'premium'){
+  // 修了証は Standard・Premium と、Basic＋受講管理オプション
+  if(!hasAdminFeatures()){
     if(notice) notice.style.display = 'none';
     if(submitBtn){ submitBtn.disabled = true; submitBtn.style.opacity = '.4'; }
     return;

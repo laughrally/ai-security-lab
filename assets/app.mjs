@@ -3,7 +3,7 @@
 // app.mjs を直接直さないこと（check-all.sh が食い違いを止める）。つないだ全体で1つの ES モジュールになる。
 // 冒頭の COURSE ブロックは course.json から書き出す
 // <COURSE:BEGIN> course/course-sync.py が course.json から書き出す。手で直さない
-const COURSE = {"free": ["intro", "lesson1"], "plans": {"basic": 5, "standard": 6, "premium": 7}, "workChapters": {"basic": 0, "standard": 6, "premium": 7}, "prices": {"basic": 9800, "standard": 59800, "premium": 149800}, "rules": {"quizMaxAttempts": 3, "workQuestions": 4, "testQuestions": 5, "testPass": 4, "testMaxAttempts": 3, "examQuestions": 60, "examPass": 48, "examMinutes": 60, "examCooldownHours": 24, "lessonMaxMinutes": 180, "corpMaxSeats": 50, "corpAutoMaxSeats": 9}, "chapters": [{"no": 0, "tag": "序章", "name": "なぜ今、AIセキュリティを学ぶ必要があるのか", "color": "var(--red)", "lessons": ["intro"]}, {"no": 1, "tag": "第1章", "name": "AIと情報漏洩の基礎知識", "color": "var(--red)", "lessons": ["lesson1", "lesson2", "lesson3", "lesson4"], "workGoal": "自社のAI利用実態マップ"}, {"no": 2, "tag": "第2章", "name": "ツール別リスクと設定", "color": "var(--amber)", "lessons": ["lesson5", "lesson6", "lesson7", "lesson8"], "workGoal": "入力禁止情報リスト"}, {"no": 3, "tag": "第3章", "name": "法律・著作権・ハルシネーション", "color": "var(--amber)", "lessons": ["lesson9", "lesson10", "lesson11"], "workGoal": "リスク評価シート"}, {"no": 4, "tag": "第4章", "name": "組織・ガイドライン整備", "color": "var(--blue)", "lessons": ["lesson12", "lesson13", "lesson14", "lesson15"], "workGoal": "社内AI利用ガイドライン"}, {"no": 5, "tag": "第5章", "name": "実践：事例研究とツール別ガイド", "color": "var(--blue)", "lessons": ["lesson16", "lesson17", "lesson28", "lesson29", "lesson30", "lesson31", "lesson32"], "workGoal": "AI導入計画メモ"}, {"no": 6, "tag": "第6章", "name": "AI攻撃手口と防衛策・管理者設定", "color": "#0ea5e9", "lessons": ["lesson18", "lesson19", "lesson20", "lesson21", "lesson22", "lesson33", "lesson34"], "badge": "Standard+", "workGoal": "インシデント対応フロー"}, {"no": 7, "tag": "第7章", "name": "AI技術とセキュリティの深層・開発", "color": "#8b5cf6", "lessons": ["lesson23", "lesson24", "lesson25", "lesson26", "lesson27", "lesson35", "lesson36"], "badge": "Premium", "workGoal": "AI活用ロードマップ"}], "titles": {"intro": "序章：なぜ今学ぶか", "lesson1": "入力情報はどこへ行くのか", "lesson2": "学習オフ設定の意味と限界", "lesson3": "シャドーAIとは何か", "lesson4": "クラウドAIとオンプレAIの違い", "lesson5": "ChatGPT各プランの違い", "lesson6": "Claude・Gemini・Copilot比較", "lesson7": "社外秘・個人情報の判断基準", "lesson8": "業種別リスク事例", "lesson9": "AIと個人情報保護法", "lesson10": "著作権侵害になるケース", "lesson11": "ハルシネーションと法的責任", "lesson12": "ガイドライン作成テンプレート", "lesson13": "インシデント初動対応フロー", "lesson14": "中小企業の最低限の体制", "lesson15": "今日からできる10のアクション", "lesson16": "よくある事例集（20事例）", "lesson17": "主要AIツール完全比較", "lesson18": "AIを使ったフィッシング詐欺", "lesson19": "プロンプトインジェクション攻撃", "lesson20": "ディープフェイクと音声詐欺", "lesson21": "AIエージェント・自動化ツールのリスク", "lesson22": "インシデント対応ロールプレイ", "lesson23": "LLMの仕組み入門", "lesson24": "プロンプトエンジニアリング基礎", "lesson25": "RAG・ファインチューニングのリスク", "lesson26": "業種別AIロードマップ", "lesson27": "MCPとAIエージェント最前線", "lesson28": "ChatGPTを安全に使う", "lesson29": "GeminiとGoogle Workspace", "lesson30": "CopilotとMicrosoft 365", "lesson31": "Claudeを安全に使う", "lesson32": "MetaのMuseとSNSのAI", "lesson33": "AIブラウザとエージェント機能", "lesson34": "管理者のための設定集", "lesson35": "Claude Codeを安全に使う", "lesson36": "AIコーディングと秘密情報"}};
+const COURSE = {"free": ["intro", "lesson1"], "plans": {"basic": 5, "standard": 6, "premium": 7}, "workChapters": {"basic": 0, "standard": 6, "premium": 7}, "prices": {"basic": 9800, "standard": 59800, "premium": 149800}, "rules": {"quizMaxAttempts": 3, "workQuestions": 4, "testQuestions": 5, "testPass": 4, "testMaxAttempts": 3, "examQuestions": 60, "examPass": 48, "examMinutes": 60, "examCooldownHours": 24, "lessonMaxMinutes": 180, "corpMaxSeats": 50, "corpAutoMaxSeats": 9}, "chapters": [{"no": 0, "tag": "序章", "name": "なぜ今、AIセキュリティを学ぶ必要があるのか", "color": "var(--red)", "lessons": ["intro"]}, {"no": 1, "tag": "第1章", "name": "AIと情報漏洩の基礎知識", "color": "var(--red)", "lessons": ["lesson1", "lesson2", "lesson3", "lesson4"], "workGoal": "自社のAI利用実態マップ"}, {"no": 2, "tag": "第2章", "name": "ツール別リスクと設定", "color": "var(--amber)", "lessons": ["lesson5", "lesson6", "lesson7", "lesson8"], "workGoal": "入力禁止情報リスト"}, {"no": 3, "tag": "第3章", "name": "法律・著作権・ハルシネーション", "color": "var(--amber)", "lessons": ["lesson9", "lesson10", "lesson11"], "workGoal": "リスク評価シート"}, {"no": 4, "tag": "第4章", "name": "組織・ガイドライン整備", "color": "var(--blue)", "lessons": ["lesson12", "lesson13", "lesson14", "lesson15"], "workGoal": "社内AI利用ガイドライン"}, {"no": 5, "tag": "第5章", "name": "実践：事例研究とツール別ガイド", "color": "var(--blue)", "lessons": ["lesson16", "lesson17", "lesson28", "lesson29", "lesson30", "lesson31", "lesson32"], "workGoal": "AI導入計画メモ"}, {"no": 6, "tag": "第6章", "name": "AI攻撃手口と防衛策・管理者設定", "color": "#0ea5e9", "lessons": ["lesson18", "lesson19", "lesson20", "lesson21", "lesson22", "lesson33", "lesson34"], "badge": "Standard+", "workGoal": "インシデント対応フロー"}, {"no": 7, "tag": "第7章", "name": "AI技術とセキュリティの深層・開発", "color": "#8b5cf6", "lessons": ["lesson23", "lesson24", "lesson25", "lesson26", "lesson27", "lesson35", "lesson36"], "badge": "Premium", "workGoal": "AI活用ロードマップ"}], "titles": {"intro": "序章：なぜ今学ぶか", "lesson1": "入力情報はどこへ行くのか", "lesson2": "学習オフ設定の意味と限界", "lesson3": "シャドーAIとは何か", "lesson4": "クラウドAIとオンプレAIの違い", "lesson5": "ChatGPT各プランの違い", "lesson6": "Claude・Gemini・Copilot比較", "lesson7": "社外秘・個人情報の判断基準", "lesson8": "業種別リスク事例", "lesson9": "AIと個人情報保護法", "lesson10": "著作権侵害になるケース", "lesson11": "ハルシネーションと法的責任", "lesson12": "ガイドライン作成テンプレート", "lesson13": "インシデント初動対応フロー", "lesson14": "中小企業の最低限の体制", "lesson15": "今日からできる10のアクション", "lesson16": "よくある事例集（20事例）", "lesson17": "主要AIツール完全比較", "lesson18": "AIを使ったフィッシング詐欺", "lesson19": "プロンプトインジェクション攻撃", "lesson20": "ディープフェイクと音声詐欺", "lesson21": "AIエージェント・自動化ツールのリスク", "lesson22": "インシデント対応ロールプレイ", "lesson23": "LLMの仕組み入門", "lesson24": "プロンプトエンジニアリング基礎", "lesson25": "RAG・ファインチューニングのリスク", "lesson26": "業種別AIロードマップ", "lesson27": "MCPとAIエージェント最前線", "lesson28": "ChatGPTを安全に使う", "lesson29": "GeminiとGoogle Workspace", "lesson30": "CopilotとMicrosoft 365", "lesson31": "Claudeを安全に使う", "lesson32": "MetaのMuseとSNSのAI", "lesson33": "AIブラウザとエージェント機能", "lesson34": "管理者のための設定集", "lesson35": "Claude Codeを安全に使う", "lesson36": "AIコーディングと秘密情報"}, "adminOption": {"price": 39800, "plans": ["basic"], "priceIds": {"withPlan": "", "only": ""}}};
 const FREE_TABS = COURSE.free;
 // 受講順の内部ID（序章を除く）。内部IDは追加順なので番号順ではない。表示番号はこの並び順
 const ALL_LESSONS_LIST = COURSE.chapters.filter(c => c.no >= 1).flatMap(c => c.lessons);
@@ -27,6 +27,12 @@ const PLAN_HOURS = {"basic": "約6時間10分", "standard": "約14時間", "prem
 const PLAN_RANGE_TEXT = {"basic": "序章＋第1〜5章（全22レッスン）", "standard": "序章＋第1〜6章（全29レッスン）＋章末ワーク・確認テスト（全6章）", "premium": "序章＋第1〜7章（全36レッスン）＋章末ワーク・確認テスト（全7章）＋認定試験"};
 const PLAN_LABELS_JA = Object.fromEntries(Object.keys(COURSE.plans).map(p => [p, { name: p[0].toUpperCase() + p.slice(1) + 'プラン', range: PLAN_RANGE_TEXT[p], hours: PLAN_HOURS[p] }]));
 // <COURSE:END>
+
+// 受講管理オプション（2026-12-06。Basic 専用・1名あたり）。価格と Stripe の価格IDは course.json の adminOption から。
+// 価格IDが空のあいだは個人の申込にオプションを出さない（Worker も受け付けない）。法人申込は請求書なので価格IDは要らない
+const ADMIN_OPTION = COURSE.adminOption;
+const ADMIN_OPTION_ON_SALE = !!(ADMIN_OPTION.priceIds.withPlan && ADMIN_OPTION.priceIds.only);
+const BASIC_WITH_OPTION_PRICE = COURSE.prices.basic + ADMIN_OPTION.price;
 
 // HTML に文字を入れるときのエスケープ
 function escHtml(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -164,6 +170,8 @@ const FORM_PLAN_KEY = { 'ベーシック 9800円': 'basic', 'スタンダード 
 const FORM_PLAN_NAME = Object.fromEntries(Object.entries(FORM_PLAN_KEY).map(([k, v]) => [v, k]));
 const yen = n => '¥' + Number(n).toLocaleString('ja-JP');
 let currentPlanName = '';
+// 受講管理オプション（Basic 専用）。formOptionOnly：契約中の Basic にオプションだけを足す申込（ログイン中の本人）
+let formOptionOnly = false;
 
 function toggleSubmitBtn(){
   const checked = document.getElementById('form-agree').checked;
@@ -173,10 +181,11 @@ function toggleSubmitBtn(){
   btn.style.cursor = checked ? 'pointer' : 'not-allowed';
 }
 
-function openFormModal(plan){
+function openFormModal(plan, opts = {}){
   document.getElementById('form-overlay').classList.remove('hidden');
   currentPriceId = PRICE_ID_MAP[plan] || '';
   currentPlanName = plan;
+  formOptionOnly = false;
   // 表記は course.json の価格と受講範囲から作る
   const key = FORM_PLAN_KEY[plan];
   const range = key ? '第1〜' + COURSE.plans[key] + '章・' + (key === 'premium' ? '全' : '') + PLAN_LESSON_COUNT[key] + 'レッスン' : '';
@@ -196,7 +205,59 @@ function openFormModal(plan){
     if(el) el.value = '';
   });
   document.getElementById('form-contact-email').checked = true;
+  // 受講管理オプション：Basic のときだけ選べる（価格IDが入るまでは出さない）
+  const optBox = document.getElementById('form-option');
+  const optCheck = document.getElementById('form-option-check');
+  if(optBox) optBox.hidden = !(key === 'basic' && ADMIN_OPTION_ON_SALE);
+  if(optCheck) optCheck.checked = !!(opts.option && key === 'basic' && ADMIN_OPTION_ON_SALE);
+  const em = document.getElementById('form-email');
+  em.readOnly = false;
+  document.getElementById('form-password-note').hidden = false;
+  applyFormOption();
 }
+// オプションの有無で、決済する価格・表示する金額・お申し込み内容の確認（特商法）を切り替える
+function applyFormOption(){
+  const key = FORM_PLAN_KEY[currentPlanName];
+  const optCheck = document.getElementById('form-option-check');
+  const priceEl = document.getElementById('form-option-price');
+  if(priceEl) priceEl.textContent = yen(ADMIN_OPTION.price);
+  if(!key) return;
+  const range = '第1〜' + COURSE.plans[key] + '章・' + (key === 'premium' ? '全' : '') + PLAN_LESSON_COUNT[key] + 'レッスン';
+  let label, name, price;
+  if(formOptionOnly){
+    currentPriceId = ADMIN_OPTION.priceIds.only;
+    price = ADMIN_OPTION.price;
+    label = '受講管理オプション（追加） · ' + yen(price);
+    name = 'ご契約中の Basic プランへの受講管理オプションの追加（修了証PDFの発行など。受講範囲は変わりません）';
+  } else {
+    const on = key === 'basic' && ADMIN_OPTION_ON_SALE && !!(optCheck && optCheck.checked);
+    currentPriceId = on ? ADMIN_OPTION.priceIds.withPlan : (PRICE_ID_MAP[currentPlanName] || '');
+    price = COURSE.prices[key] + (on ? ADMIN_OPTION.price : 0);
+    label = key.toUpperCase() + (on ? '＋受講管理オプション' : '') + ' · ' + yen(price);
+    name = key.toUpperCase() + 'プラン（' + range + '）' + (on ? '＋受講管理オプション（修了証PDFの発行など）' : '');
+  }
+  document.getElementById('form-plan-label').textContent = label;
+  document.getElementById('legal-plan-name').textContent = name;
+  // オプションの分も受講料に含めて一本で書く（発行料などの名目に分けない）
+  document.getElementById('legal-plan-price').textContent = yen(price) + '（税込）';
+}
+// 契約中の Basic に受講管理オプションだけを足す（ログイン中の本人。決済画面は Worker がログインを確かめて作る）
+function openAdminOptionForm(){
+  if(!currentUser){ openAuthModal(); return; }
+  if(!ADMIN_OPTION_ON_SALE || currentUserPlan !== 'basic' || currentAdminOption) return;
+  openFormModal(FORM_PLAN_NAME.basic);
+  formOptionOnly = true;
+  document.getElementById('form-option').hidden = true;
+  const em = document.getElementById('form-email');
+  em.value = currentUser.email || ''; em.readOnly = true;
+  document.getElementById('form-password-note').hidden = true;
+  applyFormOption();
+}
+document.getElementById('form-option-check')?.addEventListener('change', applyFormOption);
+// 料金表の「オプション付きで申し込む」
+function openBasicWithOption(){ openFormModal(FORM_PLAN_NAME.basic, { option: true }); }
+// 価格IDが入ってから、料金表のオプションの案内を出す
+if(ADMIN_OPTION_ON_SALE) document.querySelectorAll('[data-admin-option]').forEach(el => { el.hidden = false; });
 function closeFormModal(){
   document.getElementById('form-overlay').classList.add('hidden');
 }
@@ -234,16 +295,24 @@ async function submitForm(){
   setFormMsg('','');
 
   try {
-    const res = await fetch(WORKER_URL + '/create-checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        priceId: currentPriceId,
-        email,
-        metadata: { name, company, tel, challenge, contactPref, plan: currentPlanName }
-      }),
+    // 申込の内容（metadata）は Stripe に残す記録だけ。プランとオプションは Worker が価格IDと支払われた明細で決める
+    const payload = JSON.stringify({
+      priceId: currentPriceId,
+      email,
+      metadata: { name, company, tel, challenge, contactPref, plan: currentPlanName + (formOptionOnly ? '（オプションの追加）' : currentPriceId === ADMIN_OPTION.priceIds.withPlan ? '＋受講管理オプション' : '') }
     });
-    const data = await res.json();
+    let data;
+    if(formOptionOnly){
+      // オプションだけの追加はログインが要る（Worker がログイン中の本人と Basic であることを確かめる）
+      data = await apiFetch('/create-checkout', { method: 'POST', body: payload });
+    } else {
+      const res = await fetch(WORKER_URL + '/create-checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+      });
+      data = await res.json();
+    }
     if(data.url){
       window.location.href = data.url;
     } else {
@@ -410,6 +479,15 @@ function claimLocalData(uid){
 let currentExamPassed = false;
 // レッスン追加（2026-11）より前に同じプランで修了証を受け取った人。Worker の /api/records が返す
 let currentCertifiedEarlier = false;
+// 受講管理オプション（Basic 専用。プランとは別に profiles.admin_option で持つ。付けるのは Worker だけ）
+let currentAdminOption = false;
+// 修了証・受講管理の機能を使えるか。Standard／Premium と、Basic＋受講管理オプション。
+// 受講範囲は変わらない（Basic＋オプションでも第1〜5章。章末ワーク・確認テスト・認定試験は対象外）。Worker の hasAdminFeatures と同じ
+function hasAdminFeatures(){
+  const plan = currentUserPlan || 'free';
+  if(plan === 'standard' || plan === 'premium') return true;
+  return ADMIN_OPTION.plans.includes(plan) && currentAdminOption === true;
+}
 async function fetchUserPlan(){
   if(!_supabase || !currentUser) return;
   if(window._planFetching) return window._planFetching;   // 起動時に2経路から呼ばれるので1回にまとめる
@@ -421,7 +499,11 @@ async function _fetchUserPlan(){
   let data = null, error = null;
   for(let i = 0; i < 3; i++){
     try {
-      ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed').eq('id', currentUser.id).single());
+      ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed,admin_option').eq('id', currentUser.id).single());
+      // 受講管理オプションの列を足す SQL の前でも止まらないように、列が無ければ（42703）オプションなしで読み直す
+      if(error && (error.code === '42703' || /admin_option/.test(error.message || ''))){
+        ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed').eq('id', currentUser.id).single());
+      }
     } catch(e) { error = e; }
     if(data && !error) break;
     await new Promise(r => setTimeout(r, 800 * (i + 1)));
@@ -429,6 +511,7 @@ async function _fetchUserPlan(){
   if(data && !error){
     currentUserPlan = data.plan ?? 'free';
     currentExamPassed = data.exam_passed ?? false;
+    currentAdminOption = data.admin_option === true;
   } else {
     // 読めなかったときは Worker と同じく「プランなし」に倒す
     currentUserPlan = currentUserPlan || 'free';
@@ -437,7 +520,7 @@ async function _fetchUserPlan(){
     alert('ご契約プランの情報を読み込めませんでした。通信環境をご確認のうえ、ページを再読み込みしてください。');
   }
   if(!window._corpLoaded){ window._corpLoaded = true; loadCorpProgress(); }
-  if(currentUserPlan === 'standard' || currentUserPlan === 'premium'){
+  if(hasAdminFeatures()){
     window._recordsPromise = refreshRecords();
   }
   updateCertificateUI();
@@ -672,6 +755,7 @@ async function signOut(){
   LOCAL_LEARN_KEYS.forEach(k => store.remove(k));
   currentCertifiedEarlier = false;
   currentExamPassed = false;
+  currentAdminOption = false;
   await _supabase.auth.signOut();
   updateCompletionUI();
   updateDashboard();
@@ -992,7 +1076,7 @@ function goChapterTest(ch){
 // 受講実績の要約（修了条件・章ごとの提出／合格）をサーバーから取り直し、画面に反映する。
 // ログイン時の1回だけだと、その場でワーク提出・テスト合格・試験合格をしても修了証の申請ボタンが押せなかった
 async function refreshRecords(){
-  if(!currentUser || !(currentUserPlan === 'standard' || currentUserPlan === 'premium')) return;
+  if(!currentUser || !hasAdminFeatures()) return;
   try {
     const r = await apiFetch('/api/records', { method: 'GET' });
     const sm = r && r.summary;
@@ -1049,7 +1133,7 @@ function tabDenyReason(name){
   const paid = plan === 'basic' || plan === 'standard' || plan === 'premium';
   if(name === 'records' || name === 'glossary') return null;
   if(name === 'exam') return plan === 'premium' ? null : { msg: '認定試験は Premium プランで受験できます。', upgrade: true };
-  if(name === 'certificate') return (plan === 'standard' || plan === 'premium') ? null : { msg: '修了証は Standard 以上のプランで発行できます。', upgrade: true };
+  if(name === 'certificate') return hasAdminFeatures() ? null : { msg: plan === 'basic' ? '修了証は、受講管理オプションを付けると Basic でも発行できます（Standard 以上には含まれています）。' : '修了証は Standard 以上のプラン、または Basic＋受講管理オプションで発行できます。', upgrade: true };
   if(!paid) return { msg: '序章と L01 は無料でお読みいただけます。L02 以降はご購入後に受講できます。', upgrade: true };
   if(PREMIUM_TABS.includes(name) && plan !== 'premium') return { msg: 'このレッスンは Premium プランで受講できます。', upgrade: true };
   if(STANDARD_TABS.includes(name) && plan === 'basic') return { msg: 'このレッスンは Standard 以上のプランで受講できます。', upgrade: true };
@@ -1077,7 +1161,12 @@ function showPlans(reason){
   const rows = order.filter((p, i) => i > cur).map(p => `<div class="pp-row">
       <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">${yen(COURSE.prices[p])}（税込）</span></div>
       <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT[p])}<br>標準学習時間 ${escHtml(PLAN_HOURS[p])}${p === 'basic' ? '' : '・修了証あり'}</div></div>
-      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openFormModal('${FORM_PLAN_NAME[p]}')">申し込む</button></div>`).join('');
+      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openFormModal('${FORM_PLAN_NAME[p]}')">申し込む</button></div>`).join('')
+    // Basic をご契約中で、受講管理オプションをまだ付けていない方には、オプションの追加も出す
+    + (currentUserPlan === 'basic' && !currentAdminOption && ADMIN_OPTION_ON_SALE ? `<div class="pp-row">
+      <div class="pp-info"><div class="pp-name">受講管理オプション<span class="pp-price">${yen(ADMIN_OPTION.price)}（税込）</span></div>
+      <div class="pp-desc">いまの Basic に追加すると、全${PLAN_LESSON_COUNT.basic}レッスンの受講後に修了証PDFを発行できます（受講範囲は変わりません）</div></div>
+      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openAdminOptionForm()">追加する</button></div>` : '');
   const ov = document.createElement('div');
   ov.id = 'plan-pick-overlay';
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'pp-title');
@@ -2199,8 +2288,8 @@ function nextStep(){
     if(!(_testResultCh[c] && _testResultCh[c].passed) && !(sm.testPassedList || []).includes(c)) return mk(`第${c}章の確認テスト`, `goChapterTest(${c})`, () => goChapterTest(c));
   }
   if(currentUserPlan === 'premium' && !(sm.examPassed || currentExamPassed)) return mk('認定試験', `switchTab('exam')`, () => window.switchTab('exam'));
+  if(hasAdminFeatures()) return mk('修了証の申請', `switchTab('certificate')`, () => window.switchTab('certificate'));
   if(currentUserPlan === 'basic') return mk('受講実績レポート（Basic の全レッスンを受講済み）', `switchTab('records')`, () => window.switchTab('records'));
-  if(currentUserPlan === 'standard' || currentUserPlan === 'premium') return mk('修了証の申請', `switchTab('certificate')`, () => window.switchTab('certificate'));
   return null;
 }
 window.nextStep = nextStep;
@@ -2252,8 +2341,8 @@ function updateCompletionUI(){
   if(examBadge) examBadge.textContent = plan === 'premium' ? '✅ ご契約のプランで受験できます' : '🔒 Premiumプラン限定';
   if(progFill) progFill.style.width = pct + '%';
 
-  // 修了証は Standard・Premium だけ
-  if(plan !== 'standard' && plan !== 'premium'){
+  // 修了証は Standard・Premium と、Basic＋受講管理オプション
+  if(!hasAdminFeatures()){
     if(notice) notice.style.display = 'none';
     if(submitBtn){ submitBtn.disabled = true; submitBtn.style.opacity = '.4'; }
     return;
@@ -3197,7 +3286,8 @@ function renderOnboard(){
     steps.push(`${toc}の順にレッスンを読み、最後の理解度チェック（各設問${COURSE.rules.quizMaxAttempts}回まで）に答えて「受講済み」にします（全${PLAN_LESSON_COUNT[plan]}レッスン）。`);
     if(chs) steps.push(`各章の終わりに、章末ワーク（記述${COURSE.rules.workQuestions}問）を提出し、章末確認テスト（${COURSE.rules.testQuestions}問中${COURSE.rules.testPass}問以上で合格）を受けます（全${chs}章）。`);
     if(plan === 'premium') steps.push(`全章を終えたら、認定試験（${COURSE.rules.examQuestions}問・${COURSE.rules.examPass}問以上で合格、${COURSE.rules.examMinutes}分）を受けます。`);
-    steps.push(plan === 'basic' ? '全レッスンを終えたら、受講実績レポートを出力できます（修了証は Standard 以上のプランで発行できます）。' : '条件をすべて満たすと、目次の下の「修了証の申請」から申請できます。');
+    steps.push(!hasAdminFeatures() ? '全レッスンを終えたら、受講実績レポートを出力できます（修了証は Standard 以上のプラン、または受講管理オプションで発行できます）。'
+      : plan === 'basic' ? '全レッスンを終えたら、目次の下の「修了証の申請」から申請できます（受講管理オプション）。' : '条件をすべて満たすと、目次の下の「修了証の申請」から申請できます。');
   } else {
     steps.push('序章と L01 は無料でお読みいただけます。');
     steps.push('L02 以降は、ご購入後に受講できます。');
@@ -3297,6 +3387,8 @@ function fixLessonNav(tabId){
   if(prev) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',-1);return false;" class="lnbtn"><span class="lnl">← PREV</span><span class="lnt">${escHtml(tabLabel(prev))}</span></a>`;
   if(next) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',1);return false;" class="lnbtn" style="text-align:right"><span class="lnl">NEXT →</span><span class="lnt">${escHtml(tabLabel(next))}</span></a>`;
   // 範囲の終わりでは、上のプランの案内を開けるようにする
+  else if(currentUserPlan === 'basic' && hasAdminFeatures()) html += `<a href="#lessons" data-tab="certificate" onclick="switchTab('certificate');return false;" class="lnbtn" style="text-align:right"><span class="lnl">🎉 Basic の全レッスンはここまで</span><span class="lnt">修了証を申請する →</span></a>`
+    + `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">続けて学ぶ</span><span class="lnt">Standard 以上で第6章へ →</span></a>`;
   else if(currentUserPlan === 'basic') html += `<a href="#lessons" data-tab="records" onclick="switchTab('records');return false;" class="lnbtn" style="text-align:right"><span class="lnl">🎉 Basic の全レッスンはここまで</span><span class="lnt">受講実績レポートを出力する →</span></a>`
     + `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">続けて学ぶ</span><span class="lnt">Standard 以上で第6章と修了証へ →</span></a>`;
   else if(currentUserPlan !== 'standard' && currentUserPlan !== 'premium') html += `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">無料公開はここまで</span><span class="lnt">L02 以降はご購入後に受講できます →</span></a>`;
@@ -3417,8 +3509,8 @@ function buildSideNav(completed){
     }
   }
 
-  // 修了証の申請（Standard 以上）。サイドバーの最後に常に出す
-  if((currentUserPlan === 'standard' || currentUserPlan === 'premium') && !list.querySelector('[data-cert]')){
+  // 修了証の申請（Standard 以上と、Basic＋受講管理オプション）。サイドバーの最後に常に出す
+  if(hasAdminFeatures() && !list.querySelector('[data-cert]')){
     const div = document.createElement('div');
     div.setAttribute('data-cert','1');
     const cactive = currentTab === 'certificate';
@@ -3514,8 +3606,8 @@ function buildProgressPanel(){
       ${wtLine(ch)}
     </div>`;
   });
-  // 修了証への導線（Standard 以上）。
-  if(currentUserPlan === 'standard' || currentUserPlan === 'premium'){
+  // 修了証への導線（Standard 以上と、Basic＋受講管理オプション）。
+  if(hasAdminFeatures()){
     html += `<div class="sb-ch-label" style="margin-top:14px">修了</div>
     <div class="sb-row" data-tab="certificate" onclick="switchTab('certificate');closeSbDrawer()">
       <div class="sb-row-dot"></div>
@@ -4043,6 +4135,7 @@ window.renderExamResult = renderExamResult;
    価格と人数の上限は course.json（COURSE.prices・COURSE.rules.corpMaxSeats）から。Worker の CORP_PLAN も同じ値を使う。 */
 const CORP_PLANS = Object.fromEntries(Object.entries(COURSE.prices).map(([p, price]) => [p, { label: p[0].toUpperCase() + p.slice(1) + 'プラン', price }]));
 const CORP_MAX_SEATS = COURSE.rules.corpMaxSeats;
+document.getElementById('corp-option-check')?.addEventListener('change', () => corpRecalc());
 
 function corpMsg(type, text){
   const el = document.getElementById('corp-msg');
@@ -4102,14 +4195,28 @@ function corpAddRow(name, email){
   corpRecalc();
 }
 
+// 受講管理オプション（Basic 専用）を付けるか。Basic 以外を選んだら外す（Standard・Premium には同じ機能が含まれる）
+function corpOptionOn(){
+  const key = document.getElementById('corp-plan')?.value;
+  const box = document.getElementById('corp-option'), chk = document.getElementById('corp-option-check');
+  const allowed = ADMIN_OPTION_ON_SALE && ADMIN_OPTION.plans.includes(key);
+  if(box) box.hidden = !allowed;
+  if(chk && !allowed) chk.checked = false;
+  return allowed && !!(chk && chk.checked);
+}
 function corpRecalc(){
   const wrap = document.getElementById('corp-rows');
   const seats = wrap ? wrap.children.length : 0;
   const plan = CORP_PLANS[document.getElementById('corp-plan')?.value] || CORP_PLANS.standard;
-  const total = plan.price * seats;
+  const option = corpOptionOn();
+  // 1名あたり（プランの価格＋オプション）× 人数。金額は Worker でも決め直す。オプションも受講料に含めて一本で書く
+  const unit = plan.price + (option ? ADMIN_OPTION.price : 0);
+  const total = unit * seats;
   const line = document.getElementById('corp-calc-line');
   const tot  = document.getElementById('corp-total');
-  if(line) line.textContent = `${plan.label} ¥${plan.price.toLocaleString('ja-JP')} × ${seats}名`;
+  const op = document.getElementById('corp-option-price');
+  if(op) op.textContent = '¥' + ADMIN_OPTION.price.toLocaleString('ja-JP');
+  if(line) line.textContent = `${plan.label}${option ? '＋受講管理オプション' : ''} ¥${unit.toLocaleString('ja-JP')} × ${seats}名`;
   if(tot)  tot.textContent  = '¥' + total.toLocaleString('ja-JP');
   // 1行しかないときは削除ボタンを無効化（0名を防ぐ）
   if(wrap) [...wrap.querySelectorAll('.corp-del')].forEach(b => {
@@ -4177,7 +4284,7 @@ async function corpSubmit(){
     const res = await fetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website, billing }),
+      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website, billing, ...(corpOptionOn() ? { option: 'admin' } : {}) }),
     });
     const data = await res.json().catch(() => ({}));
     if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }
@@ -4258,7 +4365,7 @@ async function loadCorpApplications(){
             <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text4);margin:3px 0 8px">${escHtml(r.app_no)}　${escHtml((r.created_at||'').slice(0,16).replace('T',' '))}</div>
             <div style="line-height:1.9">
               ご担当者：${escHtml(r.contact_name)}（${escHtml(r.contact_email)}）<br>
-              ${escHtml((CORP_PLANS[r.plan] || {}).label || r.plan)}　${r.seats}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
+              ${escHtml((CORP_PLANS[r.plan] || {}).label || r.plan)}${r.option === 'admin' ? '＋受講管理オプション' : ''}　${r.seats}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
               ${CORP_BILLING_JA[r.billing] ? `お支払い：${escHtml(CORP_BILLING_JA[r.billing])}<br>` : ''}
               <span style="color:var(--text4)">受講者</span><br>${people}
               ${r.note ? `<br><span style="color:var(--text4)">備考</span><br>${escHtml(r.note)}` : ''}
@@ -4688,6 +4795,8 @@ const INLINE_ACTIONS = {
   closeLegalModal,
   closeOnboard,
   closePlanPick,
+  openAdminOptionForm,
+  openBasicWithOption,
   closeSbDrawer,
   corpAddRow,
   corpRecalc,

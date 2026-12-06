@@ -15,6 +15,8 @@ const INLINE_ACTIONS = {
   closeLegalModal,
   closeOnboard,
   closePlanPick,
+  openAdminOptionForm,
+  openBasicWithOption,
   closeSbDrawer,
   corpAddRow,
   corpRecalc,

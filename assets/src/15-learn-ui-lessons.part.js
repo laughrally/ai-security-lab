@@ -117,7 +117,8 @@ function renderOnboard(){
     steps.push(`${toc}の順にレッスンを読み、最後の理解度チェック（各設問${COURSE.rules.quizMaxAttempts}回まで）に答えて「受講済み」にします（全${PLAN_LESSON_COUNT[plan]}レッスン）。`);
     if(chs) steps.push(`各章の終わりに、章末ワーク（記述${COURSE.rules.workQuestions}問）を提出し、章末確認テスト（${COURSE.rules.testQuestions}問中${COURSE.rules.testPass}問以上で合格）を受けます（全${chs}章）。`);
     if(plan === 'premium') steps.push(`全章を終えたら、認定試験（${COURSE.rules.examQuestions}問・${COURSE.rules.examPass}問以上で合格、${COURSE.rules.examMinutes}分）を受けます。`);
-    steps.push(plan === 'basic' ? '全レッスンを終えたら、受講実績レポートを出力できます（修了証は Standard 以上のプランで発行できます）。' : '条件をすべて満たすと、目次の下の「修了証の申請」から申請できます。');
+    steps.push(!hasAdminFeatures() ? '全レッスンを終えたら、受講実績レポートを出力できます（修了証は Standard 以上のプラン、または受講管理オプションで発行できます）。'
+      : plan === 'basic' ? '全レッスンを終えたら、目次の下の「修了証の申請」から申請できます（受講管理オプション）。' : '条件をすべて満たすと、目次の下の「修了証の申請」から申請できます。');
   } else {
     steps.push('序章と L01 は無料でお読みいただけます。');
     steps.push('L02 以降は、ご購入後に受講できます。');
@@ -217,6 +218,8 @@ function fixLessonNav(tabId){
   if(prev) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',-1);return false;" class="lnbtn"><span class="lnl">← PREV</span><span class="lnt">${escHtml(tabLabel(prev))}</span></a>`;
   if(next) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',1);return false;" class="lnbtn" style="text-align:right"><span class="lnl">NEXT →</span><span class="lnt">${escHtml(tabLabel(next))}</span></a>`;
   // 範囲の終わりでは、上のプランの案内を開けるようにする
+  else if(currentUserPlan === 'basic' && hasAdminFeatures()) html += `<a href="#lessons" data-tab="certificate" onclick="switchTab('certificate');return false;" class="lnbtn" style="text-align:right"><span class="lnl">🎉 Basic の全レッスンはここまで</span><span class="lnt">修了証を申請する →</span></a>`
+    + `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">続けて学ぶ</span><span class="lnt">Standard 以上で第6章へ →</span></a>`;
   else if(currentUserPlan === 'basic') html += `<a href="#lessons" data-tab="records" onclick="switchTab('records');return false;" class="lnbtn" style="text-align:right"><span class="lnl">🎉 Basic の全レッスンはここまで</span><span class="lnt">受講実績レポートを出力する →</span></a>`
     + `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">続けて学ぶ</span><span class="lnt">Standard 以上で第6章と修了証へ →</span></a>`;
   else if(currentUserPlan !== 'standard' && currentUserPlan !== 'premium') html += `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">無料公開はここまで</span><span class="lnt">L02 以降はご購入後に受講できます →</span></a>`;
@@ -337,8 +340,8 @@ function buildSideNav(completed){
     }
   }
 
-  // 修了証の申請（Standard 以上）。サイドバーの最後に常に出す
-  if((currentUserPlan === 'standard' || currentUserPlan === 'premium') && !list.querySelector('[data-cert]')){
+  // 修了証の申請（Standard 以上と、Basic＋受講管理オプション）。サイドバーの最後に常に出す
+  if(hasAdminFeatures() && !list.querySelector('[data-cert]')){
     const div = document.createElement('div');
     div.setAttribute('data-cert','1');
     const cactive = currentTab === 'certificate';
@@ -434,8 +437,8 @@ function buildProgressPanel(){
       ${wtLine(ch)}
     </div>`;
   });
-  // 修了証への導線（Standard 以上）。
-  if(currentUserPlan === 'standard' || currentUserPlan === 'premium'){
+  // 修了証への導線（Standard 以上と、Basic＋受講管理オプション）。
+  if(hasAdminFeatures()){
     html += `<div class="sb-ch-label" style="margin-top:14px">修了</div>
     <div class="sb-row" data-tab="certificate" onclick="switchTab('certificate');closeSbDrawer()">
       <div class="sb-row-dot"></div>

@@ -173,7 +173,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=1e18a87a7a">
+<link rel="stylesheet" href="/assets/app.css?v=e35cb0fca8">
 </head>
 <body>
 <script>/* ダークモードを本文の描画前に適用する（以前は読み込み後に切り替えて一瞬白く光った。2026-11-22） */try{var _t=localStorage.getItem('theme');if(_t==='dark'||(!_t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.body.classList.add('dark')}catch(e){}</script>
@@ -204,7 +204,15 @@
       <label>メールアドレス<span>*</span></label>
       <input type="email" id="form-email" placeholder="you@example.com" autocomplete="email">
     </div>
-    <div class="form-field">
+    <!-- 受講管理オプション（Basic のときだけ。Stripe の価格IDが入るまでは出さない。金額は受講料として一本で表示する） -->
+    <div class="form-field form-option" id="form-option" hidden>
+      <label class="form-option-check" for="form-option-check">
+        <input type="checkbox" id="form-option-check">
+        <span><strong>受講管理オプションを付ける</strong>（1名あたり <span id="form-option-price"></span> を受講料に加算）<br>
+        <small>Basic の全22レッスンを受講すると、修了証PDF（氏名・会社名入り）を発行できます。受講範囲は Basic と同じです。</small></span>
+      </label>
+    </div>
+    <div class="form-field" id="form-password-note">
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.8;color:var(--text3)">
         🔑 <strong>パスワードの設定について</strong><br>
         お支払い完了後、ご登録のメールアドレス宛にパスワード設定用のリンクをお送りします。<br>
@@ -291,6 +299,14 @@
         <option value="basic">Basic ／ ¥9,800（税込・1名あたり）</option>
         <option value="premium">Premium ／ ¥149,800（税込・1名あたり）</option>
       </select>
+    </div>
+    <!-- 受講管理オプション（Basic のときだけ。1名あたりの受講料に加算して、受講料として一本で請求する） -->
+    <div class="form-field form-option" id="corp-option" hidden>
+      <label class="form-option-check" for="corp-option-check">
+        <input type="checkbox" id="corp-option-check">
+        <span><strong>受講管理オプションを付ける</strong>（1名あたり <span id="corp-option-price"></span> を受講料に加算）<br>
+        <small>受講者全員が、Basic の全22レッスンの受講後に修了証PDF（氏名・会社名入り）を発行できます。受講範囲は Basic と同じです。</small></span>
+      </label>
     </div>
 
     <div class="form-field">
@@ -1850,6 +1866,19 @@
           <li>請求書払い対応</li>
         </ul>
         <button class="pcbtn bpo" onclick="openFormModal('ベーシック 9800円')">申し込む</button>
+        <!-- 受講管理オプション（2026-12-06・Basic 専用）。Stripe の価格IDが入るまでは出さない（data-admin-option）。
+             金額は受講料として一本で書く（「修了証発行料」などの名目に分けない） -->
+        <div class="pcopt" data-admin-option hidden>
+          <div class="pcopt-h">＋ 受講管理オプション</div>
+          <div class="pcopt-price">オプション付きの受講料 <b>¥49,600</b><span>1名あたり・税込</span></div>
+          <ul class="pcopt-list">
+            <li>全22レッスンの受講後に、修了証PDF（会社名・氏名入り／申請制）を発行</li>
+            <li>受講実績レポート・AI利用ガイドラインのひな形と合わせて、研修の記録がそろいます</li>
+            <li>受講範囲は Basic と同じです（第1〜5章。章末ワーク・確認テストはありません）</li>
+          </ul>
+          <p class="pcopt-note">Basic をご契約中の方は、ログイン後に ¥39,800（税込）で追加できます。</p>
+          <button class="pcbtn bpo" onclick="openBasicWithOption()">オプション付きで申し込む</button>
+        </div>
       </div>
       <div class="pc feat">
         <div class="pcbadge">社内研修におすすめ</div>
@@ -2288,6 +2317,6 @@
 </footer>
 
 <script src="/assets/vendor/supabase-js-2.112.3.js"></script>
-<script type="module" src="/assets/app.mjs?v=0487c6249d"></script>
+<script type="module" src="/assets/app.mjs?v=09e88b6ba7"></script>
 </body>
 </html>

@@ -10,6 +10,8 @@ const FORM_PLAN_KEY = { 'ベーシック 9800円': 'basic', 'スタンダード 
 const FORM_PLAN_NAME = Object.fromEntries(Object.entries(FORM_PLAN_KEY).map(([k, v]) => [v, k]));
 const yen = n => '¥' + Number(n).toLocaleString('ja-JP');
 let currentPlanName = '';
+// 受講管理オプション（Basic 専用）。formOptionOnly：契約中の Basic にオプションだけを足す申込（ログイン中の本人）
+let formOptionOnly = false;
 
 function toggleSubmitBtn(){
   const checked = document.getElementById('form-agree').checked;
@@ -19,10 +21,11 @@ function toggleSubmitBtn(){
   btn.style.cursor = checked ? 'pointer' : 'not-allowed';
 }
 
-function openFormModal(plan){
+function openFormModal(plan, opts = {}){
   document.getElementById('form-overlay').classList.remove('hidden');
   currentPriceId = PRICE_ID_MAP[plan] || '';
   currentPlanName = plan;
+  formOptionOnly = false;
   // 表記は course.json の価格と受講範囲から作る
   const key = FORM_PLAN_KEY[plan];
   const range = key ? '第1〜' + COURSE.plans[key] + '章・' + (key === 'premium' ? '全' : '') + PLAN_LESSON_COUNT[key] + 'レッスン' : '';
@@ -42,7 +45,59 @@ function openFormModal(plan){
     if(el) el.value = '';
   });
   document.getElementById('form-contact-email').checked = true;
+  // 受講管理オプション：Basic のときだけ選べる（価格IDが入るまでは出さない）
+  const optBox = document.getElementById('form-option');
+  const optCheck = document.getElementById('form-option-check');
+  if(optBox) optBox.hidden = !(key === 'basic' && ADMIN_OPTION_ON_SALE);
+  if(optCheck) optCheck.checked = !!(opts.option && key === 'basic' && ADMIN_OPTION_ON_SALE);
+  const em = document.getElementById('form-email');
+  em.readOnly = false;
+  document.getElementById('form-password-note').hidden = false;
+  applyFormOption();
 }
+// オプションの有無で、決済する価格・表示する金額・お申し込み内容の確認（特商法）を切り替える
+function applyFormOption(){
+  const key = FORM_PLAN_KEY[currentPlanName];
+  const optCheck = document.getElementById('form-option-check');
+  const priceEl = document.getElementById('form-option-price');
+  if(priceEl) priceEl.textContent = yen(ADMIN_OPTION.price);
+  if(!key) return;
+  const range = '第1〜' + COURSE.plans[key] + '章・' + (key === 'premium' ? '全' : '') + PLAN_LESSON_COUNT[key] + 'レッスン';
+  let label, name, price;
+  if(formOptionOnly){
+    currentPriceId = ADMIN_OPTION.priceIds.only;
+    price = ADMIN_OPTION.price;
+    label = '受講管理オプション（追加） · ' + yen(price);
+    name = 'ご契約中の Basic プランへの受講管理オプションの追加（修了証PDFの発行など。受講範囲は変わりません）';
+  } else {
+    const on = key === 'basic' && ADMIN_OPTION_ON_SALE && !!(optCheck && optCheck.checked);
+    currentPriceId = on ? ADMIN_OPTION.priceIds.withPlan : (PRICE_ID_MAP[currentPlanName] || '');
+    price = COURSE.prices[key] + (on ? ADMIN_OPTION.price : 0);
+    label = key.toUpperCase() + (on ? '＋受講管理オプション' : '') + ' · ' + yen(price);
+    name = key.toUpperCase() + 'プラン（' + range + '）' + (on ? '＋受講管理オプション（修了証PDFの発行など）' : '');
+  }
+  document.getElementById('form-plan-label').textContent = label;
+  document.getElementById('legal-plan-name').textContent = name;
+  // オプションの分も受講料に含めて一本で書く（発行料などの名目に分けない）
+  document.getElementById('legal-plan-price').textContent = yen(price) + '（税込）';
+}
+// 契約中の Basic に受講管理オプションだけを足す（ログイン中の本人。決済画面は Worker がログインを確かめて作る）
+function openAdminOptionForm(){
+  if(!currentUser){ openAuthModal(); return; }
+  if(!ADMIN_OPTION_ON_SALE || currentUserPlan !== 'basic' || currentAdminOption) return;
+  openFormModal(FORM_PLAN_NAME.basic);
+  formOptionOnly = true;
+  document.getElementById('form-option').hidden = true;
+  const em = document.getElementById('form-email');
+  em.value = currentUser.email || ''; em.readOnly = true;
+  document.getElementById('form-password-note').hidden = true;
+  applyFormOption();
+}
+document.getElementById('form-option-check')?.addEventListener('change', applyFormOption);
+// 料金表の「オプション付きで申し込む」
+function openBasicWithOption(){ openFormModal(FORM_PLAN_NAME.basic, { option: true }); }
+// 価格IDが入ってから、料金表のオプションの案内を出す
+if(ADMIN_OPTION_ON_SALE) document.querySelectorAll('[data-admin-option]').forEach(el => { el.hidden = false; });
 function closeFormModal(){
   document.getElementById('form-overlay').classList.add('hidden');
 }
@@ -80,16 +135,24 @@ async function submitForm(){
   setFormMsg('','');
 
   try {
-    const res = await fetch(WORKER_URL + '/create-checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        priceId: currentPriceId,
-        email,
-        metadata: { name, company, tel, challenge, contactPref, plan: currentPlanName }
-      }),
+    // 申込の内容（metadata）は Stripe に残す記録だけ。プランとオプションは Worker が価格IDと支払われた明細で決める
+    const payload = JSON.stringify({
+      priceId: currentPriceId,
+      email,
+      metadata: { name, company, tel, challenge, contactPref, plan: currentPlanName + (formOptionOnly ? '（オプションの追加）' : currentPriceId === ADMIN_OPTION.priceIds.withPlan ? '＋受講管理オプション' : '') }
     });
-    const data = await res.json();
+    let data;
+    if(formOptionOnly){
+      // オプションだけの追加はログインが要る（Worker がログイン中の本人と Basic であることを確かめる）
+      data = await apiFetch('/create-checkout', { method: 'POST', body: payload });
+    } else {
+      const res = await fetch(WORKER_URL + '/create-checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+      });
+      data = await res.json();
+    }
     if(data.url){
       window.location.href = data.url;
     } else {

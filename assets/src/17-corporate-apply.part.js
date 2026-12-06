@@ -3,6 +3,7 @@
    価格と人数の上限は course.json（COURSE.prices・COURSE.rules.corpMaxSeats）から。Worker の CORP_PLAN も同じ値を使う。 */
 const CORP_PLANS = Object.fromEntries(Object.entries(COURSE.prices).map(([p, price]) => [p, { label: p[0].toUpperCase() + p.slice(1) + 'プラン', price }]));
 const CORP_MAX_SEATS = COURSE.rules.corpMaxSeats;
+document.getElementById('corp-option-check')?.addEventListener('change', () => corpRecalc());
 
 function corpMsg(type, text){
   const el = document.getElementById('corp-msg');
@@ -62,14 +63,28 @@ function corpAddRow(name, email){
   corpRecalc();
 }
 
+// 受講管理オプション（Basic 専用）を付けるか。Basic 以外を選んだら外す（Standard・Premium には同じ機能が含まれる）
+function corpOptionOn(){
+  const key = document.getElementById('corp-plan')?.value;
+  const box = document.getElementById('corp-option'), chk = document.getElementById('corp-option-check');
+  const allowed = ADMIN_OPTION_ON_SALE && ADMIN_OPTION.plans.includes(key);
+  if(box) box.hidden = !allowed;
+  if(chk && !allowed) chk.checked = false;
+  return allowed && !!(chk && chk.checked);
+}
 function corpRecalc(){
   const wrap = document.getElementById('corp-rows');
   const seats = wrap ? wrap.children.length : 0;
   const plan = CORP_PLANS[document.getElementById('corp-plan')?.value] || CORP_PLANS.standard;
-  const total = plan.price * seats;
+  const option = corpOptionOn();
+  // 1名あたり（プランの価格＋オプション）× 人数。金額は Worker でも決め直す。オプションも受講料に含めて一本で書く
+  const unit = plan.price + (option ? ADMIN_OPTION.price : 0);
+  const total = unit * seats;
   const line = document.getElementById('corp-calc-line');
   const tot  = document.getElementById('corp-total');
-  if(line) line.textContent = `${plan.label} ¥${plan.price.toLocaleString('ja-JP')} × ${seats}名`;
+  const op = document.getElementById('corp-option-price');
+  if(op) op.textContent = '¥' + ADMIN_OPTION.price.toLocaleString('ja-JP');
+  if(line) line.textContent = `${plan.label}${option ? '＋受講管理オプション' : ''} ¥${unit.toLocaleString('ja-JP')} × ${seats}名`;
   if(tot)  tot.textContent  = '¥' + total.toLocaleString('ja-JP');
   // 1行しかないときは削除ボタンを無効化（0名を防ぐ）
   if(wrap) [...wrap.querySelectorAll('.corp-del')].forEach(b => {
@@ -137,7 +152,7 @@ async function corpSubmit(){
     const res = await fetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website, billing }),
+      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website, billing, ...(corpOptionOn() ? { option: 'admin' } : {}) }),
     });
     const data = await res.json().catch(() => ({}));
     if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }

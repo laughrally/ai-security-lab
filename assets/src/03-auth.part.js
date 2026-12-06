@@ -138,6 +138,15 @@ function claimLocalData(uid){
 let currentExamPassed = false;
 // レッスン追加（2026-11）より前に同じプランで修了証を受け取った人。Worker の /api/records が返す
 let currentCertifiedEarlier = false;
+// 受講管理オプション（Basic 専用。プランとは別に profiles.admin_option で持つ。付けるのは Worker だけ）
+let currentAdminOption = false;
+// 修了証・受講管理の機能を使えるか。Standard／Premium と、Basic＋受講管理オプション。
+// 受講範囲は変わらない（Basic＋オプションでも第1〜5章。章末ワーク・確認テスト・認定試験は対象外）。Worker の hasAdminFeatures と同じ
+function hasAdminFeatures(){
+  const plan = currentUserPlan || 'free';
+  if(plan === 'standard' || plan === 'premium') return true;
+  return ADMIN_OPTION.plans.includes(plan) && currentAdminOption === true;
+}
 async function fetchUserPlan(){
   if(!_supabase || !currentUser) return;
   if(window._planFetching) return window._planFetching;   // 起動時に2経路から呼ばれるので1回にまとめる
@@ -149,7 +158,11 @@ async function _fetchUserPlan(){
   let data = null, error = null;
   for(let i = 0; i < 3; i++){
     try {
-      ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed').eq('id', currentUser.id).single());
+      ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed,admin_option').eq('id', currentUser.id).single());
+      // 受講管理オプションの列を足す SQL の前でも止まらないように、列が無ければ（42703）オプションなしで読み直す
+      if(error && (error.code === '42703' || /admin_option/.test(error.message || ''))){
+        ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed').eq('id', currentUser.id).single());
+      }
     } catch(e) { error = e; }
     if(data && !error) break;
     await new Promise(r => setTimeout(r, 800 * (i + 1)));
@@ -157,6 +170,7 @@ async function _fetchUserPlan(){
   if(data && !error){
     currentUserPlan = data.plan ?? 'free';
     currentExamPassed = data.exam_passed ?? false;
+    currentAdminOption = data.admin_option === true;
   } else {
     // 読めなかったときは Worker と同じく「プランなし」に倒す
     currentUserPlan = currentUserPlan || 'free';
@@ -165,7 +179,7 @@ async function _fetchUserPlan(){
     alert('ご契約プランの情報を読み込めませんでした。通信環境をご確認のうえ、ページを再読み込みしてください。');
   }
   if(!window._corpLoaded){ window._corpLoaded = true; loadCorpProgress(); }
-  if(currentUserPlan === 'standard' || currentUserPlan === 'premium'){
+  if(hasAdminFeatures()){
     window._recordsPromise = refreshRecords();
   }
   updateCertificateUI();
@@ -400,6 +414,7 @@ async function signOut(){
   LOCAL_LEARN_KEYS.forEach(k => store.remove(k));
   currentCertifiedEarlier = false;
   currentExamPassed = false;
+  currentAdminOption = false;
   await _supabase.auth.signOut();
   updateCompletionUI();
   updateDashboard();
