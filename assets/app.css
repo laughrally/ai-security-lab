@@ -1590,3 +1590,10 @@ footer a, .nright a, .fnav a{padding-block:4px;display:inline-block}
 .form-option-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--text)}
 .form-option-check input{width:16px;height:16px;margin-top:3px;flex-shrink:0;accent-color:var(--accent)}
 .form-option-check small{font-size:12px;color:var(--text3)}
+
+/* 差額アップグレード（2026-12-07） */
+#plan-pick-overlay .pp-ask{max-width:220px;text-align:right}
+#plan-pick-overlay .pp-err{color:var(--red)}
+.upgrade-notice{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:3000;max-width:min(560px,calc(100% - 32px));display:flex;gap:12px;align-items:flex-start;background:var(--bg);color:var(--text);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:13.5px;line-height:1.7}
+.upgrade-notice button{background:none;border:0;font-size:18px;line-height:1;cursor:pointer;color:var(--text3);padding:2px 4px}
+@media (max-width:480px){#plan-pick-overlay .pp-ask{max-width:none;text-align:left}}

@@ -36,6 +36,11 @@ function initSupabase(){
     if(urlParams.get('payment') === 'cancel'){
       history.replaceState(null, '', window.location.pathname);
     }
+    if(urlParams.get('upgrade') === 'success' || urlParams.get('upgrade') === 'cancel'){
+      const ok = urlParams.get('upgrade') === 'success';
+      history.replaceState(null, '', window.location.pathname);
+      if(ok) setTimeout(() => upgradeNotice('お支払いを受け付けました。カードは数分以内、銀行振込はご入金の確認後に、プランが切り替わります（切り替わったら、ページを読み込み直してください）。'), 500);
+    }
 
     // URLハッシュにアクセストークンがある場合（OAuth後のリダイレクト）
     if(window.location.hash && window.location.hash.includes('access_token')){

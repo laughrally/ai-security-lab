@@ -377,6 +377,11 @@ function initSupabase(){
     if(urlParams.get('payment') === 'cancel'){
       history.replaceState(null, '', window.location.pathname);
     }
+    if(urlParams.get('upgrade') === 'success' || urlParams.get('upgrade') === 'cancel'){
+      const ok = urlParams.get('upgrade') === 'success';
+      history.replaceState(null, '', window.location.pathname);
+      if(ok) setTimeout(() => upgradeNotice('お支払いを受け付けました。カードは数分以内、銀行振込はご入金の確認後に、プランが切り替わります（切り替わったら、ページを読み込み直してください）。'), 500);
+    }
 
     // URLハッシュにアクセストークンがある場合（OAuth後のリダイレクト）
     if(window.location.hash && window.location.hash.includes('access_token')){
@@ -1158,7 +1163,16 @@ function showPlans(reason){
   closePlanPick();
   const order = ['basic', 'standard', 'premium'];
   const cur = order.indexOf(currentUserPlan);
-  const rows = order.filter((p, i) => i > cur).map(p => `<div class="pp-row">
+  // 差額アップグレード（2026-12-07）：Basic・Standard をご契約中の方は、上のプランとの差額だけで上げられる。
+  // 受講管理オプションをお持ちの方は、差額の扱いが決まるまでお問い合わせで受ける（Worker も 409 を返す）
+  const canUpgrade = UPGRADE_FROM.includes(currentUserPlan);
+  const rows = order.filter((p, i) => i > cur).map(p => canUpgrade ? `<div class="pp-row">
+      <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">差額 ${yen(COURSE.prices[p] - COURSE.prices[currentUserPlan])}（税込）</span></div>
+      <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT[p])}<br>標準学習時間 ${escHtml(PLAN_HOURS[p])}・修了証あり</div></div>
+      ${currentAdminOption
+        ? '<div class="pp-desc pp-ask">受講管理オプションをお持ちの方は、お手数ですがお問い合わせください</div>'
+        : `<button type="button" class="form-submit pp-btn" data-upgrade="${p}" onclick="startUpgrade('${p}')">アップグレード</button>`}</div>`
+    : `<div class="pp-row">
       <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">${yen(COURSE.prices[p])}（税込）</span></div>
       <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT[p])}<br>標準学習時間 ${escHtml(PLAN_HOURS[p])}${p === 'basic' ? '' : '・修了証あり'}</div></div>
       <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openFormModal('${FORM_PLAN_NAME[p]}')">申し込む</button></div>`).join('')
@@ -1173,13 +1187,38 @@ function showPlans(reason){
   ov.innerHTML = `<div class="pp-box"><button type="button" class="pp-close" onclick="closePlanPick()" aria-label="閉じる">×</button>
     <div class="pp-title" id="pp-title">${reason ? '🔒 ' + escHtml(reason) : '受講範囲を広げる'}</div>
     ${reason ? '<p class="pp-lead">上のプランにお申し込みいただくと受講できます。</p>' : ''}
+    ${canUpgrade && rows ? '<p class="pp-lead">いまのプランとの差額だけで、上のプランにアップグレードできます。これまでの受講記録はそのまま引き継がれます。</p>' : ''}
     ${rows || '<p class="pp-desc">いまのプランで全レッスンを受講できます。</p>'}
-    <p class="pp-note">お支払いは決済画面（Stripe）で行います。ご不明点はお問い合わせください。</p></div>`;
+    <p class="pp-note" id="pp-msg" role="status">お支払いは決済画面（Stripe）で行います。ご不明点はお問い合わせください。</p></div>`;
   ov.addEventListener('click', e => { if(e.target === ov) closePlanPick(); });
   document.body.appendChild(ov);
   const b = ov.querySelector('.pp-btn, .pp-close'); if(b) b.focus();
 }
 function closePlanPick(){ const ov = document.getElementById('plan-pick-overlay'); if(ov) ov.remove(); }
+// 差額アップグレードの決済画面へ。金額と対象はサーバーが今のプランから決め直す
+const UPGRADE_FROM = ['basic', 'standard'];
+async function startUpgrade(toPlan){
+  const btn = document.querySelector(`#plan-pick-overlay [data-upgrade="${toPlan}"]`);
+  const msg = document.getElementById('pp-msg');
+  if(btn){ btn.disabled = true; btn.textContent = '準備しています…'; }
+  try {
+    const r = await apiFetch('/api/upgrade', { method: 'POST', body: JSON.stringify({ toPlan }) });
+    if(!r || typeof r.url !== 'string' || !r.url.startsWith('https://checkout.stripe.com/')) throw new Error('お支払いの画面を用意できませんでした');
+    location.href = r.url;
+  } catch(e) {
+    if(msg){ msg.textContent = e.message || 'お支払いの画面を用意できませんでした。時間をおいてもう一度お試しください'; msg.classList.add('pp-err'); }
+    if(btn){ btn.disabled = false; btn.textContent = 'アップグレード'; }
+  }
+}
+// 決済画面から戻ったとき（?upgrade=success／cancel）
+function upgradeNotice(text){
+  const d = document.createElement('div');
+  d.className = 'upgrade-notice'; d.setAttribute('role', 'status');
+  d.innerHTML = `<span>${escHtml(text)}</span><button type="button" aria-label="閉じる">×</button>`;
+  d.querySelector('button').addEventListener('click', () => d.remove());
+  document.body.appendChild(d);
+}
+window.upgradeNotice = upgradeNotice;
 window.canAccessTab = canAccessTab;
 // ===================== 法的ページモーダル =====================
 const LEGAL_PAGES = {
@@ -4797,6 +4836,7 @@ const INLINE_ACTIONS = {
   closePlanPick,
   openAdminOptionForm,
   openBasicWithOption,
+  startUpgrade,
   closeSbDrawer,
   corpAddRow,
   corpRecalc,

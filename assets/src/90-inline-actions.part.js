@@ -17,6 +17,7 @@ const INLINE_ACTIONS = {
   closePlanPick,
   openAdminOptionForm,
   openBasicWithOption,
+  startUpgrade,
   closeSbDrawer,
   corpAddRow,
   corpRecalc,
