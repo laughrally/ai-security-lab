@@ -396,14 +396,13 @@ function showPlans(reason){
   const order = ['basic', 'standard', 'premium'];
   const cur = order.indexOf(currentUserPlan);
   // 差額アップグレード（2026-12-07）：Basic・Standard をご契約中の方は、上のプランとの差額だけで上げられる。
-  // 受講管理オプションをお持ちの方は、差額の扱いが決まるまでお問い合わせで受ける（Worker も 409 を返す）
+  // 受講管理オプションをお持ちの Basic の方は、オプション代も払い済みに含める（金額は Worker が決め直す）
   const canUpgrade = UPGRADE_FROM.includes(currentUserPlan);
+  const paidNow = (COURSE.prices[currentUserPlan] || 0) + (currentAdminOption && ADMIN_OPTION.plans.includes(currentUserPlan) ? ADMIN_OPTION.price : 0);
   const rows = order.filter((p, i) => i > cur).map(p => canUpgrade ? `<div class="pp-row">
-      <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">差額 ${yen(COURSE.prices[p] - COURSE.prices[currentUserPlan])}（税込）</span></div>
+      <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">差額 ${yen(COURSE.prices[p] - paidNow)}（税込）</span></div>
       <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT[p])}<br>標準学習時間 ${escHtml(PLAN_HOURS[p])}・修了証あり</div></div>
-      ${currentAdminOption
-        ? '<div class="pp-desc pp-ask">受講管理オプションをお持ちの方は、お手数ですがお問い合わせください</div>'
-        : `<button type="button" class="form-submit pp-btn" data-upgrade="${p}" onclick="startUpgrade('${p}')">アップグレード</button>`}</div>`
+      <button type="button" class="form-submit pp-btn" data-upgrade="${p}" onclick="startUpgrade('${p}')">アップグレード</button></div>`
     : `<div class="pp-row">
       <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">${yen(COURSE.prices[p])}（税込）</span></div>
       <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT[p])}<br>標準学習時間 ${escHtml(PLAN_HOURS[p])}${p === 'basic' ? '' : '・修了証あり'}</div></div>
