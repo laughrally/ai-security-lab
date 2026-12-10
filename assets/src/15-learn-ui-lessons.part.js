@@ -547,7 +547,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const more = document.createElement('div');
   more.className = 'lb-more';
   more.innerHTML = '<button type="button">序章の続きを読む（無料）</button>';
-  more.querySelector('button').addEventListener('click', () => { lb.classList.remove('lb-collapsed'); more.remove(); });
+  more.querySelector('button').addEventListener('click', () => { lb.classList.remove('lb-collapsed'); more.remove(); gaLessonView('intro'); });
   lb.after(more);
 });
 

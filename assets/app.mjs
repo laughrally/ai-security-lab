@@ -314,6 +314,8 @@ async function submitForm(){
       data = await res.json();
     }
     if(data.url){
+      // GA：オプションだけの追加は新規の申込ではないので送らない
+      if(!formOptionOnly) gaBeginCheckout(gaPlanOf(FORM_PLAN_KEY[currentPlanName], currentPriceId === ADMIN_OPTION.priceIds.withPlan), data.url);
       window.location.href = data.url;
     } else {
       throw new Error(data.error || '決済画面の取得に失敗しました。');
@@ -369,6 +371,7 @@ function initSupabase(){
     if(urlParams.get('payment') === 'success'){
       // 決済完了メッセージを表示してログイン画面を開く
       history.replaceState(null, '', window.location.pathname);
+      gaPurchaseFromReturn();
       setTimeout(()=>{
         openAuthModal();
         setAuthMsg('success','🎉 決済が完了しました！登録したメールアドレスとパスワードでログインしてください。');
@@ -376,6 +379,7 @@ function initSupabase(){
     }
     if(urlParams.get('payment') === 'cancel'){
       history.replaceState(null, '', window.location.pathname);
+      gaClearCheckout();
     }
     if(urlParams.get('upgrade') === 'success' || urlParams.get('upgrade') === 'cancel'){
       const ok = urlParams.get('upgrade') === 'success';
@@ -2232,6 +2236,7 @@ window.loadTestChapter = loadTestChapter;
 // switchTab後にサイドバー・学習UIを更新
 window.switchTab = function(name){
   if(!canAccessTab(name)) return;
+  gaLessonView(name);
   if(window._aslTestFocus && name !== 'work' + window._aslTestFocus) window._aslTestFocus = 0;
   if(currentUser){
     // 前回の続きから再開できるよう、最後に開いたタブを控える（ユーザーごと）
@@ -3754,7 +3759,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const more = document.createElement('div');
   more.className = 'lb-more';
   more.innerHTML = '<button type="button">序章の続きを読む（無料）</button>';
-  more.querySelector('button').addEventListener('click', () => { lb.classList.remove('lb-collapsed'); more.remove(); });
+  more.querySelector('button').addEventListener('click', () => { lb.classList.remove('lb-collapsed'); more.remove(); gaLessonView('intro'); });
   lb.after(more);
 });
 
@@ -4334,6 +4339,8 @@ async function corpSubmit(){
       : billing === 'now' ? '内容を確認のうえ、請求書をメールでお送りします。'
       : '請求書は、ご希望の時期にお送りします。準備が整いましたらご連絡ください。';
     corpMsg('success', `お申し込みを受け付けました（申込番号 ${data.appNo}）。${doc}${next}`);
+    const gp = gaPlanOf(plan, corpOptionOn());
+    if(gp && data.appNo) gaEvent('purchase', { transaction_id: data.appNo, plan_name: gp.plan_name, value: gp.value * participants.length, currency: 'JPY' });
     // 確認書のメールを送れなかったときは、支払いページのリンクもメールで届かない
     if(canPay && data.pdfIssued === false) document.querySelector('#corp-pay div').textContent = '次のページから、クレジットカードまたは銀行振込でお支払いいただけます。メールをお送りできなかったため、このページを保存してください。';
     btn.textContent = '受付完了';
@@ -4816,6 +4823,46 @@ function openGlossary(id){
 
 // トップページ（未ログイン）で読める序章・L01 の本文にも印を付ける
 document.addEventListener('DOMContentLoaded', () => { ['intro', 'lesson1'].forEach(id => annotateTerms(document.getElementById('tab-' + id))); });
+/* ===== GA4 のイベント（2026-12-11。仕様：GA計測 設定仕様 2026-12-10） =====
+   受講画面（index.html）で送るもの：lesson_view・begin_checkout・purchase（個人の申込と法人申込）。
+   LINE・問い合わせのリンクのクリックは /assets/ga-events.js（全ページ共通）が送る。
+   プラン名は basic / basic_option / standard / premium の4つに揃える。金額は course.json の価格から。 */
+function gaEvent(name, params){
+  try { if(typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch(e){}
+}
+// 申込フォームのプラン名・オプションの有無 → GA のプラン名と金額（オプションだけの追加は対象外で null）
+function gaPlanOf(key, withOption){
+  if(!key || !COURSE.prices[key]) return null;
+  const opt = !!withOption && ADMIN_OPTION.plans.includes(key);
+  return { plan_name: opt ? key + '_option' : key, value: COURSE.prices[key] + (opt ? ADMIN_OPTION.price : 0) };
+}
+// 無料レッスン（序章・L01）の表示。lesson_id は intro / lesson01
+function gaLessonView(tabId){
+  if(!FREE_TABS.includes(tabId)) return;
+  const n = tabId === 'intro' ? 0 : ALL_LESSONS_LIST.indexOf(tabId) + 1;
+  gaEvent('lesson_view', { lesson_id: n ? 'lesson' + String(n).padStart(2, '0') : 'intro' });
+}
+// 決済画面へ移る直前。Stripe から戻ったときに purchase を1回だけ送るため、申込の中身をこのタブ（sessionStorage の asl_ga_checkout）に控える。
+// 戻りの処理（03-auth の initSupabase）はこのファイルより先に走るので、ここでは const を使わない（関数だけにする）
+function gaBeginCheckout(plan, checkoutUrl){
+  if(!plan) return;
+  gaEvent('begin_checkout', { plan_name: plan.plan_name, value: plan.value, currency: 'JPY' });
+  // transaction_id は Stripe の決済セッションID（決済画面のURLに入っている cs_…）
+  const m = String(checkoutUrl || '').match(/\/(cs_(?:live|test)_[A-Za-z0-9]+)/);
+  try {
+    sessionStorage.setItem('asl_ga_checkout', JSON.stringify({ id: m ? m[1] : 'asl-' + Date.now(), plan_name: plan.plan_name, value: plan.value }));
+  } catch(e){}
+}
+// ?payment=success で戻ったとき。控えがなければ送らない（読み込み直しても、控えを消すので二重に数えない）
+function gaPurchaseFromReturn(){
+  let p = null;
+  try { p = JSON.parse(sessionStorage.getItem('asl_ga_checkout') || 'null'); sessionStorage.removeItem('asl_ga_checkout'); } catch(e){}
+  if(!p || !p.id || !p.plan_name) return;
+  gaEvent('purchase', { transaction_id: p.id, plan_name: p.plan_name, value: p.value, currency: 'JPY' });
+}
+function gaClearCheckout(){ try { sessionStorage.removeItem('asl_ga_checkout'); } catch(e){} }
+window.gaLessonView = gaLessonView;
+window.gaPlanOf = gaPlanOf;
 // ---- onclick などから呼べる関数の一覧----
 // ページ・目次・レッスン本文（DB）の onclick="…" は、CSP でブラウザが実行しないため、00-core の inlineShim が
 // この一覧にある名前だけを呼ぶ。ボタンを足すときは、ここに関数を足すこと（ページのテストが漏れを見つける）。

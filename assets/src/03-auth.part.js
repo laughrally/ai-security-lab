@@ -28,6 +28,7 @@ function initSupabase(){
     if(urlParams.get('payment') === 'success'){
       // 決済完了メッセージを表示してログイン画面を開く
       history.replaceState(null, '', window.location.pathname);
+      gaPurchaseFromReturn();
       setTimeout(()=>{
         openAuthModal();
         setAuthMsg('success','🎉 決済が完了しました！登録したメールアドレスとパスワードでログインしてください。');
@@ -35,6 +36,7 @@ function initSupabase(){
     }
     if(urlParams.get('payment') === 'cancel'){
       history.replaceState(null, '', window.location.pathname);
+      gaClearCheckout();
     }
     if(urlParams.get('upgrade') === 'success' || urlParams.get('upgrade') === 'cancel'){
       const ok = urlParams.get('upgrade') === 'success';

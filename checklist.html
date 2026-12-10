@@ -217,7 +217,9 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-38D23PV2DV');
+  gtag('event', 'checklist_view');
 </script>
+<script src="/assets/ga-events.js" defer></script>
 </head>
 <body>
 <nav class="noprint">
@@ -383,7 +385,7 @@ function subscribe(){
       msg.textContent='登録しました。下からダウンロードしてください。';
       msg.className='msg ok'; el.value='';
       document.getElementById('lead-dl').hidden=false;
-      if(window.gtag) gtag('event','subscribe',{method:'checklist'});
+      if(window.gtag) gtag('event','lead_submit',{lead_type:'word_checklist'});
     }else{
       msg.textContent=(res.j && res.j.error) ? res.j.error : '送信できませんでした。時間をおいてお試しください。';
       msg.className='msg ng';

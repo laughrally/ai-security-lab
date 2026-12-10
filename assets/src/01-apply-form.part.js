@@ -154,6 +154,8 @@ async function submitForm(){
       data = await res.json();
     }
     if(data.url){
+      // GA：オプションだけの追加は新規の申込ではないので送らない
+      if(!formOptionOnly) gaBeginCheckout(gaPlanOf(FORM_PLAN_KEY[currentPlanName], currentPriceId === ADMIN_OPTION.priceIds.withPlan), data.url);
       window.location.href = data.url;
     } else {
       throw new Error(data.error || '決済画面の取得に失敗しました。');

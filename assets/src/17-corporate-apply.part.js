@@ -164,6 +164,8 @@ async function corpSubmit(){
       : billing === 'now' ? '内容を確認のうえ、請求書をメールでお送りします。'
       : '請求書は、ご希望の時期にお送りします。準備が整いましたらご連絡ください。';
     corpMsg('success', `お申し込みを受け付けました（申込番号 ${data.appNo}）。${doc}${next}`);
+    const gp = gaPlanOf(plan, corpOptionOn());
+    if(gp && data.appNo) gaEvent('purchase', { transaction_id: data.appNo, plan_name: gp.plan_name, value: gp.value * participants.length, currency: 'JPY' });
     // 確認書のメールを送れなかったときは、支払いページのリンクもメールで届かない
     if(canPay && data.pdfIssued === false) document.querySelector('#corp-pay div').textContent = '次のページから、クレジットカードまたは銀行振込でお支払いいただけます。メールをお送りできなかったため、このページを保存してください。';
     btn.textContent = '受付完了';

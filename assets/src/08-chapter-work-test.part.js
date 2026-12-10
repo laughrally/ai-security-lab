@@ -532,6 +532,7 @@ window.loadTestChapter = loadTestChapter;
 // switchTab後にサイドバー・学習UIを更新
 window.switchTab = function(name){
   if(!canAccessTab(name)) return;
+  gaLessonView(name);
   if(window._aslTestFocus && name !== 'work' + window._aslTestFocus) window._aslTestFocus = 0;
   if(currentUser){
     // 前回の続きから再開できるよう、最後に開いたタブを控える（ユーザーごと）
