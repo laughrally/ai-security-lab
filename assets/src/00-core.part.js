@@ -156,3 +156,38 @@ const inlineShim = (() => {
   return { native, run };
 })();
 window.__inlineShim = inlineShim;
+
+// 通信そのものが失敗したとき（圏外・Wi-Fi 切れ・広告ブロック等）に、ブラウザの英語のエラー（Failed to fetch など）を出さない
+const NET_ERR_MSG = '通信できませんでした。インターネットにつながっているか確かめて、もう一度お試しください。';
+async function aslFetch(url, opts){
+  try { return await fetch(url, opts); }
+  catch(e){ const err = new Error(NET_ERR_MSG); err.network = true; throw err; }
+}
+
+// 申込・ログインの画面を開いたら、読み上げソフトやキーボードで使う人のために、画面の中へ移る。閉じたら押したボタンへ戻す
+// （入力欄に直接移るとスマホでキーボードが開いてしまうので、枠そのものに移る）
+(() => {
+  const opener = {};
+  ['form-overlay', 'corp-overlay', 'auth-overlay'].forEach(id => {
+    const ov = document.getElementById(id);
+    if(!ov) return;
+    const box = ov.querySelector('.form-box, .auth-box') || ov;
+    if(!box.hasAttribute('tabindex')) box.setAttribute('tabindex', '-1');
+    let open = !ov.classList.contains('hidden');
+    new MutationObserver(() => {
+      const now = !ov.classList.contains('hidden');
+      if(now === open) return;
+      open = now;
+      if(now){
+        opener[id] = document.activeElement;
+        setTimeout(() => { if(!box.contains(document.activeElement)) box.focus({ preventScroll: true }); }, 0);
+      } else {
+        const back = opener[id]; opener[id] = null;
+        const lost = box.contains(document.activeElement) || document.activeElement === document.body;
+        if(lost && back && back !== document.body && document.contains(back) && back.offsetParent !== null){
+          try { back.focus({ preventScroll: true }); } catch(_){}
+        }
+      }
+    }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+  });
+})();

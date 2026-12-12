@@ -55,12 +55,12 @@ async function submitForm(){
 
   try {
     // 申込の内容（metadata）は Stripe に残す記録だけ。権利は Worker が支払われた金額で決める
-    const res = await fetch(WORKER_URL + '/create-checkout', {
+    const res = await aslFetch(WORKER_URL + '/create-checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ plan: 'personal', email, metadata: { name, company, tel } }),
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     // すでに受講中のアカウントがあるメールアドレス（二重の購入を防ぐ）
     if(data.alreadyPaid){
       closeFormModal();

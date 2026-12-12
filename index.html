@@ -164,7 +164,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=3fb9c09bf4">
+<link rel="stylesheet" href="/assets/app.css?v=a05de5558e">
 </head>
 <body>
 <script>/* ダークモードを本文の描画前に適用する（以前は読み込み後に切り替えて一瞬白く光った。2026-11-22） */try{var _t=localStorage.getItem('theme');if(_t==='dark'||(!_t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.body.classList.add('dark')}catch(e){}</script>
@@ -180,20 +180,20 @@
     <div class="form-msg" id="form-msg"></div>
 
     <div class="form-field">
-      <label>お名前<span>*</span></label>
+      <label for="form-name">お名前<span>*</span></label>
       <input type="text" id="form-name" placeholder="山田 太郎" autocomplete="name">
     </div>
     <div class="form-field">
-      <label>会社名</label>
+      <label for="form-company">会社名</label>
       <input type="text" id="form-company" placeholder="株式会社〇〇（個人の方は空欄可）">
     </div>
     <div class="form-field">
-      <label>電話番号<span>*</span></label>
+      <label for="form-tel">電話番号<span>*</span></label>
       <input type="tel" id="form-tel" placeholder="090-0000-0000" autocomplete="tel">
       <div style="font-size:11px;color:var(--text4);margin-top:5px">メールが届かないときなど、ご連絡が必要な場合にだけ使います</div>
     </div>
     <div class="form-field">
-      <label>メールアドレス<span>*</span></label>
+      <label for="form-email">メールアドレス<span>*</span></label>
       <input type="email" id="form-email" placeholder="you@example.com" autocomplete="email">
     </div>
     <div class="form-field" id="form-password-note">
@@ -242,15 +242,15 @@
     <div id="corp-pay" hidden></div>
 
     <div class="form-field">
-      <label>会社名・団体名<span>*</span></label>
+      <label for="corp-company">会社名・団体名<span>*</span></label>
       <input type="text" id="corp-company" placeholder="有限会社〇〇" maxlength="100" autocomplete="organization">
     </div>
     <div class="form-field">
-      <label>ご担当者名<span>*</span></label>
+      <label for="corp-contact-name">ご担当者名<span>*</span></label>
       <input type="text" id="corp-contact-name" placeholder="山田 太郎" maxlength="50" autocomplete="name">
     </div>
     <div class="form-field">
-      <label>ご担当者のメールアドレス<span>*</span></label>
+      <label for="corp-contact-email">ご担当者のメールアドレス<span>*</span></label>
       <input type="email" id="corp-contact-email" placeholder="you@example.com" maxlength="100" autocomplete="email">
       <div style="font-size:11px;color:var(--text4);margin-top:5px">受講申込確認書と請求書のお届け先になります</div>
     </div>
@@ -282,7 +282,7 @@
     </div>
 
     <div class="form-field">
-      <label>ご要望・備考</label>
+      <label for="corp-note">ご要望・備考</label>
       <textarea id="corp-note" rows="3" maxlength="1000" placeholder="例：請求書の宛名・発行時期のご希望、受講開始のご予定など" style="width:100%;padding:10px;border:1px solid var(--border2);border-radius:8px;background:var(--bg2);color:var(--text);font-size:14px;resize:vertical;font-family:inherit"></textarea>
     </div>
 
@@ -295,7 +295,7 @@
 
     <!-- 自動送信よけ。人間には見えない -->
     <div style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true">
-      <label>Website</label>
+      <label for="corp-website">Website</label>
       <input type="text" id="corp-website" tabindex="-1" autocomplete="off">
     </div>
 
@@ -346,11 +346,11 @@
     <!-- メール+PW フォーム -->
     <div id="auth-form-login">
       <div class="auth-field">
-        <label>メールアドレス</label>
+        <label for="auth-email">メールアドレス</label>
         <input type="email" id="auth-email" placeholder="you@example.com" autocomplete="email">
       </div>
       <div class="auth-field">
-        <label>パスワード</label>
+        <label for="auth-pw">パスワード</label>
         <div class="pw-wrap"><input type="password" id="auth-pw" placeholder="パスワード" autocomplete="current-password"><button type="button" class="pw-toggle" onclick="toggleAuthPw(this)" aria-label="パスワードを表示" aria-pressed="false">表示</button></div>
       </div>
       <button class="auth-btn-email" onclick="signInWithEmail()">ログイン</button>
@@ -366,7 +366,7 @@
 
     <div id="auth-form-reset" style="display:none">
       <div class="auth-field">
-        <label>メールアドレス</label>
+        <label for="auth-reset-email">メールアドレス</label>
         <input type="email" id="auth-reset-email" placeholder="you@example.com" autocomplete="email">
       </div>
       <button class="auth-btn-email" onclick="sendPasswordReset()">リセットメールを送信</button>
@@ -377,11 +377,11 @@
 
     <div id="auth-form-newpw" style="display:none">
       <div class="auth-field">
-        <label>新しいパスワード（10文字以上）</label>
+        <label for="auth-newpw">新しいパスワード（10文字以上）</label>
         <input type="password" id="auth-newpw" placeholder="10文字以上" autocomplete="new-password">
       </div>
       <div class="auth-field">
-        <label>パスワード確認</label>
+        <label for="auth-newpw2">パスワード確認</label>
         <input type="password" id="auth-newpw2" placeholder="もう一度" autocomplete="new-password">
       </div>
       <button class="auth-btn-email" onclick="updatePassword()">パスワードを更新する</button>
@@ -1170,8 +1170,8 @@
 <div class="ref">
   <div class="ref-tit">// 参考文献・出典</div>
   <ul class="ref-list">
-    <li>総務省・経済産業省「AI事業者ガイドライン（第1.2版）」2026年3月31日公表 <a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/index.html" target="_blank">→ 経済産業省</a></li>
-    <li>個人情報保護委員会「生成AIサービスの利用に関する注意喚起等について」2023年6月2日 <a href="https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/" target="_blank">→ 個人情報保護委員会</a></li>
+    <li>総務省・経済産業省「AI事業者ガイドライン（第1.2版）」2026年3月31日公表 <a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/index.html" target="_blank" rel="noopener">→ 経済産業省</a></li>
+    <li>個人情報保護委員会「生成AIサービスの利用に関する注意喚起等について」2023年6月2日 <a href="https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/" target="_blank" rel="noopener">→ 個人情報保護委員会</a></li>
     <li>個人情報の保護に関する法律（令和2年改正法、2022年4月施行）第27条（第三者提供の制限）</li>
   </ul>
 </div>
@@ -1344,12 +1344,12 @@
 <div class="ref">
   <div class="ref-tit">// 参考文献・出典</div>
   <ul class="ref-list">
-    <li>OpenAI「March 20 ChatGPT outage: Here's what happened」2023年3月24日 <a href="https://openai.com/index/march-20-chatgpt-outage/" target="_blank">→ OpenAI公式</a></li>
+    <li>OpenAI「March 20 ChatGPT outage: Here's what happened」2023年3月24日 <a href="https://openai.com/index/march-20-chatgpt-outage/" target="_blank" rel="noopener">→ OpenAI公式</a></li>
     <li>個人情報の保護に関する法律 第27条（第三者提供の制限）・第28条（外国にある第三者への提供の制限）</li>
-    <li>個人情報保護委員会「生成AIサービスの利用に関する注意喚起等について」2023年6月2日 <a href="https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/" target="_blank">→ 個人情報保護委員会</a></li>
-    <li>OpenAI「Data Controls FAQ」 <a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank">→ OpenAI Help Center</a></li>
-    <li>OpenAI「Enterprise privacy」 <a href="https://openai.com/enterprise-privacy/" target="_blank">→ OpenAI</a></li>
-    <li>OpenAI利用規約（Terms of Use）・プライバシーポリシー <a href="https://openai.com/ja-JP/policies/privacy-policy/" target="_blank">→ OpenAI</a></li>
+    <li>個人情報保護委員会「生成AIサービスの利用に関する注意喚起等について」2023年6月2日 <a href="https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/" target="_blank" rel="noopener">→ 個人情報保護委員会</a></li>
+    <li>OpenAI「Data Controls FAQ」 <a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener">→ OpenAI Help Center</a></li>
+    <li>OpenAI「Enterprise privacy」 <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">→ OpenAI</a></li>
+    <li>OpenAI利用規約（Terms of Use）・プライバシーポリシー <a href="https://openai.com/ja-JP/policies/privacy-policy/" target="_blank" rel="noopener">→ OpenAI</a></li>
   </ul>
 </div>
           <div class="hr"></div>
@@ -1661,9 +1661,9 @@
           <div class="cert-form-desc">以下を入力して申請してください。修了の条件をすべて満たすと送信できます。</div>
           <div id="cert-checklist" style="margin:14px 0;font-size:13.5px;line-height:2"></div>
           <div id="cert-locked-notice" class="cert-locked-notice">⚠️ 修了の条件を満たしてから申請してください。</div>
-          <div class="form-field"><label>会社名<span style="font-size:11px;color:var(--text3);margin-left:6px">（任意）</span></label><input type="text" id="cert-company" placeholder="株式会社〇〇（個人の方は空欄でOK）"></div>
-          <div class="form-field"><label>修了証に記載する氏名<span style="color:var(--red)">*</span></label><input type="text" id="cert-name" placeholder="山田 太郎"></div>
-          <div class="form-field"><label>送付先メールアドレス</label><input type="email" id="cert-email" readonly style="background:var(--bg2);color:var(--text3);cursor:not-allowed" placeholder="ログイン中のアカウント"></div>
+          <div class="form-field"><label for="cert-company">会社名<span style="font-size:11px;color:var(--text3);margin-left:6px">（任意）</span></label><input type="text" id="cert-company" autocomplete="organization" placeholder="株式会社〇〇（個人の方は空欄でOK）"></div>
+          <div class="form-field"><label for="cert-name">修了証に記載する氏名<span style="color:var(--red)">*</span></label><input type="text" id="cert-name" autocomplete="name" placeholder="山田 太郎"></div>
+          <div class="form-field"><label for="cert-email">送付先メールアドレス</label><input type="email" id="cert-email" autocomplete="email" readonly style="background:var(--bg2);color:var(--text3);cursor:not-allowed" placeholder="ログイン中のアカウント"></div>
           <div class="form-msg" id="cert-msg" style="display:none"></div>
           <button class="form-submit" id="cert-submit-btn" onclick="submitCertificate()" disabled style="opacity:.4;margin-top:8px">修了証を申請する</button>
           <div class="form-note" style="margin-top:16px">修了証PDFは、ご登録のメールアドレス宛に自動で送信されます。<br>受講状況はシステムが確認します。全レッスンの受講完了、全章の章末ワーク提出、全章の章末確認テスト合格、生成AI情報漏洩対策検定の合格が発行の条件です。</div>
@@ -1690,11 +1690,11 @@
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
         <div class="form-field" style="margin:0">
-          <label style="font-size:12px">氏名</label>
+          <label for="rep-name" style="font-size:12px">氏名</label>
           <input type="text" id="rep-name" placeholder="山田 太郎">
         </div>
         <div class="form-field" style="margin:0">
-          <label style="font-size:12px">会社名<span style="font-size:11px;color:var(--text3);margin-left:4px">（任意）</span></label>
+          <label for="rep-company" style="font-size:12px">会社名<span style="font-size:11px;color:var(--text3);margin-left:4px">（任意）</span></label>
           <input type="text" id="rep-company" placeholder="株式会社〇〇">
         </div>
       </div>
@@ -1783,7 +1783,7 @@
     <p style="font-size:14px;color:var(--text3);margin-bottom:12px">メールアドレスで、アカウントの有無・プラン・最後のログイン・受講の状況・法人の申込を確かめます。パスワード設定のメールも送り直せます。</p>
     <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px 22px">
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <input type="email" id="adm-user-email" placeholder="you@example.com" aria-label="探すメールアドレス" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px">
+        <input type="email" id="adm-user-email" autocomplete="off" placeholder="you@example.com" aria-label="探すメールアドレス" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px">
         <button type="button" data-adm="user-find" style="background:var(--blue-s);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer">探す</button>
       </div>
       <div id="adm-user-result" style="margin-top:14px;font-size:13.5px;line-height:1.9;color:var(--text2)"></div>
@@ -2302,6 +2302,6 @@
 
 <script src="/assets/ga-events.js" defer></script>
 <script src="/assets/vendor/supabase-js-2.112.3.js"></script>
-<script type="module" src="/assets/app.mjs?v=dfe3b27a28"></script>
+<script type="module" src="/assets/app.mjs?v=9e02d14f8d"></script>
 </body>
 </html>

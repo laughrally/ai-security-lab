@@ -184,7 +184,7 @@ async function adminExportLogs(){
     const { data } = await _supabase.auth.getSession();
     const token = data?.session?.access_token;
     if(!token) throw new Error('ログインが必要です');
-    const r = await fetch(`${WORK_API}/api/admin/logs`, { headers:{ Authorization:'Bearer '+token }});
+    const r = await aslFetch(`${WORK_API}/api/admin/logs`, { headers:{ Authorization:'Bearer '+token }});
     if(!r.ok){
       const e = await r.json().catch(()=>({}));
       throw new Error(e.error || 'サーバーから取得できませんでした');

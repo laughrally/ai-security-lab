@@ -1660,3 +1660,16 @@ footer a, .nright a, .fnav a{padding-block:4px;display:inline-block}
 .scroll-hint{display:none;font-size:12px;color:var(--text3);margin:4px 0}
 @media (max-width:700px){.scroll-hint{display:block}}
 .corp-ptable td:first-child,.corp-ptable th:first-child,.adm-table td,.adm-table th{white-space:nowrap}
+
+/* 申込・ログインの枠に移ったときの枠線は出さない（中の入力欄・ボタンには出る） */
+.form-box:focus,.auth-box:focus{outline:none}
+
+/* 幅の狭いスマホ（〜350px。iPhone SE 初代など）：右上のボタンが切れないよう、間隔と大きさを詰める */
+@media(max-width:350px){
+  nav{padding:0 8px}
+  .nright{gap:4px}
+  .nlogo{font-size:12px}
+  .ncta{padding:6px 8px;font-size:11px!important}
+  #guide-toggle,#dark-toggle,#nav-account{width:30px;height:30px;min-width:30px}
+  #nav-progress{padding:5px 7px;font-size:11px}
+}

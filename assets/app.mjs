@@ -156,6 +156,41 @@ const inlineShim = (() => {
   return { native, run };
 })();
 window.__inlineShim = inlineShim;
+
+// 通信そのものが失敗したとき（圏外・Wi-Fi 切れ・広告ブロック等）に、ブラウザの英語のエラー（Failed to fetch など）を出さない
+const NET_ERR_MSG = '通信できませんでした。インターネットにつながっているか確かめて、もう一度お試しください。';
+async function aslFetch(url, opts){
+  try { return await fetch(url, opts); }
+  catch(e){ const err = new Error(NET_ERR_MSG); err.network = true; throw err; }
+}
+
+// 申込・ログインの画面を開いたら、読み上げソフトやキーボードで使う人のために、画面の中へ移る。閉じたら押したボタンへ戻す
+// （入力欄に直接移るとスマホでキーボードが開いてしまうので、枠そのものに移る）
+(() => {
+  const opener = {};
+  ['form-overlay', 'corp-overlay', 'auth-overlay'].forEach(id => {
+    const ov = document.getElementById(id);
+    if(!ov) return;
+    const box = ov.querySelector('.form-box, .auth-box') || ov;
+    if(!box.hasAttribute('tabindex')) box.setAttribute('tabindex', '-1');
+    let open = !ov.classList.contains('hidden');
+    new MutationObserver(() => {
+      const now = !ov.classList.contains('hidden');
+      if(now === open) return;
+      open = now;
+      if(now){
+        opener[id] = document.activeElement;
+        setTimeout(() => { if(!box.contains(document.activeElement)) box.focus({ preventScroll: true }); }, 0);
+      } else {
+        const back = opener[id]; opener[id] = null;
+        const lost = box.contains(document.activeElement) || document.activeElement === document.body;
+        if(lost && back && back !== document.body && document.contains(back) && back.offsetParent !== null){
+          try { back.focus({ preventScroll: true }); } catch(_){}
+        }
+      }
+    }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
 /* ===== 申込フォーム（個人プラン。2026-12-12 から個人・法人の2プラン） =====
    個人プランだけをここで決済画面（Stripe）へ進める。法人プランは法人申込（17-corporate-apply）から請求書で。
    決済する金額と商品名は Worker が course.json の価格から決める（ページは plan: 'personal' だけを送る） */
@@ -213,12 +248,12 @@ async function submitForm(){
 
   try {
     // 申込の内容（metadata）は Stripe に残す記録だけ。権利は Worker が支払われた金額で決める
-    const res = await fetch(WORKER_URL + '/create-checkout', {
+    const res = await aslFetch(WORKER_URL + '/create-checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ plan: 'personal', email, metadata: { name, company, tel } }),
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     // すでに受講中のアカウントがあるメールアドレス（二重の購入を防ぐ）
     if(data.alreadyPaid){
       closeFormModal();
@@ -847,7 +882,7 @@ async function apiFetch(path, options){
   const { data } = await _supabase.auth.getSession();
   const token = data?.session?.access_token;
   if(!token) throw new Error('ログインが必要です');
-  const res = await fetch(WORKER_URL + path, {
+  const res = await aslFetch(WORKER_URL + path, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -857,7 +892,7 @@ async function apiFetch(path, options){
   });
   const body = await res.json().catch(()=>({}));
   if(!res.ok){
-    const err = new Error(body.error || ('通信に失敗しました（' + res.status + '）'));
+    const err = new Error(body.error || (res.status >= 500 ? 'サーバーで一時的な問題が起きました（' + res.status + '）。時間をおいてもう一度お試しください。' : '通信に失敗しました（' + res.status + '）'));
     err.status = res.status;      // 呼び出し側で 429 などを判別できるようにする
     err.body = body;
     throw err;
@@ -967,7 +1002,7 @@ async function doQGuest(btn, selected, id){
   try {
     const tq = btn.closest('.tcon');
     const tabId = tq ? tq.id.replace('tab-','') : '';
-    const res = await fetch(WORKER_URL + '/api/quiz/answer', {
+    const res = await aslFetch(WORKER_URL + '/api/quiz/answer', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ lessonId: tabId, questionId: id, selected }),
     });
@@ -1672,7 +1707,7 @@ async function adminExportLogs(){
     const { data } = await _supabase.auth.getSession();
     const token = data?.session?.access_token;
     if(!token) throw new Error('ログインが必要です');
-    const r = await fetch(`${WORK_API}/api/admin/logs`, { headers:{ Authorization:'Bearer '+token }});
+    const r = await aslFetch(`${WORK_API}/api/admin/logs`, { headers:{ Authorization:'Bearer '+token }});
     if(!r.ok){
       const e = await r.json().catch(()=>({}));
       throw new Error(e.error || 'サーバーから取得できませんでした');
@@ -1825,7 +1860,7 @@ async function loadWorkChapter(ch){
   const t = await workToken();
   if(!t){ status.textContent = 'ログインすると記入できます。'; return; }
   try{
-    const r = await fetch(`${WORK_API}/api/work/${ch}`, { headers:{ Authorization:'Bearer '+t }});
+    const r = await aslFetch(`${WORK_API}/api/work/${ch}`, { headers:{ Authorization:'Bearer '+t }});
     const d = await r.json();
     if(!r.ok){ status.textContent = d.error || '読み込みに失敗しました'; return; }
     (d.answers||[]).forEach(a=>{
@@ -1907,7 +1942,7 @@ async function saveWorkDraft(qid){
   const t = await workToken();
   if(!t) return false;
   try{
-    const r = await fetch(`${WORK_API}/api/work/draft`, {
+    const r = await aslFetch(`${WORK_API}/api/work/draft`, {
       method:'POST',
       headers:{ Authorization:'Bearer '+t, 'Content-Type':'application/json' },
       body: JSON.stringify({ questionId:qid, answerText:sentValue, startedAt:_workStarted[qid], reopen: !!_workReopen[parseInt(qid.split('-')[0].slice(1),10)] })
@@ -1947,7 +1982,7 @@ async function submitWorkChapter(ch){
     // これまではフロントが送っていなかったため常に NULL だった。
     flushActive();
     const workSecs = loadActive()['work' + ch] || null;
-    const r = await fetch(`${WORK_API}/api/work/submit`, {
+    const r = await aslFetch(`${WORK_API}/api/work/submit`, {
       method:'POST',
       headers:{ Authorization:'Bearer '+t, 'Content-Type':'application/json' },
       body: JSON.stringify({ chapter: ch, durationSeconds: workSecs })
@@ -2071,7 +2106,7 @@ async function loadTestChapter(ch){
   const t = await workToken();
   if(!t) return;
   try{
-    const r = await fetch(`${WORK_API}/api/test/${ch}`, { headers:{ Authorization:'Bearer '+t }});
+    const r = await aslFetch(`${WORK_API}/api/test/${ch}`, { headers:{ Authorization:'Bearer '+t }});
     if(!r.ok) return;
     const d = await r.json();
     (d.answers||[]).forEach(a=>{
@@ -2113,7 +2148,7 @@ async function answerTest(qid, idx){
     return;
   }
   try{
-    const r = await fetch(`${WORK_API}/api/test/answer`, {
+    const r = await aslFetch(`${WORK_API}/api/test/answer`, {
       method:'POST',
       headers:{ Authorization:'Bearer '+t, 'Content-Type':'application/json' },
       body: JSON.stringify({ questionId:qid, selected:idx })
@@ -4378,13 +4413,13 @@ async function corpSubmit(){
   corpMsg('', '');
   corpShowPay(null);
   try{
-    const res = await fetch(WORKER_URL + '/api/corporate/apply', {
+    const res = await aslFetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ company, contactName, contactEmail, plan: 'corporate', note, participants, admins, website, billing, agreed: true }),
     });
     const data = await res.json().catch(() => ({}));
-    if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }
+    if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。時間をおいてもう一度お試しください。'); }
     const canPay = corpShowPay(data.payUrl);
     const doc = data.pdfIssued === false
       ? '受講申込確認書は担当者より改めてお送りします。'

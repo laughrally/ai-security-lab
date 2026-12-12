@@ -146,7 +146,7 @@ async function apiFetch(path, options){
   const { data } = await _supabase.auth.getSession();
   const token = data?.session?.access_token;
   if(!token) throw new Error('ログインが必要です');
-  const res = await fetch(WORKER_URL + path, {
+  const res = await aslFetch(WORKER_URL + path, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -156,7 +156,7 @@ async function apiFetch(path, options){
   });
   const body = await res.json().catch(()=>({}));
   if(!res.ok){
-    const err = new Error(body.error || ('通信に失敗しました（' + res.status + '）'));
+    const err = new Error(body.error || (res.status >= 500 ? 'サーバーで一時的な問題が起きました（' + res.status + '）。時間をおいてもう一度お試しください。' : '通信に失敗しました（' + res.status + '）'));
     err.status = res.status;      // 呼び出し側で 429 などを判別できるようにする
     err.body = body;
     throw err;
@@ -266,7 +266,7 @@ async function doQGuest(btn, selected, id){
   try {
     const tq = btn.closest('.tcon');
     const tabId = tq ? tq.id.replace('tab-','') : '';
-    const res = await fetch(WORKER_URL + '/api/quiz/answer', {
+    const res = await aslFetch(WORKER_URL + '/api/quiz/answer', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ lessonId: tabId, questionId: id, selected }),
     });

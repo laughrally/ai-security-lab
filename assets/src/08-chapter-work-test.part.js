@@ -121,7 +121,7 @@ async function loadWorkChapter(ch){
   const t = await workToken();
   if(!t){ status.textContent = 'ログインすると記入できます。'; return; }
   try{
-    const r = await fetch(`${WORK_API}/api/work/${ch}`, { headers:{ Authorization:'Bearer '+t }});
+    const r = await aslFetch(`${WORK_API}/api/work/${ch}`, { headers:{ Authorization:'Bearer '+t }});
     const d = await r.json();
     if(!r.ok){ status.textContent = d.error || '読み込みに失敗しました'; return; }
     (d.answers||[]).forEach(a=>{
@@ -203,7 +203,7 @@ async function saveWorkDraft(qid){
   const t = await workToken();
   if(!t) return false;
   try{
-    const r = await fetch(`${WORK_API}/api/work/draft`, {
+    const r = await aslFetch(`${WORK_API}/api/work/draft`, {
       method:'POST',
       headers:{ Authorization:'Bearer '+t, 'Content-Type':'application/json' },
       body: JSON.stringify({ questionId:qid, answerText:sentValue, startedAt:_workStarted[qid], reopen: !!_workReopen[parseInt(qid.split('-')[0].slice(1),10)] })
@@ -243,7 +243,7 @@ async function submitWorkChapter(ch){
     // これまではフロントが送っていなかったため常に NULL だった。
     flushActive();
     const workSecs = loadActive()['work' + ch] || null;
-    const r = await fetch(`${WORK_API}/api/work/submit`, {
+    const r = await aslFetch(`${WORK_API}/api/work/submit`, {
       method:'POST',
       headers:{ Authorization:'Bearer '+t, 'Content-Type':'application/json' },
       body: JSON.stringify({ chapter: ch, durationSeconds: workSecs })
@@ -367,7 +367,7 @@ async function loadTestChapter(ch){
   const t = await workToken();
   if(!t) return;
   try{
-    const r = await fetch(`${WORK_API}/api/test/${ch}`, { headers:{ Authorization:'Bearer '+t }});
+    const r = await aslFetch(`${WORK_API}/api/test/${ch}`, { headers:{ Authorization:'Bearer '+t }});
     if(!r.ok) return;
     const d = await r.json();
     (d.answers||[]).forEach(a=>{
@@ -409,7 +409,7 @@ async function answerTest(qid, idx){
     return;
   }
   try{
-    const r = await fetch(`${WORK_API}/api/test/answer`, {
+    const r = await aslFetch(`${WORK_API}/api/test/answer`, {
       method:'POST',
       headers:{ Authorization:'Bearer '+t, 'Content-Type':'application/json' },
       body: JSON.stringify({ questionId:qid, selected:idx })

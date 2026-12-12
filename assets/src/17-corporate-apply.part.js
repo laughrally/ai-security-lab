@@ -167,13 +167,13 @@ async function corpSubmit(){
   corpMsg('', '');
   corpShowPay(null);
   try{
-    const res = await fetch(WORKER_URL + '/api/corporate/apply', {
+    const res = await aslFetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ company, contactName, contactEmail, plan: 'corporate', note, participants, admins, website, billing, agreed: true }),
     });
     const data = await res.json().catch(() => ({}));
-    if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }
+    if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。時間をおいてもう一度お試しください。'); }
     const canPay = corpShowPay(data.payUrl);
     const doc = data.pdfIssued === false
       ? '受講申込確認書は担当者より改めてお送りします。'
