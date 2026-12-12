@@ -88,7 +88,7 @@ function renderCorpAdminList(){
           <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text4);margin:3px 0 8px">${no}　${escHtml(jstDate(r.created_at, true))}${r.agreed_at ? '　規約への同意 ' + escHtml(jstDate(r.agreed_at, true)) : ''}</div>
           <div style="line-height:1.9">
             ご担当者：${escHtml(r.contact_name)}（${escHtml(r.contact_email)}）<br>
-            ${escHtml(COURSE.planNames[r.plan] || '旧プラン（' + r.plan + '）')}　${r.seats}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
+            ${escHtml(COURSE.planNames[r.plan] || '旧プラン（' + r.plan + '）')}　${Number(r.seats) || 0}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
             ${CORP_BILLING_JA[r.billing] ? `お支払い：${escHtml(CORP_BILLING_JA[r.billing])}<br>` : ''}
             <span style="color:var(--text4)">受講者</span>${people}
             ${r.note ? `<span style="color:var(--text4)">備考</span><br>${escHtml(r.note)}<br>` : ''}

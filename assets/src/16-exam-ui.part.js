@@ -271,7 +271,7 @@ function renderExamResult(res){
         <div style="font-weight:700;margin-bottom:8px">${q.q}</div>
         <div style="font-size:14px;margin-bottom:4px"><strong>あなたの解答:</strong> ${r.selected !== null && r.selected !== undefined ? optText(r.selected) : '未回答'}</div>
         <div style="font-size:14px;margin-bottom:8px;color:var(--green)"><strong>正解:</strong> ${optText(r.correctIndex)}</div>
-        <div style="font-size:13px;color:var(--text3);line-height:1.6"><strong>解説:</strong> ${r.explanation || ''}</div>
+        <div style="font-size:13px;color:var(--text3);line-height:1.6"><strong>解説:</strong> ${escHtml(r.explanation || '')}</div>
       </div>`;
     });
   } else {

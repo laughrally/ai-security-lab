@@ -7,7 +7,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-38D23PV2DV');
+  // URL の # 以降（ログインのリンクの鍵が入ることがある）は GA に送らない
+  gtag('config', 'G-38D23PV2DV', { page_location: location.origin + location.pathname + location.search });
 </script>
 <meta charset="UTF-8">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display='none'}}</script>
@@ -19,7 +20,7 @@
      frame-ancestors と HSTS は meta では指定できないため、CDN の前段での付与が必要。 -->
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self' 'sha256-N7PA85e+6CHua12+sL+u9oRJxixxKpyDOUQ5DBSGMMw=' 'sha256-SiVa8EWPNWLi+AF7O3WtsR0x0dBnLUfu2Thv67cEu+M=' 'sha256-/OctIHG6iUeaVVEXmD6mTNflPXApiazbISNkhX+SqBg=' 'sha256-pzmRtxI/CbnMM3XClNVKG7ms1GeVKC+c2X77KFmkEAI=' https://www.googletagmanager.com;
+  script-src 'self' 'sha256-PsakuD8ZcXoYfBtkJP/RVHGq2idpeDBlWlQgivziffA=' 'sha256-SiVa8EWPNWLi+AF7O3WtsR0x0dBnLUfu2Thv67cEu+M=' 'sha256-/OctIHG6iUeaVVEXmD6mTNflPXApiazbISNkhX+SqBg=' 'sha256-pzmRtxI/CbnMM3XClNVKG7ms1GeVKC+c2X77KFmkEAI=' https://www.googletagmanager.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src 'self' data: https://fonts.gstatic.com;
   img-src 'self' data: https:;
@@ -2302,6 +2303,6 @@
 
 <script src="/assets/ga-events.js" defer></script>
 <script src="/assets/vendor/supabase-js-2.112.3.js"></script>
-<script type="module" src="/assets/app.mjs?v=9e02d14f8d"></script>
+<script type="module" src="/assets/app.mjs?v=413c3eb057"></script>
 </body>
 </html>

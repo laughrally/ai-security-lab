@@ -262,7 +262,9 @@ async function submitForm(){
       setAuthMsg('error', data.error || 'このメールアドレスには、すでに受講中のアカウントがあります。ログインしてご利用ください。');
       return;
     }
-    if(data.url){
+    // 移る先は Stripe の決済画面（またはこのサイトの中）だけ。ほかのサイトへは移らない
+    const safeUrl = (() => { try { const u = new URL(data.url || '', location.href); return u.origin === location.origin || (u.protocol === 'https:' && u.hostname === 'checkout.stripe.com'); } catch(_) { return false; } })();
+    if(data.url && safeUrl){
       gaBeginCheckout(gaPlanOf('personal'), data.url);
       window.location.href = data.url;
     } else {
@@ -1579,14 +1581,14 @@ function openCorpProgress(){
       <option value="slow"${_corpSort === 'slow' ? ' selected' : ''}>進みが遅い順</option>
       <option value="stale"${_corpSort === 'stale' ? ' selected' : ''}>最後の受講が古い順</option></select></label>`;
   (_corpApps || []).forEach(a => {
-    const statusJa = { invoiced: 'お支払い待ち', paid: 'アカウント発行中', provisioned: '受講中' }[a.status] || a.status;
+    const statusJa = { invoiced: 'お支払い待ち', paid: 'アカウント発行中', provisioned: '受講中' }[a.status] || escHtml(a.status);
     const ps = a.participants || [];
     const active = ps.filter(p => p.registered && !p.existingAccount);
     const certs = active.filter(p => p.certificateIssuedAt).length;
     const exams = active.filter(p => p.examPassed).length;
     const stale = ps.filter(corpIsStale);
     // M8：申込ごとのまとめ
-    html += `<div style="margin:22px 0 6px;font-weight:700">${escHtml(a.company)}　<span style="font-weight:400;color:var(--text3);font-size:13px">${escHtml(a.appNo)} ／ ${escHtml(COURSE.planNames[a.plan] || COURSE.planNames.corporate)} ${a.seats}名 ／ ${statusJa}</span></div>` +
+    html += `<div style="margin:22px 0 6px;font-weight:700">${escHtml(a.company)}　<span style="font-weight:400;color:var(--text3);font-size:13px">${escHtml(a.appNo)} ／ ${escHtml(COURSE.planNames[a.plan] || COURSE.planNames.corporate)} ${Number(a.seats) || 0}名 ／ ${statusJa}</span></div>` +
       `<div class="corp-sum"><span>受講者 <b>${ps.length}</b>名</span><span>修了証 <b>${certs}</b>名</span><span>検定合格 <b>${exams}</b>名</span><span${stale.length ? ' class="warn"' : ''}>${CORP_STALE_DAYS}日以上受講なし <b>${stale.length}</b>名</span></div>` +
       (a.managers && a.managers.length ? `<div style="font-size:12px;color:var(--text3);margin:0 0 8px">進捗を見られる人：${a.managers.map(escHtml).join('、')}</div>` : '') +
       '<div class="scroll-hint">表は横にずらすと続きが見られます →</div><div style="overflow-x:auto"><table class="corp-ptable" style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">' +
@@ -4137,7 +4139,7 @@ function renderExamResult(res){
         <div style="font-weight:700;margin-bottom:8px">${q.q}</div>
         <div style="font-size:14px;margin-bottom:4px"><strong>あなたの解答:</strong> ${r.selected !== null && r.selected !== undefined ? optText(r.selected) : '未回答'}</div>
         <div style="font-size:14px;margin-bottom:8px;color:var(--green)"><strong>正解:</strong> ${optText(r.correctIndex)}</div>
-        <div style="font-size:13px;color:var(--text3);line-height:1.6"><strong>解説:</strong> ${r.explanation || ''}</div>
+        <div style="font-size:13px;color:var(--text3);line-height:1.6"><strong>解説:</strong> ${escHtml(r.explanation || '')}</div>
       </div>`;
     });
   } else {
@@ -4575,7 +4577,7 @@ function renderCorpAdminList(){
           <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text4);margin:3px 0 8px">${no}　${escHtml(jstDate(r.created_at, true))}${r.agreed_at ? '　規約への同意 ' + escHtml(jstDate(r.agreed_at, true)) : ''}</div>
           <div style="line-height:1.9">
             ご担当者：${escHtml(r.contact_name)}（${escHtml(r.contact_email)}）<br>
-            ${escHtml(COURSE.planNames[r.plan] || '旧プラン（' + r.plan + '）')}　${r.seats}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
+            ${escHtml(COURSE.planNames[r.plan] || '旧プラン（' + r.plan + '）')}　${Number(r.seats) || 0}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
             ${CORP_BILLING_JA[r.billing] ? `お支払い：${escHtml(CORP_BILLING_JA[r.billing])}<br>` : ''}
             <span style="color:var(--text4)">受講者</span>${people}
             ${r.note ? `<span style="color:var(--text4)">備考</span><br>${escHtml(r.note)}<br>` : ''}

@@ -56,14 +56,14 @@ function openCorpProgress(){
       <option value="slow"${_corpSort === 'slow' ? ' selected' : ''}>進みが遅い順</option>
       <option value="stale"${_corpSort === 'stale' ? ' selected' : ''}>最後の受講が古い順</option></select></label>`;
   (_corpApps || []).forEach(a => {
-    const statusJa = { invoiced: 'お支払い待ち', paid: 'アカウント発行中', provisioned: '受講中' }[a.status] || a.status;
+    const statusJa = { invoiced: 'お支払い待ち', paid: 'アカウント発行中', provisioned: '受講中' }[a.status] || escHtml(a.status);
     const ps = a.participants || [];
     const active = ps.filter(p => p.registered && !p.existingAccount);
     const certs = active.filter(p => p.certificateIssuedAt).length;
     const exams = active.filter(p => p.examPassed).length;
     const stale = ps.filter(corpIsStale);
     // M8：申込ごとのまとめ
-    html += `<div style="margin:22px 0 6px;font-weight:700">${escHtml(a.company)}　<span style="font-weight:400;color:var(--text3);font-size:13px">${escHtml(a.appNo)} ／ ${escHtml(COURSE.planNames[a.plan] || COURSE.planNames.corporate)} ${a.seats}名 ／ ${statusJa}</span></div>` +
+    html += `<div style="margin:22px 0 6px;font-weight:700">${escHtml(a.company)}　<span style="font-weight:400;color:var(--text3);font-size:13px">${escHtml(a.appNo)} ／ ${escHtml(COURSE.planNames[a.plan] || COURSE.planNames.corporate)} ${Number(a.seats) || 0}名 ／ ${statusJa}</span></div>` +
       `<div class="corp-sum"><span>受講者 <b>${ps.length}</b>名</span><span>修了証 <b>${certs}</b>名</span><span>検定合格 <b>${exams}</b>名</span><span${stale.length ? ' class="warn"' : ''}>${CORP_STALE_DAYS}日以上受講なし <b>${stale.length}</b>名</span></div>` +
       (a.managers && a.managers.length ? `<div style="font-size:12px;color:var(--text3);margin:0 0 8px">進捗を見られる人：${a.managers.map(escHtml).join('、')}</div>` : '') +
       '<div class="scroll-hint">表は横にずらすと続きが見られます →</div><div style="overflow-x:auto"><table class="corp-ptable" style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">' +

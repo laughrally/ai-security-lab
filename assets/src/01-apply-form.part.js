@@ -69,7 +69,9 @@ async function submitForm(){
       setAuthMsg('error', data.error || 'このメールアドレスには、すでに受講中のアカウントがあります。ログインしてご利用ください。');
       return;
     }
-    if(data.url){
+    // 移る先は Stripe の決済画面（またはこのサイトの中）だけ。ほかのサイトへは移らない
+    const safeUrl = (() => { try { const u = new URL(data.url || '', location.href); return u.origin === location.origin || (u.protocol === 'https:' && u.hostname === 'checkout.stripe.com'); } catch(_) { return false; } })();
+    if(data.url && safeUrl){
       gaBeginCheckout(gaPlanOf('personal'), data.url);
       window.location.href = data.url;
     } else {
