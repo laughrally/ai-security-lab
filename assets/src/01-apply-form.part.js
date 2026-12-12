@@ -77,7 +77,7 @@ async function submitForm(){
       gaBeginCheckout(gaPlanOf('personal'), data.url);
       window.location.href = data.url;
     } else {
-      throw new Error(data.error || '決済画面の取得に失敗しました。');
+      throw new Error((data.error || '決済画面の取得に失敗しました。') + ' 時間をおいてもう一度お試しください。続くときは info@laughrally.tech までご連絡ください。');
     }
   } catch(e) {
     setFormMsg('error', e.message || '送信に失敗しました。時間をおいて再度お試しください。');

@@ -355,7 +355,7 @@ async function admFindUser(){
   try{
     const u = await apiFetch('/api/admin/user?email=' + encodeURIComponent(email), { method: 'GET' });
     const corp = (u.corporate || []).map(c => `${escHtml(c.company)}（${escHtml(c.appNo)}・${c.role === 'manager' ? '管理者' : '受講者'}・${escHtml(CORP_STATUS_JA[c.status] || c.status)}）`).join('<br>') || 'なし';
-    const pur = (u.purchases || []).map(p => `${escHtml(COURSE.planNames[p.plan] || p.plan)}・${escHtml(p.status)}・${escHtml(jstDate(p.createdAt))}<span style="color:var(--text4);font-size:11px">（${escHtml(p.ref || '')}）</span>`).join('<br>') || 'なし';
+    const pur = (u.purchases || []).map(p => `${escHtml(COURSE.planNames[p.plan] || p.plan)}・${escHtml({ paid: '支払い済み', refunded: '返金済み', disputed: '支払いの異議あり', replaced: '差し替えで外れた' }[p.status] || p.status)}・${escHtml(jstDate(p.createdAt))}<span style="color:var(--text4);font-size:11px">（${escHtml(p.ref || '')}）</span>`).join('<br>') || 'なし';
     out.innerHTML = !u.found
       ? `<strong>${escHtml(email)}</strong> のアカウントはありません。<br>法人の申込：${corp}`
       : `<strong>${escHtml(u.email)}</strong><br>
@@ -380,7 +380,7 @@ async function admLoadPayments(btn){
     const rows = d.rows || d.payments || [];
     if(!rows.length){ out.textContent = '決済はまだありません。'; return; }
     const total = rows.filter(r => r.paymentStatus === 'paid').reduce((s, r) => s + Number(r.amountTotal || 0), 0);
-    out.innerHTML = `<div style="margin-bottom:8px;color:var(--text2)">${rows.length}件・支払い済みの合計 ¥${total.toLocaleString('ja-JP')}（表示中のぶん）</div><div style="overflow-x:auto"><table class="adm-table"><tr><th>日時</th><th>お名前</th><th>メールアドレス</th><th>プラン</th><th>金額</th><th>状態</th></tr>`
+    out.innerHTML = `<div style="margin-bottom:8px;color:var(--text2)">${rows.length}件・支払い済みの合計 ¥${total.toLocaleString('ja-JP')}（表示中のぶん）</div><div class="scroll-hint">表は横にずらすと続きが見られます →</div><div style="overflow-x:auto"><table class="adm-table"><tr><th>日時</th><th>お名前</th><th>メールアドレス</th><th>プラン</th><th>金額</th><th>状態</th></tr>`
       + rows.map(r => `<tr><td>${escHtml(jstDate(typeof r.created === 'number' ? r.created * 1000 : r.created, true))}</td><td>${escHtml(r.name || '')}</td><td>${escHtml(r.email || '')}</td><td>${escHtml(COURSE.planNames[r.plan] || r.plan || '')}</td><td>¥${Number(r.amountTotal || 0).toLocaleString('ja-JP')}</td><td>${escHtml({ paid: '支払い済み', unpaid: '入金待ち（銀行振込）', no_payment_required: '支払い不要' }[r.paymentStatus] || r.paymentStatus || '')}</td></tr>`).join('')
       + '</table></div>';
   }catch(e){

@@ -200,9 +200,10 @@ function corpBulkApply(){
   if(!text){ corpMsg('error', '貼り付ける内容がありません。'); return; }
   const people = [], bad = [];
   text.split(/\r?\n/).map(x => x.trim()).filter(Boolean).forEach(line => {
-    const cols = line.split(/\t|,|，/).map(x => x.trim()).filter(Boolean);
-    const email = cols.find(c => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c));
-    const name = cols.find(c => c !== email);
+    const m = line.match(/[^\s,，\t<>"'（）()]+@[^\s,，\t<>"'（）()]+\.[^\s,，\t<>"'（）()]+/);
+    const email = m ? m[0] : '';
+    // メールアドレスを除いた残りをお名前にする（タブ・カンマ・空白・<> の区切りのどれでも）
+    const name = email ? line.replace(email, ' ').replace(/[<>"'（）()]/g, ' ').split(/\t|,|，/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] || '' : '';
     // 見出しの行（「氏名」「メール」など）は飛ばす
     if(!email){ if(!/名前|氏名|メール|mail/i.test(line)) bad.push(line); return; }
     people.push({ name: name || '', email });

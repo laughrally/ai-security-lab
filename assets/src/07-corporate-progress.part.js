@@ -35,14 +35,13 @@ function corpIsStale(p){
   if(!p.lastActivity) return true;
   return (Date.now() - new Date(p.lastActivity).getTime()) > CORP_STALE_DAYS * 86400000;
 }
-let _corpSort = 'name';
+let _corpSort = 'order';
 function corpSortRows(list, lessonsTotal){
   const prog = p => (p.registered && !p.existingAccount) ? (p.lessonsDone || 0) / Math.max(1, lessonsTotal) + (p.examPassed ? 1 : 0) + (p.certificateIssuedAt ? 1 : 0) : -1;
   const last = p => p.lastActivity ? new Date(p.lastActivity).getTime() : 0;
   const arr = list.slice();
   if(_corpSort === 'slow') arr.sort((x, y) => prog(x) - prog(y));
   else if(_corpSort === 'stale') arr.sort((x, y) => last(x) - last(y));
-  else arr.sort((x, y) => String(x.name || x.email).localeCompare(String(y.name || y.email), 'ja'));
   return arr;
 }
 function corpSetSort(v){ _corpSort = v; openCorpProgress(); }
@@ -53,7 +52,7 @@ function openCorpProgress(){
     '<h2 style="font-size:20px;font-weight:700;margin:0 0 6px">受講者の進捗</h2>' +
     '<p style="font-size:13px;color:var(--text3);margin:0 0 12px">お申し込みの管理者（進捗を見る人）として登録されているメールアドレスでログインしたときに表示されます。回答の内容は表示しません。</p>' +
     `<label style="font-size:13px;color:var(--text2)">並べ替え：<select id="corp-sort" style="padding:6px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);font-size:13px">
-      <option value="name"${_corpSort === 'name' ? ' selected' : ''}>名前の順</option>
+      <option value="order"${_corpSort === 'order' ? ' selected' : ''}>お申し込みの順</option>
       <option value="slow"${_corpSort === 'slow' ? ' selected' : ''}>進みが遅い順</option>
       <option value="stale"${_corpSort === 'stale' ? ' selected' : ''}>最後の受講が古い順</option></select></label>`;
   (_corpApps || []).forEach(a => {
@@ -67,7 +66,7 @@ function openCorpProgress(){
     html += `<div style="margin:22px 0 6px;font-weight:700">${escHtml(a.company)}　<span style="font-weight:400;color:var(--text3);font-size:13px">${escHtml(a.appNo)} ／ ${escHtml(COURSE.planNames[a.plan] || COURSE.planNames.corporate)} ${a.seats}名 ／ ${statusJa}</span></div>` +
       `<div class="corp-sum"><span>受講者 <b>${ps.length}</b>名</span><span>修了証 <b>${certs}</b>名</span><span>検定合格 <b>${exams}</b>名</span><span${stale.length ? ' class="warn"' : ''}>${CORP_STALE_DAYS}日以上受講なし <b>${stale.length}</b>名</span></div>` +
       (a.managers && a.managers.length ? `<div style="font-size:12px;color:var(--text3);margin:0 0 8px">進捗を見られる人：${a.managers.map(escHtml).join('、')}</div>` : '') +
-      '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">' +
+      '<div class="scroll-hint">表は横にずらすと続きが見られます →</div><div style="overflow-x:auto"><table class="corp-ptable" style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">' +
       '<tr style="text-align:left;color:var(--text3)"><th style="padding:6px">氏名</th><th>レッスン</th><th>章末ワーク</th><th>確認テスト</th><th>検定</th><th>学習時間</th><th>最終受講</th><th>修了証</th></tr>';
     corpSortRows(ps, a.lessonsTotal).forEach(p => {
       const td = v => `<td style="padding:6px;border-top:1px solid var(--border)">${v}</td>`;
@@ -124,7 +123,7 @@ function corpRemindMail(appNo){
     '社内で受講をお願いしている「AI Security Lab」（生成AIの情報漏洩対策のeラーニング）について、ご案内です。',
     'まだ受講が進んでいない方、しばらく受講していない方にお送りしています。',
     '',
-    '1回のレッスンは10分前後です。空いた時間に、続きから進めてください。',
+    '1回のレッスンは10〜20分ほどです。空いた時間に、続きから進めてください。',
     'https://ai-security-lab.com/',
     '',
     'パスワードがわからない場合は、ログイン画面の「パスワードをお忘れですか？」から設定し直せます。',

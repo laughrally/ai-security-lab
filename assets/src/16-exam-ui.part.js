@@ -82,6 +82,11 @@ async function startExam(){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
+// 検定の途中で閉じる・読み込み直すと解答が消えるので、ブラウザの確認を出す
+window.addEventListener('beforeunload', e => {
+  if(examState.active && !examState.submitted){ e.preventDefault(); e.returnValue = ''; }
+});
+
 function startExamTimer(){
   if(examState.timer) clearInterval(examState.timer);
   // 残り時間は「制限時間 −（今 − 開始時刻）」で毎回計算する。

@@ -235,7 +235,7 @@ async function submitForm(){
       gaBeginCheckout(gaPlanOf('personal'), data.url);
       window.location.href = data.url;
     } else {
-      throw new Error(data.error || '決済画面の取得に失敗しました。');
+      throw new Error((data.error || '決済画面の取得に失敗しました。') + ' 時間をおいてもう一度お試しください。続くときは info@laughrally.tech までご連絡ください。');
     }
   } catch(e) {
     setFormMsg('error', e.message || '送信に失敗しました。時間をおいて再度お試しください。');
@@ -303,6 +303,7 @@ function initSupabase(){
     if(urlParams.get('payment') === 'cancel'){
       history.replaceState(null, '', window.location.pathname);
       gaClearCheckout();
+      setTimeout(() => { if(typeof aslToast === 'function') aslToast('お支払いは完了していません（料金はかかっていません）。お申し込みを続けるときは、もう一度「申し込む」からお進みください。', false); }, 800);
     }
 
     // URLハッシュにアクセストークンがある場合（OAuth後のリダイレクト）
@@ -1526,14 +1527,13 @@ function corpIsStale(p){
   if(!p.lastActivity) return true;
   return (Date.now() - new Date(p.lastActivity).getTime()) > CORP_STALE_DAYS * 86400000;
 }
-let _corpSort = 'name';
+let _corpSort = 'order';
 function corpSortRows(list, lessonsTotal){
   const prog = p => (p.registered && !p.existingAccount) ? (p.lessonsDone || 0) / Math.max(1, lessonsTotal) + (p.examPassed ? 1 : 0) + (p.certificateIssuedAt ? 1 : 0) : -1;
   const last = p => p.lastActivity ? new Date(p.lastActivity).getTime() : 0;
   const arr = list.slice();
   if(_corpSort === 'slow') arr.sort((x, y) => prog(x) - prog(y));
   else if(_corpSort === 'stale') arr.sort((x, y) => last(x) - last(y));
-  else arr.sort((x, y) => String(x.name || x.email).localeCompare(String(y.name || y.email), 'ja'));
   return arr;
 }
 function corpSetSort(v){ _corpSort = v; openCorpProgress(); }
@@ -1544,7 +1544,7 @@ function openCorpProgress(){
     '<h2 style="font-size:20px;font-weight:700;margin:0 0 6px">受講者の進捗</h2>' +
     '<p style="font-size:13px;color:var(--text3);margin:0 0 12px">お申し込みの管理者（進捗を見る人）として登録されているメールアドレスでログインしたときに表示されます。回答の内容は表示しません。</p>' +
     `<label style="font-size:13px;color:var(--text2)">並べ替え：<select id="corp-sort" style="padding:6px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);font-size:13px">
-      <option value="name"${_corpSort === 'name' ? ' selected' : ''}>名前の順</option>
+      <option value="order"${_corpSort === 'order' ? ' selected' : ''}>お申し込みの順</option>
       <option value="slow"${_corpSort === 'slow' ? ' selected' : ''}>進みが遅い順</option>
       <option value="stale"${_corpSort === 'stale' ? ' selected' : ''}>最後の受講が古い順</option></select></label>`;
   (_corpApps || []).forEach(a => {
@@ -1558,7 +1558,7 @@ function openCorpProgress(){
     html += `<div style="margin:22px 0 6px;font-weight:700">${escHtml(a.company)}　<span style="font-weight:400;color:var(--text3);font-size:13px">${escHtml(a.appNo)} ／ ${escHtml(COURSE.planNames[a.plan] || COURSE.planNames.corporate)} ${a.seats}名 ／ ${statusJa}</span></div>` +
       `<div class="corp-sum"><span>受講者 <b>${ps.length}</b>名</span><span>修了証 <b>${certs}</b>名</span><span>検定合格 <b>${exams}</b>名</span><span${stale.length ? ' class="warn"' : ''}>${CORP_STALE_DAYS}日以上受講なし <b>${stale.length}</b>名</span></div>` +
       (a.managers && a.managers.length ? `<div style="font-size:12px;color:var(--text3);margin:0 0 8px">進捗を見られる人：${a.managers.map(escHtml).join('、')}</div>` : '') +
-      '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">' +
+      '<div class="scroll-hint">表は横にずらすと続きが見られます →</div><div style="overflow-x:auto"><table class="corp-ptable" style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">' +
       '<tr style="text-align:left;color:var(--text3)"><th style="padding:6px">氏名</th><th>レッスン</th><th>章末ワーク</th><th>確認テスト</th><th>検定</th><th>学習時間</th><th>最終受講</th><th>修了証</th></tr>';
     corpSortRows(ps, a.lessonsTotal).forEach(p => {
       const td = v => `<td style="padding:6px;border-top:1px solid var(--border)">${v}</td>`;
@@ -1615,7 +1615,7 @@ function corpRemindMail(appNo){
     '社内で受講をお願いしている「AI Security Lab」（生成AIの情報漏洩対策のeラーニング）について、ご案内です。',
     'まだ受講が進んでいない方、しばらく受講していない方にお送りしています。',
     '',
-    '1回のレッスンは10分前後です。空いた時間に、続きから進めてください。',
+    '1回のレッスンは10〜20分ほどです。空いた時間に、続きから進めてください。',
     'https://ai-security-lab.com/',
     '',
     'パスワードがわからない場合は、ログイン画面の「パスワードをお忘れですか？」から設定し直せます。',
@@ -3917,6 +3917,11 @@ async function startExam(){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
+// 検定の途中で閉じる・読み込み直すと解答が消えるので、ブラウザの確認を出す
+window.addEventListener('beforeunload', e => {
+  if(examState.active && !examState.submitted){ e.preventDefault(); e.returnValue = ''; }
+});
+
 function startExamTimer(){
   if(examState.timer) clearInterval(examState.timer);
   // 残り時間は「制限時間 −（今 − 開始時刻）」で毎回計算する。
@@ -4410,9 +4415,10 @@ function corpBulkApply(){
   if(!text){ corpMsg('error', '貼り付ける内容がありません。'); return; }
   const people = [], bad = [];
   text.split(/\r?\n/).map(x => x.trim()).filter(Boolean).forEach(line => {
-    const cols = line.split(/\t|,|，/).map(x => x.trim()).filter(Boolean);
-    const email = cols.find(c => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c));
-    const name = cols.find(c => c !== email);
+    const m = line.match(/[^\s,，\t<>"'（）()]+@[^\s,，\t<>"'（）()]+\.[^\s,，\t<>"'（）()]+/);
+    const email = m ? m[0] : '';
+    // メールアドレスを除いた残りをお名前にする（タブ・カンマ・空白・<> の区切りのどれでも）
+    const name = email ? line.replace(email, ' ').replace(/[<>"'（）()]/g, ' ').split(/\t|,|，/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] || '' : '';
     // 見出しの行（「氏名」「メール」など）は飛ばす
     if(!email){ if(!/名前|氏名|メール|mail/i.test(line)) bad.push(line); return; }
     people.push({ name: name || '', email });
@@ -4805,7 +4811,7 @@ async function admFindUser(){
   try{
     const u = await apiFetch('/api/admin/user?email=' + encodeURIComponent(email), { method: 'GET' });
     const corp = (u.corporate || []).map(c => `${escHtml(c.company)}（${escHtml(c.appNo)}・${c.role === 'manager' ? '管理者' : '受講者'}・${escHtml(CORP_STATUS_JA[c.status] || c.status)}）`).join('<br>') || 'なし';
-    const pur = (u.purchases || []).map(p => `${escHtml(COURSE.planNames[p.plan] || p.plan)}・${escHtml(p.status)}・${escHtml(jstDate(p.createdAt))}<span style="color:var(--text4);font-size:11px">（${escHtml(p.ref || '')}）</span>`).join('<br>') || 'なし';
+    const pur = (u.purchases || []).map(p => `${escHtml(COURSE.planNames[p.plan] || p.plan)}・${escHtml({ paid: '支払い済み', refunded: '返金済み', disputed: '支払いの異議あり', replaced: '差し替えで外れた' }[p.status] || p.status)}・${escHtml(jstDate(p.createdAt))}<span style="color:var(--text4);font-size:11px">（${escHtml(p.ref || '')}）</span>`).join('<br>') || 'なし';
     out.innerHTML = !u.found
       ? `<strong>${escHtml(email)}</strong> のアカウントはありません。<br>法人の申込：${corp}`
       : `<strong>${escHtml(u.email)}</strong><br>
@@ -4830,7 +4836,7 @@ async function admLoadPayments(btn){
     const rows = d.rows || d.payments || [];
     if(!rows.length){ out.textContent = '決済はまだありません。'; return; }
     const total = rows.filter(r => r.paymentStatus === 'paid').reduce((s, r) => s + Number(r.amountTotal || 0), 0);
-    out.innerHTML = `<div style="margin-bottom:8px;color:var(--text2)">${rows.length}件・支払い済みの合計 ¥${total.toLocaleString('ja-JP')}（表示中のぶん）</div><div style="overflow-x:auto"><table class="adm-table"><tr><th>日時</th><th>お名前</th><th>メールアドレス</th><th>プラン</th><th>金額</th><th>状態</th></tr>`
+    out.innerHTML = `<div style="margin-bottom:8px;color:var(--text2)">${rows.length}件・支払い済みの合計 ¥${total.toLocaleString('ja-JP')}（表示中のぶん）</div><div class="scroll-hint">表は横にずらすと続きが見られます →</div><div style="overflow-x:auto"><table class="adm-table"><tr><th>日時</th><th>お名前</th><th>メールアドレス</th><th>プラン</th><th>金額</th><th>状態</th></tr>`
       + rows.map(r => `<tr><td>${escHtml(jstDate(typeof r.created === 'number' ? r.created * 1000 : r.created, true))}</td><td>${escHtml(r.name || '')}</td><td>${escHtml(r.email || '')}</td><td>${escHtml(COURSE.planNames[r.plan] || r.plan || '')}</td><td>¥${Number(r.amountTotal || 0).toLocaleString('ja-JP')}</td><td>${escHtml({ paid: '支払い済み', unpaid: '入金待ち（銀行振込）', no_payment_required: '支払い不要' }[r.paymentStatus] || r.paymentStatus || '')}</td></tr>`).join('')
       + '</table></div>';
   }catch(e){
@@ -5307,6 +5313,7 @@ function acctItems(){
   if(isCorpManager()) items.push(['corp', '👥 受講者の進捗（管理者用）']);
   if(typeof isAdminUser === 'function' && isAdminUser()) items.push(['admin', '🛠 運営の画面']);
   if(isPaidPlan(currentUserPlan || 'free')) items.push(['search', '🔎 レッスンを探す']);
+  else if(!isCorpManager()) items.push(['plans', '💳 料金プランを見る']);
   items.push(['receipt', '🧾 領収書・請求書']);
   items.push(['password', '🔑 パスワードを変える']);
   items.push(['contact', '✉️ メールアドレスの変更・退会・お問い合わせ']);
@@ -5331,7 +5338,13 @@ function toggleAcctMenu(){
 }
 function closeAcctMenu(){
   const m = document.getElementById('acct-menu');
-  if(m && !m.hidden){ m.hidden = true; document.getElementById('nav-account')?.setAttribute('aria-expanded', 'false'); }
+  if(m && !m.hidden){
+    const had = m.contains(document.activeElement);
+    m.hidden = true;
+    const b = document.getElementById('nav-account');
+    b?.setAttribute('aria-expanded', 'false');
+    if(had) b?.focus();
+  }
 }
 document.addEventListener('click', e => {
   const it = e.target.closest && e.target.closest('[data-acct]');
@@ -5341,6 +5354,7 @@ document.addEventListener('click', e => {
     if(k === 'corp') openCorpProgress();
     else if(k === 'admin') openAdminArea();
     else if(k === 'search') openLessonSearch();
+    else if(k === 'plans') showPlans();
     else if(k === 'receipt') openReceipts();
     else if(k === 'password') acctChangePassword();
     else if(k === 'contact') openLegalModal('contact');
@@ -5397,8 +5411,14 @@ function learnHistoryPush(name){
   const h = '#learn/' + name;
   if(location.hash === h) return;
   try {
+    const base = location.pathname + location.search;
     if(LEARN_HASH.test(location.hash)) history.pushState({ learn: name }, '', h);
-    else history.replaceState({ learn: name }, '', location.pathname + location.search + h);
+    else {
+      // 最初の移動：いま開いている画面を履歴に置いてから積む（「戻る」でサイトの外へ出ないように）
+      const prev = ((document.querySelector('#learn-content-inner .tcon.active') || {}).id || '').replace(/^tab-/, '');
+      if(prev && prev !== name){ history.replaceState({ learn: prev }, '', base + '#learn/' + prev); history.pushState({ learn: name }, '', base + h); }
+      else history.replaceState({ learn: name }, '', base + h);
+    }
   } catch(e){}
 }
 window.addEventListener('popstate', () => {
@@ -5408,6 +5428,8 @@ window.addEventListener('popstate', () => {
   if(cur === 'tab-' + t) return;
   _histFromPop = true;
   try { window.switchTab(t); } finally { _histFromPop = false; }
+  const now = ((document.querySelector('#learn-content-inner .tcon.active') || {}).id || '').replace(/^tab-/, '');
+  if(now && now !== t){ try { history.replaceState({ learn: now }, '', location.pathname + location.search + '#learn/' + now); } catch(e){} }
 });
 // ログインしていない人が #learn/… のリンクを開いたとき：無料のレッスンはそのまま、それ以外はログインを促す
 window.addEventListener('load', () => {
@@ -5463,7 +5485,7 @@ async function runLessonSearch(raw){
   const seq = ++_searchSeq;
   const lower = q.toLowerCase();
   const titles = ALL_LESSONS_LIST.filter(id => (LESSON_LABELS[id] || '').toLowerCase().includes(lower) && tabDenyReason(id) === null);
-  const terms = GLOSSARY.filter(t => [t.term, ...(t.aliases || [])].some(x => x.toLowerCase().includes(lower)) || (t.short || '').includes(q)).slice(0, 6);
+  const terms = GLOSSARY.filter(t => [t.term, ...(t.aliases || [])].some(x => x.toLowerCase().includes(lower)) || (q.length >= 3 && (t.short || '').includes(q))).slice(0, 6);
   let html = '';
   if(titles.length) html += '<div class="asl-search-h">レッスン名</div>' + titles.map(id => `<button type="button" class="asl-search-item" data-go="${id}">${markQ(LESSON_LABELS[id] || id, q)}</button>`).join('');
   if(terms.length) html += '<div class="asl-search-h">用語集</div>' + terms.map(t => `<button type="button" class="asl-search-item" data-go="glossary"><strong>${markQ(t.term, q)}</strong><span>${markQ(t.short || '', q)}</span></button>`).join('');
@@ -5473,7 +5495,7 @@ async function runLessonSearch(raw){
     try {
       const r = await apiFetch('/api/search?q=' + encodeURIComponent(q), { method: 'GET' });
       const res = (r && r.results) || [];
-      if(res.length) body = '<div class="asl-search-h">レッスンの本文</div>' + res.map(x => `<button type="button" class="asl-search-item" data-go="${escHtml(x.lessonId)}" data-find="${escHtml(q)}"><strong>${escHtml(LESSON_LABELS[x.lessonId] || x.title || x.lessonId)}</strong>${(x.snippets || []).map(s => `<span>…${markQ(s, q)}…</span>`).join('')}</button>`).join('');
+      if(res.length) body = '<div class="asl-search-h">レッスンの本文</div>' + res.map(x => `<button type="button" class="asl-search-item" data-go="${escHtml(x.lessonId)}" data-find="${escHtml(q)}"><strong>${escHtml(LESSON_LABELS[x.lessonId] || x.title || x.lessonId)}</strong>${(x.snippets || []).map(s => `<span>${markQ(s, q)}</span>`).join('')}</button>`).join('');
     } catch(e){
       body = '<p class="asl-muted">本文を探せませんでした。' + escHtml(e.message || '') + '</p>';
     }

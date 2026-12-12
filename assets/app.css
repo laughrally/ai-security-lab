@@ -1655,3 +1655,8 @@ footer a, .nright a, .fnav a{padding-block:4px;display:inline-block}
   .adm-replace input{padding:6px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);font-size:13px;margin:2px 4px 2px 0}
   .adm-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
   .adm-table th,.adm-table td{text-align:left;padding:6px;border-top:1px solid var(--border)}
+
+/* 2026-12-12 点検の続き：スマホで表の続きがあることを知らせる・氏名を1文字ずつ折り返さない */
+.scroll-hint{display:none;font-size:12px;color:var(--text3);margin:4px 0}
+@media (max-width:700px){.scroll-hint{display:block}}
+.corp-ptable td:first-child,.corp-ptable th:first-child,.adm-table td,.adm-table th{white-space:nowrap}

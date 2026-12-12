@@ -42,6 +42,7 @@ function initSupabase(){
     if(urlParams.get('payment') === 'cancel'){
       history.replaceState(null, '', window.location.pathname);
       gaClearCheckout();
+      setTimeout(() => { if(typeof aslToast === 'function') aslToast('お支払いは完了していません（料金はかかっていません）。お申し込みを続けるときは、もう一度「申し込む」からお進みください。', false); }, 800);
     }
 
     // URLハッシュにアクセストークンがある場合（OAuth後のリダイレクト）

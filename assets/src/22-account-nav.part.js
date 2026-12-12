@@ -52,6 +52,7 @@ function acctItems(){
   if(isCorpManager()) items.push(['corp', '👥 受講者の進捗（管理者用）']);
   if(typeof isAdminUser === 'function' && isAdminUser()) items.push(['admin', '🛠 運営の画面']);
   if(isPaidPlan(currentUserPlan || 'free')) items.push(['search', '🔎 レッスンを探す']);
+  else if(!isCorpManager()) items.push(['plans', '💳 料金プランを見る']);
   items.push(['receipt', '🧾 領収書・請求書']);
   items.push(['password', '🔑 パスワードを変える']);
   items.push(['contact', '✉️ メールアドレスの変更・退会・お問い合わせ']);
@@ -76,7 +77,13 @@ function toggleAcctMenu(){
 }
 function closeAcctMenu(){
   const m = document.getElementById('acct-menu');
-  if(m && !m.hidden){ m.hidden = true; document.getElementById('nav-account')?.setAttribute('aria-expanded', 'false'); }
+  if(m && !m.hidden){
+    const had = m.contains(document.activeElement);
+    m.hidden = true;
+    const b = document.getElementById('nav-account');
+    b?.setAttribute('aria-expanded', 'false');
+    if(had) b?.focus();
+  }
 }
 document.addEventListener('click', e => {
   const it = e.target.closest && e.target.closest('[data-acct]');
@@ -86,6 +93,7 @@ document.addEventListener('click', e => {
     if(k === 'corp') openCorpProgress();
     else if(k === 'admin') openAdminArea();
     else if(k === 'search') openLessonSearch();
+    else if(k === 'plans') showPlans();
     else if(k === 'receipt') openReceipts();
     else if(k === 'password') acctChangePassword();
     else if(k === 'contact') openLegalModal('contact');
@@ -142,8 +150,14 @@ function learnHistoryPush(name){
   const h = '#learn/' + name;
   if(location.hash === h) return;
   try {
+    const base = location.pathname + location.search;
     if(LEARN_HASH.test(location.hash)) history.pushState({ learn: name }, '', h);
-    else history.replaceState({ learn: name }, '', location.pathname + location.search + h);
+    else {
+      // 最初の移動：いま開いている画面を履歴に置いてから積む（「戻る」でサイトの外へ出ないように）
+      const prev = ((document.querySelector('#learn-content-inner .tcon.active') || {}).id || '').replace(/^tab-/, '');
+      if(prev && prev !== name){ history.replaceState({ learn: prev }, '', base + '#learn/' + prev); history.pushState({ learn: name }, '', base + h); }
+      else history.replaceState({ learn: name }, '', base + h);
+    }
   } catch(e){}
 }
 window.addEventListener('popstate', () => {
@@ -153,6 +167,8 @@ window.addEventListener('popstate', () => {
   if(cur === 'tab-' + t) return;
   _histFromPop = true;
   try { window.switchTab(t); } finally { _histFromPop = false; }
+  const now = ((document.querySelector('#learn-content-inner .tcon.active') || {}).id || '').replace(/^tab-/, '');
+  if(now && now !== t){ try { history.replaceState({ learn: now }, '', location.pathname + location.search + '#learn/' + now); } catch(e){} }
 });
 // ログインしていない人が #learn/… のリンクを開いたとき：無料のレッスンはそのまま、それ以外はログインを促す
 window.addEventListener('load', () => {
@@ -208,7 +224,7 @@ async function runLessonSearch(raw){
   const seq = ++_searchSeq;
   const lower = q.toLowerCase();
   const titles = ALL_LESSONS_LIST.filter(id => (LESSON_LABELS[id] || '').toLowerCase().includes(lower) && tabDenyReason(id) === null);
-  const terms = GLOSSARY.filter(t => [t.term, ...(t.aliases || [])].some(x => x.toLowerCase().includes(lower)) || (t.short || '').includes(q)).slice(0, 6);
+  const terms = GLOSSARY.filter(t => [t.term, ...(t.aliases || [])].some(x => x.toLowerCase().includes(lower)) || (q.length >= 3 && (t.short || '').includes(q))).slice(0, 6);
   let html = '';
   if(titles.length) html += '<div class="asl-search-h">レッスン名</div>' + titles.map(id => `<button type="button" class="asl-search-item" data-go="${id}">${markQ(LESSON_LABELS[id] || id, q)}</button>`).join('');
   if(terms.length) html += '<div class="asl-search-h">用語集</div>' + terms.map(t => `<button type="button" class="asl-search-item" data-go="glossary"><strong>${markQ(t.term, q)}</strong><span>${markQ(t.short || '', q)}</span></button>`).join('');
@@ -218,7 +234,7 @@ async function runLessonSearch(raw){
     try {
       const r = await apiFetch('/api/search?q=' + encodeURIComponent(q), { method: 'GET' });
       const res = (r && r.results) || [];
-      if(res.length) body = '<div class="asl-search-h">レッスンの本文</div>' + res.map(x => `<button type="button" class="asl-search-item" data-go="${escHtml(x.lessonId)}" data-find="${escHtml(q)}"><strong>${escHtml(LESSON_LABELS[x.lessonId] || x.title || x.lessonId)}</strong>${(x.snippets || []).map(s => `<span>…${markQ(s, q)}…</span>`).join('')}</button>`).join('');
+      if(res.length) body = '<div class="asl-search-h">レッスンの本文</div>' + res.map(x => `<button type="button" class="asl-search-item" data-go="${escHtml(x.lessonId)}" data-find="${escHtml(q)}"><strong>${escHtml(LESSON_LABELS[x.lessonId] || x.title || x.lessonId)}</strong>${(x.snippets || []).map(s => `<span>${markQ(s, q)}</span>`).join('')}</button>`).join('');
     } catch(e){
       body = '<p class="asl-muted">本文を探せませんでした。' + escHtml(e.message || '') + '</p>';
     }
