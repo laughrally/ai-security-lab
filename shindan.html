@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com;
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  font-src 'self' https://fonts.gstatic.com;
+  img-src 'self' data: https:;
+  connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;
+  frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';
+  upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>生成AIの情報漏洩 セキュリティ診断（会社・個人）｜AI Security Lab</title>
+<meta name="description" content="生成AIの使い方が安全かどうかを、10問で点数にします。会社の体制を見る「会社の診断」と、使う人の習慣を見る「個人の診断」の2種類。登録なしで、1〜2分で終わります。">
+<link rel="canonical" href="https://ai-security-lab.com/shindan.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Security Lab">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://ai-security-lab.com/shindan.html">
+<meta property="og:title" content="生成AIの情報漏洩 セキュリティ診断（10問）">
+<meta property="og:description" content="会社の体制と、使う人の習慣。10問で点数にします。登録なし・1〜2分。">
+<meta property="og:image" content="https://ai-security-lab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+(function(){try{var s=localStorage.getItem('theme');
+var d=window.matchMedia('(prefers-color-scheme:dark)').matches;
+if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-pre','dark');}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f8f9fb; --bg3:#f1f3f7;
+  --border:#e5e7eb; --border2:#d1d5db;
+  --text:#0f172a; --text2:#334155; --text3:#5b6577; --text4:#566173;
+  --red:#b91c1c; --red-l:#fee2e2;
+  --amber:#b45309; --amber-l:#fef3c7;
+  --green:#15803d; --green-l:#dcfce7;
+  --blue:#1d4ed8; --blue-l:#dbeafe;
+}
+body.dark{
+  --bg:#0f1117; --bg2:#161b27; --bg3:#1e2535;
+  --border:#2a3347; --border2:#374155;
+  --text:#f1f5f9; --text2:#cbd5e1; --text3:#94a3b8; --text4:#8391a7;
+  --red:#f87171; --red-l:rgba(248,113,113,.12);
+  --amber:#fbbf24; --amber-l:rgba(251,191,36,.12);
+  --green:#34d399; --green-l:rgba(52,211,153,.12);
+  --blue:#60a5fa; --blue-l:rgba(96,165,250,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg2);color:var(--text);font-family:'Noto Sans JP',sans-serif;line-height:1.8;
+     -webkit-text-size-adjust:100%;text-size-adjust:100%}
+[hidden]{display:none!important}
+
+nav{background:var(--bg);border-bottom:1px solid var(--border);height:60px;display:flex;
+    align-items:center;padding:0 22px;justify-content:space-between;gap:14px}
+.nlogo{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--text);
+       text-decoration:none;white-space:nowrap}
+.nlogo .r{color:var(--red)}
+.nright{display:flex;align-items:center;gap:16px}
+.nright a{font-size:13px;color:var(--text3);text-decoration:none}
+.nright a:hover{color:var(--text)}
+.ncta{background:var(--red);color:#fff!important;font-weight:700;padding:8px 18px;border-radius:6px;font-size:13px}
+.dark-toggle{background:none;border:1px solid var(--border);border-radius:6px;cursor:pointer;
+             font-size:14px;padding:5px 9px;line-height:1}
+
+.wrap{max-width:720px;margin:0 auto;padding:30px 20px 0}
+h1{font-family:'Noto Serif JP',serif;font-size:clamp(22px,3.6vw,30px);line-height:1.45;font-weight:900;margin-bottom:14px}
+.lead{font-size:15px;color:var(--text2);line-height:1.95;margin-bottom:22px}
+
+.btn{border:none;border-radius:8px;padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer;
+     font-family:inherit;text-decoration:none;display:inline-block;text-align:center}
+.btn-p{background:var(--red);color:#fff}
+body.dark .ncta,body.dark .btn-p{background:#dc2626}
+.btn-p:hover{background:#b91c1c}
+.btn-s{background:var(--bg);color:var(--text);border:1px solid var(--border2)}
+.btn-s:hover{background:var(--bg3)}
+
+/* ===== 診断を選ぶ ===== */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcard{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px 22px;cursor:pointer;
+       text-align:left;font-family:inherit;color:var(--text);transition:border-color .15s,transform .15s}
+.pcard:hover{border-color:var(--red);transform:translateY(-2px)}
+.pcard .pi{font-size:34px;line-height:1;margin-bottom:12px}
+.pcard .pt{font-size:19px;font-weight:900;margin-bottom:6px}
+.pcard .pd{font-size:13px;color:var(--text3);line-height:1.8}
+.pcard .pgo{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--red)}
+.note{font-size:12px;color:var(--text4);line-height:1.9;margin-top:18px}
+
+/* ===== 設問 ===== */
+.qbox{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:26px 24px}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);
+       font-family:'IBM Plex Mono',monospace;font-weight:600;margin-bottom:10px}
+.bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.qtext{font-size:18px;font-weight:700;line-height:1.7;margin-bottom:22px;min-height:3.4em}
+.ans{display:flex;flex-direction:column;gap:10px}
+.ans button{border:1px solid var(--border2);background:var(--bg);color:var(--text);border-radius:10px;
+            padding:14px 16px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left}
+.ans button:hover{border-color:var(--text3);background:var(--bg3)}
+.ans button.on{border-color:var(--red);background:var(--red-l)}
+.qnav{display:flex;justify-content:space-between;margin-top:18px}
+.qnav button{background:none;border:none;color:var(--text3);font-size:13px;cursor:pointer;font-family:inherit}
+
+/* ===== 結果 ===== */
+.res{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:28px 24px;text-align:center}
+.res .rk{font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.06em}
+.res .sc{font-family:'IBM Plex Mono',monospace;font-size:64px;font-weight:700;line-height:1.1;margin:8px 0 2px}
+.res .sc small{font-size:20px;color:var(--text3)}
+.res .lv{display:inline-block;font-size:15px;font-weight:900;padding:5px 16px;border-radius:999px;margin:10px 0 14px}
+.res .msg{font-size:15px;color:var(--text2);line-height:1.95;text-align:left}
+.lv-ng .sc{color:var(--red)} .lv-ng .lv{background:var(--red-l);color:var(--red)}
+.lv-mid .sc{color:var(--amber)} .lv-mid .lv{background:var(--amber-l);color:var(--amber)}
+.lv-ok .sc{color:var(--green)} .lv-ok .lv{background:var(--green-l);color:var(--green)}
+
+.sec{margin-top:26px}
+.sec h2{font-size:16px;font-weight:900;margin-bottom:12px}
+.fix{background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+     padding:14px 16px;margin-bottom:10px}
+.fix .ft{font-size:14px;font-weight:700;line-height:1.7}
+.fix .fd{font-size:13.5px;color:var(--text2);line-height:1.85;margin-top:4px}
+.fix a{font-size:13px;color:var(--blue);text-decoration:none;font-weight:700;display:inline-block;margin-top:6px}
+.fix a:hover{text-decoration:underline}
+
+.cta{background:var(--bg);border:2px solid var(--red);border-radius:14px;padding:24px 22px;margin-top:26px}
+.cta h2{font-family:'Noto Serif JP',serif;font-size:19px;font-weight:900;line-height:1.5;margin-bottom:10px}
+.cta p{font-size:14px;color:var(--text2);line-height:1.9;margin-bottom:10px}
+.cta ul{font-size:14px;color:var(--text2);line-height:1.9;margin:0 0 14px 1.2em}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+.linebox{margin:22px 0 0;padding:18px 20px;border:1px solid var(--border);border-radius:10px;
+         background:rgba(6,199,85,.05)}
+.lb-t{font-size:14px;font-weight:700;margin-bottom:6px}
+.lb-d{font-size:12.5px;color:var(--text3);line-height:1.85;margin-bottom:14px}
+.lb-btn{display:inline-block;background:#06c755;color:#fff;font-size:13px;font-weight:700;
+        text-decoration:none;padding:10px 22px;border-radius:7px}
+.again{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+
+footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px;text-align:center;background:var(--bg)}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:14px}
+.flinks a{font-size:12px;color:var(--text3);text-decoration:none}
+.fcopy{font-size:11px;color:var(--text4)}
+.fcopy a{color:inherit}
+
+@media(max-width:640px){
+  .pick{grid-template-columns:1fr}
+  .wrap{padding:22px 16px 0}
+  nav{padding:0 14px}
+  .nright .hide-sp{display:none}
+  .qbox,.res{padding:22px 18px}
+  .qtext{font-size:17px}
+}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-38D23PV2DV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-38D23PV2DV');
+</script>
+<script src="/assets/ga-events.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="https://ai-security-lab.com/" class="nlogo">AI<span class="r">Security</span>Lab</a>
+  <div class="nright">
+    <a href="/articles/" class="hide-sp">記事一覧</a>
+    <button class="dark-toggle" id="dt" onclick="tg()" aria-label="配色を切り替える">&#9728;&#65039;</button>
+    <a href="https://ai-security-lab.com/#plans" class="ncta">受講を始める</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- 1. どちらの診断にするか -->
+  <section id="v-pick">
+    <h1>生成AIの情報漏洩<br>セキュリティ診断</h1>
+    <p class="lead">ChatGPT などの生成AIを、安全に使えているか。10問に答えると、100点満点で点数が出ます。登録はいりません。1〜2分で終わります。</p>
+    <div class="pick">
+      <button class="pcard" onclick="start('company')">
+        <div class="pi">🏢</div>
+        <div class="pt">会社の診断</div>
+        <div class="pd">社内ルール・教育・報告の手順など、会社の体制を見ます。経営者・総務・情報システムの担当の方向け。</div>
+        <span class="pgo">10問で診断する →</span>
+      </button>
+      <button class="pcard" onclick="start('personal')">
+        <div class="pi">👤</div>
+        <div class="pt">個人の診断</div>
+        <div class="pd">何を入力しているか、設定を確かめているかなど、使う人の習慣を見ます。生成AIを仕事で使うすべての方向け。</div>
+        <span class="pgo">10問で診断する →</span>
+      </button>
+    </div>
+    <p class="note">答えは、この画面の中で点数にするだけです。どこにも送信しません。<br>簡易的なチェックです。満点でも、漏れないことを保証するものではありません。</p>
+  </section>
+
+  <!-- 2. 設問 -->
+  <section id="v-q" hidden>
+    <div class="qbox">
+      <div class="qhead"><span id="q-kind"></span><span id="q-no"></span></div>
+      <div class="bar"><i id="q-bar"></i></div>
+      <div class="qtext" id="q-text"></div>
+      <div class="ans">
+        <button data-a="yes" onclick="answer('yes')">はい</button>
+        <button data-a="no" onclick="answer('no')">いいえ</button>
+        <button data-a="unk" onclick="answer('unk')">わからない</button>
+      </div>
+      <div class="qnav">
+        <button id="q-back" onclick="back()">← ひとつ前へ</button>
+        <button onclick="show('v-pick')">診断を選び直す</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 結果 -->
+  <section id="v-res" hidden>
+    <div class="res" id="r-box">
+      <div class="rk" id="r-kind"></div>
+      <div class="sc"><span id="r-score"></span><small> / 100</small></div>
+      <div class="lv" id="r-level"></div>
+      <p class="msg" id="r-msg"></p>
+    </div>
+
+    <div class="sec" id="r-fix-sec">
+      <h2>点数を上げるために、やること</h2>
+      <div id="r-fix"></div>
+    </div>
+
+    <div class="cta" id="r-cta"></div>
+
+    <div class="linebox">
+      <div class="lb-t">わからないところは LINE で</div>
+      <p class="lb-d">「これは入れていいのか」「うちの場合はどうするか」など、そのまま送ってください。平日10:00〜18:00に返します。</p>
+      <a class="lb-btn" href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer">LINEで友だち追加</a>
+    </div>
+
+    <div class="again">
+      <button class="btn btn-s" id="r-other" onclick="start(other())"></button>
+      <button class="btn btn-s" onclick="start(kind)">もう一度やる</button>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="flinks">
+    <a href="https://ai-security-lab.com/">トップ</a>
+    <a href="/articles/">記事一覧</a>
+    <a href="/checklist.html">入れてはいけない情報 チェックリスト</a>
+    <a href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer">LINEで相談する</a>
+    <a href="/tokusho.html">特定商取引法に基づく表記</a>
+    <a href="mailto:info@laughrally.tech">お問い合わせ</a>
+  </div>
+  <div class="fcopy">&copy; 2026 <a href="https://www.laughrally.tech/" target="_blank" rel="noopener">LaughRally LLC</a>. All rights reserved.</div>
+</footer>
+
+<script>
+(function(){
+  if(document.documentElement.getAttribute('data-pre')==='dark'){
+    document.body.classList.add('dark');
+    var b=document.getElementById('dt'); if(b)b.textContent='\u{1F319}';
+  }
+})();
+function tg(){
+  var d=document.body.classList.toggle('dark');
+  document.getElementById('dt').textContent=d?'\u{1F319}':'☀️';
+  try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}
+}
+
+/* 診断の設問（2026-12-12）。「はい」が安全な側。はい＝10点、いいえ・わからない＝0点。
+   問題は無料記事の内容から書いた。講座の設問・検定の問題は使わない。
+   f：点が取れなかったときに出す「やること」、u：くわしく読む記事 */
+var A='/articles/';
+var Q={
+  company:{
+    name:'会社の診断',
+    items:[
+      {q:'生成AIの業務利用について、使ってよいサービスと入れてはいけない情報を、文書で決めている。',
+       t:'社内ルールを文書にする',f:'使ってよいサービスと、入れてはいけない情報。まずはこの2つを1枚に書けば足ります。',u:A+'seisei-ai-guideline-template.html'},
+      {q:'そのルールを、生成AIを使う社員全員に伝えている。',
+       t:'ルールを全員に伝える',f:'決めただけでは守られません。チェックリストを印刷して、PCの横に貼ってもらうのが早い方法です。',u:'/checklist.html'},
+      {q:'社員に生成AIの情報漏洩対策を教えたことがあり、誰が受けたかの記録が残っている。',
+       t:'教育をして、記録を残す',f:'取引先や監査で聞かれるのは「教育をした記録」です。誰がいつ受けたかを残せる形で行います。',u:A+'kyoiku-jisshi-shomei.html'},
+      {q:'会社が把握していない生成AIサービスを、社員が業務で使っていないか確かめたことがある。',
+       t:'会社が知らないAIの利用を確かめる',f:'個人のアカウントや無料版を、仕事に使っている人がいないか。まず聞いてみるところからです。',u:A+'shadow-ai-mitsukekata.html'},
+      {q:'業務で使う生成AIで、入力が学習に使われない設定（または法人向けプラン）になっているかを確認している。',
+       t:'学習に使われない設定を確かめる',f:'無料版や個人版は、初期設定のままだと学習に使われる場合があります。ただし、この設定でも入力した内容は社外のサーバーに送られます。',u:A+'gakushu-sasenai-settei-genkai.html'},
+      {q:'社外秘を生成AIに入れてしまったときの、報告先と手順が決まっている。',
+       t:'入れてしまったときの報告先を決める',f:'報告先が決まっていないと、本人が黙って履歴を消してしまいます。連絡先と、最初にやることを決めておきます。',u:A+'incident-houkokusho-hinagata.html'},
+      {q:'取引先のチェックシートで生成AIの対策を聞かれたら、すぐに答えられる。',
+       t:'取引先に聞かれたときの答えを用意する',f:'取引を始めるときのチェックシートに、生成AIの項目が入るようになっています。ルール・教育・記録の3つを答えられるようにしておきます。',u:A+'chusho-kigyo-nerawareru.html'},
+      {q:'ブラウザの拡張機能や議事録ツールなど、AIが組み込まれたツールの利用も把握している。',
+       t:'AIが組み込まれたツールも把握する',f:'拡張機能や議事録ツールは、画面の内容や会話をまるごと社外に送ることがあります。入れてよいものを決めておきます。',u:A+'ai-kakucho-minowake.html'},
+      {q:'退職した人や異動した人の、生成AIのアカウントや共有リンクを整理している。',
+       t:'退職者のアカウントと共有リンクを止める',f:'退職者の個人アカウントに、会社の資料や会話が残ったままになりがちです。退職の手続きに一行足すだけで防げます。',u:A+'taishokusha-ai-account.html'},
+      {q:'新しいAIツールを使いたいとき、誰に申請・相談すればよいかが決まっている。',
+       t:'新しいAIツールの相談先を決める',f:'相談先がないと、各自の判断で使い始めてしまいます。重い申請の仕組みでなくても、窓口を1人決めれば回ります。',u:A+'ai-riyo-shinsei-flow.html'}
+    ]
+  },
+  personal:{
+    name:'個人の診断',
+    items:[
+      {q:'生成AIに入れてはいけない情報を、具体的に3つ以上言える。',
+       t:'入れてはいけない情報を覚える',f:'お客様のメール本文、見積書や契約書、社員の人事情報。現場で手に持っているものの名前で覚えるのが確実です。',u:'/checklist.html'},
+      {q:'お客様の名前・連絡先や、取引先から届いたメールの本文を、そのまま生成AIに貼り付けたことはない。',
+       t:'お客様の情報をそのまま貼らない',f:'お客様の情報を生成AIに入れると、個人情報保護法の問題にもなり得ます。社名を「A社」に、名前を伏せてから使います。',u:A+'kojin-joho-hogoho-seisei-ai.html'},
+      {q:'使っている生成AIで、入力が学習に使われない設定になっているかを確かめたことがある。',
+       t:'学習に使われない設定を確かめる',f:'設定の場所はサービスごとに違います。一度だけ確かめておけば、あとは変わりません。',u:A+'gakushu-sasenai-settei-genkai.html'},
+      {q:'「一時チャット」や「学習に使わない」設定にしても、入力した内容は社外のサーバーに送られると知っている。',
+       t:'設定を変えても、社外には送られる',f:'変わるのは「履歴に残らない」「学習に使われない」だけです。入れてはいけない情報の基準は変わりません。',u:A+'chatgpt-ichiji-chat.html'},
+      {q:'相談するときは、社名を「A社」、金額を「○%」のように置き換えてから入力している。',
+       t:'固有名詞と数字を外してから相談する',f:'たいていの相談は、固有名詞と数字を外しても答えが返ってきます。手間は30秒ほどです。',u:'/checklist.html'},
+      {q:'会社が認めていない生成AIサービスやブラウザの拡張機能を、仕事に使っていない。',
+       t:'会社が認めていないツールを使わない',f:'便利な拡張機能ほど、画面の内容を読み取る権限を持っています。入れる前に、会社に聞いてください。',u:A+'ai-kakucho-minowake.html'},
+      {q:'仕事で使う生成AIのアカウントを、個人で使うアカウントと分けている。',
+       t:'仕事用と個人用のアカウントを分ける',f:'個人のアカウントで仕事の相談をすると、会社の管理も設定も届きません。退職したあとも会話が残ります。',u:A+'gemini-kojin-workspace.html'},
+      {q:'生成AIに社外秘を入れてしまったら、履歴を消す前にやることを知っている。',
+       t:'消す前に、記録して報告する',f:'先にやるのは記録です。入力した文章・日時・サービス名をスクリーンショットで残してから、すぐに報告します。',u:A+'chatgpt-kimitsu-joho-nyuryoku-shita.html'},
+      {q:'ID・パスワード・APIキーを含む文章やプログラムを、生成AIに貼り付けたことはない。',
+       t:'パスワードやAPIキーを貼らない',f:'設定ファイルやエラーの全文には、鍵が入っていることがあります。貼る前に消すか、「xxxx」に置き換えます。',u:A+'code-ai-haritsuke.html'},
+      {q:'上司や取引先を名乗る急ぎの依頼（送金・パスワードなど）は、メール以外の方法で本人に確かめている。',
+       t:'急ぎの依頼は、別の方法で本人に確かめる',f:'生成AIで、本物と見分けのつかない文面が作れるようになりました。電話など、メール以外の方法で確かめます。',u:A+'rouei-to-ai-phishing.html'}
+    ]
+  }
+};
+
+var kind='company', idx=0, ans=[];
+function other(){ return kind==='company' ? 'personal' : 'company'; }
+function show(id){
+  ['v-pick','v-q','v-res'].forEach(function(v){ document.getElementById(v).hidden = (v!==id); });
+  window.scrollTo(0,0);
+}
+function ga(name,params){ try{ if(window.gtag) gtag('event',name,params||{}); }catch(e){} }
+
+function start(k){
+  kind = (k==='personal') ? 'personal' : 'company';
+  idx=0; ans=[];
+  document.getElementById('q-kind').textContent = Q[kind].name;
+  ga('shindan_start',{shindan_type:kind});
+  render(); show('v-q');
+}
+function render(){
+  var items=Q[kind].items, n=items.length;
+  document.getElementById('q-no').textContent = (idx+1)+' / '+n;
+  document.getElementById('q-bar').style.width = (idx/n*100)+'%';
+  document.getElementById('q-text').textContent = items[idx].q;
+  document.getElementById('q-back').style.visibility = idx>0 ? 'visible' : 'hidden';
+  var btns=document.querySelectorAll('.ans button');
+  for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-a')===ans[idx]);
+}
+function answer(a){
+  ans[idx]=a;
+  var n=Q[kind].items.length;
+  if(idx<n-1){ idx++; render(); } else { result(); }
+}
+function back(){ if(idx>0){ idx--; render(); } }
+
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+function result(){
+  var items=Q[kind].items, score=0, fixes=[];
+  for(var i=0;i<items.length;i++){
+    if(ans[i]==='yes') score+=10; else fixes.push(items[i]);
+  }
+  var lv, label, msg;
+  var co = (kind==='company');
+  if(score<=40){
+    lv='lv-ng'; label='危険';
+    msg = co ? '今のままだと、社員がいつ社外秘を入れてもおかしくない状態です。入れてしまっても、会社が気づけません。下の「やること」の上から順に手をつけてください。'
+             : '知らないうちに、入れてはいけない情報を入れている可能性があります。下の「やること」を読んでから、次に生成AIを使ってください。';
+  }else if(score<=70){
+    lv='lv-mid'; label='要注意';
+    msg = co ? '手をつけ始めてはいますが、抜けがあります。漏れるのは、たいてい抜けたところからです。下の「やること」を埋めていきましょう。'
+             : '基本はできていますが、抜けがあります。下の「やること」を確かめておけば、うっかりはかなり減らせます。';
+  }else{
+    lv='lv-ok'; label='しっかりしています';
+    msg = co ? '体制はおおむね整っています。あとは、社員が実際に守れているかと、それを取引先に示せるかです。'
+             : '安全に使えている側です。あとは、新しいツールや機能が出たときにも同じ判断ができるかです。';
+  }
+  if(score===100) msg += co ? ' 教育をした記録として、受講の記録や検定の合格を残しておくと、取引先に説明しやすくなります。'
+                            : ' 身についているかを確かめたいときは、講座の最後の検定（全60問）で試せます。';
+
+  document.getElementById('r-box').className='res '+lv;
+  document.getElementById('r-kind').textContent=Q[kind].name+'の結果';
+  document.getElementById('r-score').textContent=score;
+  document.getElementById('r-level').textContent=label;
+  document.getElementById('r-msg').textContent=msg;
+
+  var fx=document.getElementById('r-fix'), html='';
+  fixes.forEach(function(it){
+    html+='<div class="fix"><div class="ft">'+esc(it.t)+'</div><div class="fd">'+esc(it.f)+'</div>'
+        +'<a href="'+esc(it.u)+'">くわしく読む（無料・登録なし） →</a></div>';
+  });
+  fx.innerHTML=html;
+  document.getElementById('r-fix-sec').hidden = fixes.length===0;
+
+  var cta=document.getElementById('r-cta');
+  if(co){
+    cta.innerHTML='<h2>社員教育と、その記録まで、まとめて</h2>'
+      +'<p>AI Security Lab の講座は、生成AIの情報漏洩対策を全36レッスンで学ぶオンライン講座です。法人プランなら、受講の状況を管理画面で確かめられます。</p>'
+      +'<ul><li>受講者ごとの修了証と、受講の記録</li><li>社内ルール・報告の手順を作るワーク</li><li>講座の最後に、生成AI情報漏洩対策検定（当社の民間検定・全60問）</li></ul>'
+      +'<p>序章とレッスン01は、登録なしで読めます。</p>'
+      +'<div class="row"><a class="btn btn-p" href="https://ai-security-lab.com/#plans">法人プランを見る</a>'
+      +'<a class="btn btn-s" href="https://ai-security-lab.com/">無料のレッスンを読む</a></div>';
+  }else{
+    cta.innerHTML='<h2>迷わず判断できるようになるには</h2>'
+      +'<p>AI Security Lab の講座は、生成AIの情報漏洩対策を全36レッスンで学ぶオンライン講座です。ChatGPT・Gemini・Copilot・Claude の設定から、入れてしまったときの対応まで扱います。</p>'
+      +'<ul><li>修了すると修了証</li><li>講座の最後に、生成AI情報漏洩対策検定（当社の民間検定・全60問）</li></ul>'
+      +'<p>序章とレッスン01は、登録なしで読めます。</p>'
+      +'<div class="row"><a class="btn btn-p" href="https://ai-security-lab.com/">無料のレッスンを読む</a>'
+      +'<a class="btn btn-s" href="https://ai-security-lab.com/#plans">講座の内容と料金</a></div>';
+  }
+  document.getElementById('r-other').textContent = (co ? '個人の診断' : '会社の診断')+'もやってみる';
+  ga('shindan_complete',{shindan_type:kind, score:score, shindan_level:lv.replace('lv-','')});
+  show('v-res');
+}
+
+/* ?type=company / ?type=personal で、選ぶ画面を飛ばして始める（LINE などから） */
+(function(){
+  var m=/[?&]type=(company|personal)\b/.exec(location.search);
+  if(m) start(m[1]);
+})();
+</script>
+</body>
+</html>
