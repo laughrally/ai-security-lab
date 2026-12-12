@@ -31,8 +31,13 @@ function initSupabase(){
       gaPurchaseFromReturn();
       setTimeout(()=>{
         openAuthModal();
-        setAuthMsg('success','🎉 決済が完了しました！登録したメールアドレスとパスワードでログインしてください。');
+        setAuthMsg('success','お申し込みありがとうございます。クレジットカードは数分以内に、銀行振込はご入金を確認したあとに、「【AI Security Lab】パスワードを設定してください」というメールをお送りします。メールのボタンからパスワードを決めると、そのままログインした状態になります。メールが届かないときは、迷惑メールのフォルダもご確認ください。');
       }, 500);
+    }
+    // 記事・チェックリストなどのページの「ログイン」から来たとき（?login=1）
+    if(urlParams.get('login') === '1'){
+      history.replaceState(null, '', window.location.pathname + window.location.hash);
+      setTimeout(() => { if(!currentUser) openAuthModal(); }, 800);
     }
     if(urlParams.get('payment') === 'cancel'){
       history.replaceState(null, '', window.location.pathname);
@@ -228,6 +233,15 @@ function updateCertificateUI(){
   } else {
     formBox.style.display = '';
     if(upgradeBox) upgradeBox.remove();
+    // 法人のお申し込みで受講している人は、会社名を申込の名前で入れておく（空欄のときだけ）
+    const co = document.getElementById('cert-company');
+    if(co && !co.value && planKey(currentUserPlan) === 'corporate' && !updateCertificateUI._asked){
+      updateCertificateUI._asked = true;
+      apiFetch('/api/me/corporate', { method: 'GET' }).then(r => {
+        const name = r && (r.company || (r.corporate && r.corporate.company));
+        if(name && !co.value) co.value = name;
+      }).catch(() => {});
+    }
   }
 }
 
@@ -252,6 +266,8 @@ function updateAuthUI(){
     if(navLogin)      navLogin.style.display   = 'none';
     if(navProblem)    navProblem.style.display  = 'none';
     if(navProg)       navProg.style.display    = 'inline-flex';
+    ['nav-curriculum', 'nav-lessons'].forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'none'; });
+    const acct = document.getElementById('nav-account'); if(acct) acct.style.display = '';
     // FABはCSSのlearn-wrapper.show連動で制御（JS側では触らない）
     if(progBar)       progBar.classList.add('show');
     if(pricingSection) pricingSection.style.display = 'none';
@@ -272,6 +288,9 @@ function updateAuthUI(){
     if(navLogin)      navLogin.style.display   = '';
     if(navProblem)    navProblem.style.display  = '';
     if(navProg)       navProg.style.display    = 'none';
+    ['nav-curriculum', 'nav-lessons'].forEach(id => { const el = document.getElementById(id); if(el) el.style.display = ''; });
+    const acct = document.getElementById('nav-account'); if(acct) acct.style.display = 'none';
+    if(typeof closeAcctMenu === 'function') closeAcctMenu();
     // FABはCSSのlearn-wrapper.show連動で制御
     if(progBar)       progBar.classList.remove('show');
     if(pricingSection) pricingSection.style.display = '';
@@ -325,7 +344,15 @@ function applyPlanLock(){
 /* ===== 認証モーダル制御 ===== */
 function openAuthModal(){
   document.getElementById('auth-overlay').classList.remove('hidden');
-  setAuthMsg('', '');
+  toggleAuthMode('login');
+}
+// パスワードの表示・非表示（V2）
+function toggleAuthPw(btn){
+  const el = document.getElementById('auth-pw');
+  if(!el) return;
+  const show = el.type === 'password';
+  el.type = show ? 'text' : 'password';
+  if(btn){ btn.textContent = show ? '隠す' : '表示'; btn.setAttribute('aria-pressed', show ? 'true' : 'false'); }
 }
 function closeAuthModal(){
   document.getElementById('auth-overlay').classList.add('hidden');
@@ -341,6 +368,8 @@ function toggleAuthMode(mode){
   document.getElementById('auth-form-newpw' ).style.display = mode==='newpw'  ? 'block' : 'none';
   const titles = {login:'受講者ログイン', reset:'パスワードの再設定', newpw:'新しいパスワードを設定'};
   document.getElementById('auth-modal-title').textContent = titles[mode] || '受講者ログイン';
+  const sub = document.getElementById('auth-modal-sub');
+  if(sub) sub.hidden = mode !== 'login';
   setAuthMsg('', '');
 }
 
@@ -404,6 +433,7 @@ async function signOut(){
   if(!_supabase) return;
   // ログアウト時に、この端末に残る受講データを消す（共用PCで次の人の記録に混ざらないように）。
   LOCAL_LEARN_KEYS.forEach(k => store.remove(k));
+  try { if(/^#learn\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch(e){}
   currentCertifiedEarlier = false;
   currentExamPassed = false;
   await _supabase.auth.signOut();

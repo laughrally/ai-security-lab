@@ -159,6 +159,7 @@ async function corpSubmit(){
     if(e !== contactEmail.toLowerCase() && !admins.includes(e)) admins.push(e);
   }
   if(!billing){ corpMsg('error','お支払いの時期をお選びください。'); return; }
+  if(!document.getElementById('corp-agree')?.checked){ corpMsg('error','特定商取引法に基づく表記・利用規約・プライバシーポリシーをご確認のうえ、同意のチェックを入れてください。'); return; }
 
   btn.disabled = true;
   const original = btn.textContent;
@@ -169,7 +170,7 @@ async function corpSubmit(){
     const res = await fetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ company, contactName, contactEmail, plan: 'corporate', note, participants, admins, website, billing }),
+      body: JSON.stringify({ company, contactName, contactEmail, plan: 'corporate', note, participants, admins, website, billing, agreed: true }),
     });
     const data = await res.json().catch(() => ({}));
     if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }
@@ -190,6 +191,44 @@ async function corpSubmit(){
     btn.disabled = false;
     btn.textContent = original;
   }
+}
+
+// Excel などから「お名前<TAB>メールアドレス」を貼り付けて、受講者の欄に入れる（空いている行から埋め、足りなければ足す）
+function corpBulkApply(){
+  const ta = document.getElementById('corp-bulk-text');
+  const text = (ta?.value || '').trim();
+  if(!text){ corpMsg('error', '貼り付ける内容がありません。'); return; }
+  const people = [], bad = [];
+  text.split(/\r?\n/).map(x => x.trim()).filter(Boolean).forEach(line => {
+    const cols = line.split(/\t|,|，/).map(x => x.trim()).filter(Boolean);
+    const email = cols.find(c => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c));
+    const name = cols.find(c => c !== email);
+    // 見出しの行（「氏名」「メール」など）は飛ばす
+    if(!email){ if(!/名前|氏名|メール|mail/i.test(line)) bad.push(line); return; }
+    people.push({ name: name || '', email });
+  });
+  if(!people.length){ corpMsg('error', 'メールアドレスの入った行がありません。'); return; }
+  const wrap = document.getElementById('corp-rows');
+  const rows = () => [...wrap.querySelectorAll('.corp-row')];
+  const isEmpty = r => [...r.querySelectorAll('input')].every(i => !i.value.trim());
+  let added = 0;
+  for(const p of people){
+    let r = rows().find(isEmpty);
+    if(!r){
+      if(rows().length >= CORP_MAX_SEATS) break;
+      corpAddRow(); r = rows().find(isEmpty);
+    }
+    if(!r) break;
+    const inputs = r.querySelectorAll('input');
+    inputs[0].value = p.name; inputs[1].value = p.email;
+    added++;
+  }
+  corpRecalc();
+  const over = people.length - added;
+  corpMsg(bad.length || over ? 'error' : 'success',
+    `${added}名を受講者の欄に入れました。` + (over ? `（${CORP_MAX_SEATS}名を超えた ${over}名は入れていません）` : '')
+    + (bad.length ? `メールアドレスが見つからない行がありました：${bad.slice(0, 3).join(' ／ ')}` : '') + (people.some(p => !p.name) ? 'お名前の無い行は、欄に直接入れてください。' : ''));
+  if(!bad.length) ta.value = '';
 }
 
 // https://ai-security-lab.com/#corp で法人申込を直接開く（営業メールのリンク用）

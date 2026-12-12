@@ -1585,3 +1585,73 @@ footer a, .nright a, .fnav a{padding-block:4px;display:inline-block}
 /* 法人申込のプランの説明（2026-12-12。法人プランだけ） */
 .corp-plan-box{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--text)}
 #plan-pick-overlay .pp-err{color:var(--red)}
+
+  /* ===== 2026-12-12 使い勝手の精査での修正 ===== */
+  /* ログイン画面の ✕・パスワードの表示 */
+  .auth-box{position:relative}
+  .auth-box .form-close{position:absolute;top:12px;right:12px}
+  .pw-wrap{position:relative;display:flex}
+  .pw-wrap input{flex:1;padding-right:64px}
+  .pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:1px solid var(--border2);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--text2);cursor:pointer;min-height:30px}
+  .gm-links{text-align:center;margin-top:14px;font-size:13px;color:var(--text3)}
+  .gm-links a{color:var(--text2)}
+  /* 法人の申込：まとめて貼り付け */
+  .corp-bulk{margin-top:10px;font-size:13px;color:var(--text2)}
+  .corp-bulk summary{cursor:pointer}
+  /* ヘッダーのアカウントのメニュー */
+  .nav-acct-btn{background:none;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  #acct-menu{position:fixed;top:60px;right:12px;z-index:700;background:var(--bg);color:var(--text);border:1px solid var(--border2);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);min-width:260px;max-width:calc(100vw - 24px);padding:6px 0}
+  #acct-menu[hidden]{display:none}
+  .acct-head{padding:10px 16px 8px;border-bottom:1px solid var(--border);margin-bottom:4px}
+  .acct-email{font-size:13px;font-weight:600;word-break:break-all}
+  .acct-plan{font-size:12px;color:var(--text3);margin-top:2px}
+  .acct-item{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 16px;font-size:13.5px;color:var(--text);cursor:pointer;font-family:inherit;min-height:40px}
+  .acct-item:hover,.acct-item:focus-visible{background:var(--bg2)}
+  .acct-logout{border-top:1px solid var(--border);margin-top:4px;color:var(--red)}
+  /* スマホの目次の ✕ */
+  #sb-header{display:flex;align-items:center;justify-content:space-between}
+  #sb-close{display:none;background:none;border:1px solid var(--border2);border-radius:8px;width:36px;height:36px;font-size:15px;color:var(--text2);cursor:pointer}
+  @media (max-width:860px){ #sb-close{display:block} }
+  .sb-row-special .sb-row-title{font-weight:700}
+  /* 知らせ・小窓（検索・領収書） */
+  #asl-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:900;background:#0f172a;color:#fff;border-radius:10px;padding:12px 18px;font-size:13.5px;max-width:calc(100vw - 32px);line-height:1.7;transition:all .2s}
+  #asl-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #asl-toast.is-error{background:#991b1b}
+  .asl-dlg-overlay{position:fixed;inset:0;z-index:650;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:70px 16px 24px;overflow-y:auto}
+  .asl-dlg-overlay[hidden]{display:none}
+  .asl-dlg{position:relative;background:var(--bg);color:var(--text);border-radius:14px;max-width:720px;width:100%;padding:24px}
+  .asl-dlg-title{font-size:18px;font-weight:700;margin:0 0 14px}
+  .asl-dlg-close{position:absolute;top:12px;right:12px;background:none;border:1px solid var(--border2);border-radius:8px;width:36px;height:36px;cursor:pointer;color:var(--text2);font-size:15px}
+  .asl-muted{font-size:13px;color:var(--text3);line-height:1.8}
+  .asl-search-input{width:100%;padding:12px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--bg);color:var(--text);font-size:15px}
+  .asl-search-res{margin-top:12px;max-height:60vh;overflow-y:auto}
+  .asl-search-h{font-size:12px;color:var(--text3);margin:12px 0 4px;font-weight:700}
+  .asl-search-item{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:6px;color:var(--text);font-size:13.5px;cursor:pointer;font-family:inherit;line-height:1.7}
+  .asl-search-item span{display:block;font-size:12.5px;color:var(--text3)}
+  .asl-search-item mark{background:#fde68a;color:inherit;padding:0 1px}
+  .search-hit{outline:3px solid #fbbf24;outline-offset:4px;border-radius:4px;transition:outline-color 1s}
+  .asl-receipts{list-style:none;padding:0;margin:8px 0 0}
+  .asl-receipts li{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:10px 0;border-top:1px solid var(--border);font-size:13.5px}
+  .asl-receipts a{margin-left:auto}
+  /* 法人の管理者：受講者の進捗 */
+  .corp-sum{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text2);margin:0 0 8px}
+  .corp-sum .warn b{color:var(--red)}
+  .corp-stale td{background:rgba(245,158,11,.08)}
+  .corp-pbtn{background:var(--bg2);color:var(--text2);border:1px solid var(--border2);border-radius:8px;padding:9px 14px;font-size:13px;cursor:pointer;min-height:40px;font-family:inherit}
+  /* 運営の画面 */
+  .adm-jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .adm-jump button{background:var(--bg2);border:1px solid var(--border2);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--text2);cursor:pointer}
+  .adm-filter{display:inline-flex;gap:8px;flex-wrap:wrap;margin:0 0 14px 10px;vertical-align:top}
+  .adm-filter select,.adm-filter input{padding:8px 10px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);font-size:13px}
+  .adm-filter input{min-width:240px}
+  .adm-person{padding:2px 0}
+  .adm-person-acts{margin-left:6px}
+  .adm-badge{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;margin-left:4px;border:1px solid var(--border2);color:var(--text3)}
+  .adm-badge.ok{color:var(--green);border-color:rgba(22,163,74,.35)}
+  .adm-badge.warn{color:#b45309;border-color:rgba(180,83,9,.35)}
+  .adm-btn{margin:2px 4px 2px 0;background:transparent;color:var(--text2);border:1px solid var(--border2);border-radius:6px;padding:3px 9px;font-size:11.5px;cursor:pointer;font-family:inherit}
+  .adm-btn.strong{background:var(--red-s);color:#fff;border:none;padding:7px 12px;font-size:12px}
+  .adm-replace{margin:4px 0 8px 12px;padding:8px 10px;border-left:3px solid var(--border2)}
+  .adm-replace input{padding:6px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);font-size:13px;margin:2px 4px 2px 0}
+  .adm-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+  .adm-table th,.adm-table td{text-align:left;padding:6px;border-top:1px solid var(--border)}

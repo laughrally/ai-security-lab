@@ -80,7 +80,9 @@ async function ensureLessonLoaded(tabId){
         '<div class="lc"><div class="lb">'
         + '<p style="color:var(--red);font-weight:600">レッスンを読み込めませんでした。</p>'
         + '<p style="opacity:.75;font-size:14px">' + msg.innerHTML + '</p>'
-        + '<p><button class="btn-complete" onclick="reloadLesson(\'' + tabId + '\')">もう一度読み込む</button></p>'
+        + (e && e.status === 401
+          ? '<p style="font-size:14px">ログインの有効期限が切れました。もう一度ログインしてください。</p><p><button class="btn-complete" onclick="openAuthModal()">ログインする</button></p>'
+          : '<p><button class="btn-complete" onclick="reloadLesson(\'' + tabId + '\')">もう一度読み込む</button></p>')
         + '</div></div>';
     } finally {
       delete _lessonLoading[tabId];
@@ -106,10 +108,28 @@ function renderOnboard(){
   const box = document.getElementById('learn-onboard');
   if(!box || !currentUser || !currentUserPlan) return;
   const key = 'asl_onboard_closed:' + currentUser.id;
-  if(store.get(key) || loadCompleted().length > 0){ box.hidden = true; box.innerHTML = ''; return; }
-  if(!box.hidden && box.innerHTML) return;
   const plan = planKey(currentUserPlan);
   const paid = isPaidPlan(plan);
+  const manager = !paid && isCorpManager();
+  if(store.get(key) || (!manager && loadCompleted().length > 0)){ box.hidden = true; box.innerHTML = ''; return; }
+  if(!box.hidden && box.innerHTML) return;
+  // 法人の管理者（受講しない人）：購入の案内ではなく、進捗の見方を出す
+  if(manager){
+    const companies = [...new Set(_corpApps.map(a => a.company))].join('・');
+    box.innerHTML = `<div class="ob-card" role="region" aria-label="管理者のかたへ">
+      <button type="button" class="ob-close" aria-label="案内を閉じる" onclick="closeOnboard()">×</button>
+      <div class="ob-title">管理者のかたへ（${escHtml(companies)}）</div>
+      <ol class="ob-steps">
+        <li>このアカウントは、受講者の進捗を見るためのものです（受講のプランは付いていません）。</li>
+        <li>「受講者の進捗」で、全員のレッスン・章末ワーク・確認テスト・検定の状況と学習時間を見られます。CSV にも書き出せます。</li>
+        <li>受講が止まっている人には、進捗の画面からまとめてメールを作れます。</li>
+        <li>受講者を足す・入れ替える、管理者を変えるときは、進捗の画面の「運営に連絡する」からご連絡ください。</li>
+        <li>序章と L01 は、どなたでもお読みいただけます（受講者が学ぶ内容の確認に）。</li>
+      </ol>
+      <div class="ob-actions"><button type="button" class="form-submit ob-btn" onclick="closeOnboard();openCorpProgress()">受講者の進捗を見る →</button></div></div>`;
+    box.hidden = false;
+    return;
+  }
   const chs = COURSE.workChapters[plan] || 0;
   const steps = [];
   if(paid){
@@ -118,12 +138,14 @@ function renderOnboard(){
     if(chs) steps.push(`各章の終わりに、章末ワーク（記述${COURSE.rules.workQuestions}問）を提出し、章末確認テスト（${COURSE.rules.testQuestions}問中${COURSE.rules.testPass}問以上で合格）を受けます（全${chs}章）。`);
     steps.push(`全章を終えたら、${COURSE.examName}（${COURSE.rules.examQuestions}問・${COURSE.rules.examPass}問以上で合格、${COURSE.rules.examMinutes}分）を受けます。`);
     steps.push('条件をすべて満たすと、目次の下の「修了証の申請」から申請できます。');
+    // 法人の受講者には、進捗が会社の管理者に見えることを伝える（プライバシーポリシーにも記載）
+    if(plan === 'corporate') steps.push('あなたの受講状況（レッスン・章末ワーク・確認テスト・検定の状況と学習時間）は、お申し込みの会社の管理者が見られます。章末ワークの回答の内容は見られません。');
   } else {
     steps.push('序章と L01 は無料でお読みいただけます。');
     steps.push('L02 以降は、ご購入後に受講できます。');
   }
   const first = planTabsOrdered().find(id => ALL_LESSONS_LIST.includes(id)) || 'intro';
-  const label = PLAN_LABELS_JA[currentUserPlan] ? PLAN_LABELS_JA[currentUserPlan].name : paid ? '全課程' : '無料登録';
+  const label = paid ? (PLAN_LABELS_JA[currentUserPlan] ? PLAN_LABELS_JA[currentUserPlan].name : '全課程') : '序章・L01 は無料';
   box.innerHTML = `<div class="ob-card" role="region" aria-label="最初の一歩">
     <button type="button" class="ob-close" aria-label="案内を閉じる" onclick="closeOnboard()">×</button>
     <div class="ob-title">最初の一歩（${escHtml(label)}）</div>
@@ -217,7 +239,7 @@ function fixLessonNav(tabId){
   if(prev) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',-1);return false;" class="lnbtn"><span class="lnl">← PREV</span><span class="lnt">${escHtml(tabLabel(prev))}</span></a>`;
   if(next) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',1);return false;" class="lnbtn" style="text-align:right"><span class="lnl">NEXT →</span><span class="lnt">${escHtml(tabLabel(next))}</span></a>`;
   // 無料公開の終わりでは、料金プランの案内を開けるようにする
-  else if(!isPaidPlan(currentUserPlan || 'free')) html += `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">無料公開はここまで</span><span class="lnt">L02 以降はご購入後に受講できます →</span></a>`;
+  else if(!isPaidPlan(currentUserPlan || 'free') && !isCorpManager()) html += `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">無料公開はここまで</span><span class="lnt">L02 以降はご購入後に受講できます →</span></a>`;
   nav.innerHTML = html;
 }
 window.fixLessonNav = fixLessonNav;
@@ -237,8 +259,10 @@ function buildSideNav(completed){
   if(!window._aslResumed && currentUserPlan){
     window._aslResumed = true;
     try {
-      const last = store.getJSON('asl_last_tab', null);
-      if(last && last.u === currentUser.id && last.t && last.t !== currentTab && tabOpenable(last.t)){
+      const fromUrl = learnHashTab();
+      const last = fromUrl ? { u: currentUser.id, t: fromUrl } : store.getJSON('asl_last_tab', null);
+      const resumable = t => t === 'records' ? tabDenyReason(t) === null : tabOpenable(t);
+      if(last && last.u === currentUser.id && last.t && last.t !== currentTab && resumable(last.t)){
         currentTab = last.t;
         setTimeout(() => window.switchTab(last.t), 0);   // 中身の読み込み（ワーク・テスト・修了証）を通常の経路で行う
       } else if(!last && completed.length){
@@ -267,11 +291,13 @@ function buildSideNav(completed){
   const pct = total ? done / total * 100 : 0;
   if(fill) fill.style.width = pct + '%';
   if(cnt) cnt.textContent = done + ' / ' + total;
+  // 受講するレッスンが無い人（管理者など）には、0 / 0 の進捗を出さない
+  ['sb-footer-label', 'sb-footer-track'].forEach(id => { const el = document.getElementById(id); if(el) el.style.display = total ? '' : 'none'; });
   // 修了条件のうちレッスン以外（ワーク・テスト・試験）も一目でわかるように
   const sub = document.getElementById('sb-footer-sub');
   if(sub){
     const sm = window._recSummary, pl = currentUserPlan || '';
-    if(pl === 'free') sub.textContent = '受講プランなし（担当者用・無料登録）';
+    if(pl === 'free') sub.textContent = isCorpManager() ? '法人の管理者用のアカウント（受講プランなし）' : '受講プランなし（序章・L01 をお読みいただけます）';
     else if(sm && sm.chaptersTotal){
       sub.textContent = '章末ワーク ' + (sm.chaptersSubmitted || 0) + '/' + sm.chaptersTotal + '章 ・ 確認テスト ' + (sm.testPassedChapters || 0) + '/' + sm.chaptersTotal + '章'
         + (isPaidPlan(pl) ? ' ・ 検定 ' + ((sm.examPassed || currentExamPassed) ? '合格' : '未') : '');
@@ -348,10 +374,14 @@ function buildSideNav(completed){
   if(!list.querySelector('[data-gl-row]')){
     const div = document.createElement('div');
     div.setAttribute('data-gl-row', '1');
-    div.innerHTML = '<div class="sb-ch-label">調べる</div><div class="sb-row' + (currentTab === 'glossary' ? ' active' : '') + '" data-tab="glossary" onclick="switchTab(&#39;glossary&#39;);closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">📘</span><span class="sb-row-title">用語集</span></div>';
+    div.innerHTML = '<div class="sb-ch-label">調べる</div>'
+      + (isPaidPlan(currentUserPlan || 'free') ? '<div class="sb-row" tabindex="0" role="button" onclick="openLessonSearch()"><div class="sb-row-dot"></div><span class="sb-row-num">🔎</span><span class="sb-row-title">レッスンを探す</span></div>' : '')
+      + '<div class="sb-row' + (currentTab === 'glossary' ? ' active' : '') + '" data-tab="glossary" onclick="switchTab(&#39;glossary&#39;);closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">📘</span><span class="sb-row-title">用語集</span></div>';
     list.appendChild(div);
   }
 
+  // 管理者・運営の入口を目次の先頭に
+  renderSpecialRows();
   // プランロック適用
   applyPlanLock();
   renderOnboard();
@@ -408,11 +438,24 @@ function buildProgressPanel(){
   if(!panel) return;
   const completed = loadCompleted();
   let html = '';
+  // 法人の管理者：受講者の進捗を一番上に
+  if(isCorpManager()){
+    html += `<div class="sb-ch-label">法人のお申し込み</div>
+    <div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openCorpProgress()">
+      <div class="sb-row-dot"></div>
+      <span class="sb-row-num">👥</span>
+      <span class="sb-row-title">受講者の進捗（管理者用）</span>
+    </div>`;
+  }
+  let lockedShown = false;
   CHAPTER_DATA.forEach(ch => {
-    // 受講できない章（無料登録の方）は、鍵付きで1行だけ出す
+    // 受講できない章（受講プランの無い方）は、まとめて1行だけ出す。管理者には購入の案内を出さない
     if(ch.tag !== '序章' && !ch.lessons.some(id => getPlanLessons().includes(id))){
-      html += `<div class="sb-dash-ch sb-dash-locked"><div class="sb-dash-ch-head"><div><span class="sb-dash-ch-tag">${ch.tag}</span>${ch.name}</div>
-        <button type="button" class="sb-dash-wt-item" onclick="showPlans()">🔒 ご購入後に受講できます</button></div></div>`;
+      if(lockedShown) return;
+      lockedShown = true;
+      html += `<div class="sb-dash-ch sb-dash-locked"><div class="sb-dash-ch-head"><div>第1章〜第7章</div>`
+        + (isCorpManager() ? '<span class="sb-dash-wt-item">受講プランの方が受講します</span>' : '<button type="button" class="sb-dash-wt-item" onclick="showPlans()">🔒 ご購入後に受講できます</button>')
+        + `</div></div>`;
       return;
     }
     const done = ch.lessons.filter(id => completed.includes(id));
@@ -439,15 +482,6 @@ function buildProgressPanel(){
       <div class="sb-row-dot"></div>
       <span class="sb-row-num">🎓</span>
       <span class="sb-row-title">修了証の申請</span>
-    </div>`;
-  }
-  // 法人の担当者：受講者の進捗
-  if(_corpApps && _corpApps.length){
-    html += `<div class="sb-ch-label" style="margin-top:14px">法人のお申し込み</div>
-    <div class="sb-row" tabindex="0" role="button" onclick="openCorpProgress()">
-      <div class="sb-row-dot"></div>
-      <span class="sb-row-num">👥</span>
-      <span class="sb-row-title">受講者の進捗（管理者用）</span>
     </div>`;
   }
   // 受講記録（実績レポート）への導線

@@ -164,7 +164,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=0638d4831b">
+<link rel="stylesheet" href="/assets/app.css?v=a100e22931">
 </head>
 <body>
 <script>/* ダークモードを本文の描画前に適用する（以前は読み込み後に切り替えて一瞬白く光った。2026-11-22） */try{var _t=localStorage.getItem('theme');if(_t==='dark'||(!_t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.body.classList.add('dark')}catch(e){}</script>
@@ -176,7 +176,7 @@
     <button class="form-close" onclick="closeFormModal()">✕</button>
     <div class="form-plan-badge" id="form-plan-label">INDIVIDUAL</div>
     <div class="form-title">受講登録・お支払い</div>
-    <div class="form-sub">以下をご入力ください。決済完了後、そのままログインできます。</div>
+    <div class="form-sub">以下をご入力ください。お支払いのあと、パスワード設定のメールが届きます。メールのボタンからパスワードを決めると、受講を始められます。</div>
     <div class="form-msg" id="form-msg"></div>
 
     <div class="form-field">
@@ -190,6 +190,7 @@
     <div class="form-field">
       <label>電話番号<span>*</span></label>
       <input type="tel" id="form-tel" placeholder="090-0000-0000" autocomplete="tel">
+      <div style="font-size:11px;color:var(--text4);margin-top:5px">メールが届かないときなど、ご連絡が必要な場合にだけ使います</div>
     </div>
     <div class="form-field">
       <label>メールアドレス<span>*</span></label>
@@ -265,6 +266,12 @@
       <div style="font-size:11px;color:var(--text4);margin:-2px 0 10px">お名前は修了証に記載します。メールアドレスはログインIDとパスワード設定メールの宛先になります。<span id="corp-seats-note">5名までは同じ金額です。お申し込みのあとに受講者を足す場合は、お問い合わせください。</span></div>
       <div id="corp-rows"></div>
       <button type="button" onclick="corpAddRow()" style="width:100%;padding:9px;border:1px dashed var(--border2);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit">＋ 受講者を追加</button>
+      <details class="corp-bulk">
+        <summary>Excel などからまとめて貼り付ける</summary>
+        <div style="font-size:11px;color:var(--text4);margin:8px 0 6px">1行に1人、「お名前」と「メールアドレス」の2列をそのまま貼り付けてください（タブ・カンマ区切りのどちらでも）。</div>
+        <textarea id="corp-bulk-text" rows="4" placeholder="山田 太郎	taro@example.co.jp&#10;佐藤 花子	hanako@example.co.jp" style="width:100%;padding:10px;border:1px solid var(--border2);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px;font-family:inherit"></textarea>
+        <button type="button" onclick="corpBulkApply()" style="margin-top:6px;padding:8px 14px;border:1px solid var(--border2);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit">受講者の欄に入れる</button>
+      </details>
     </div>
 
     <div class="form-field">
@@ -306,6 +313,19 @@
       </div>
     </div>
 
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:12px;color:var(--text2);line-height:1.7">
+      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:8px">📋 お申し込み内容の確認</div>
+      <table style="width:100%;border-collapse:collapse">
+        <tr><td style="padding:3px 0;color:var(--text3);white-space:nowrap;width:90px;vertical-align:top">お支払い</td><td style="padding:3px 0">請求書（クレジットカードまたは銀行振込）。お申し込みの時点ではお支払いは発生しません</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text3);vertical-align:top">提供時期</td><td style="padding:3px 0">ご入金の確認後、受講者ごとにアカウントを発行し、パスワード設定のメールをお送りします</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text3);vertical-align:top">返金・解除</td><td style="padding:3px 0">ご入金の前は、ご連絡いただければ取り消せます。アカウントの発行後は、デジタルコンテンツのため原則返金できません（サービスに重大な瑕疵がある場合を除く）</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text3);vertical-align:top">進捗の確認</td><td style="padding:3px 0">ご担当者・管理者は、受講者のレッスン・章末ワーク・確認テスト・検定の状況と学習時間を見られます（回答の内容は見られません）。受講者の方にもお伝えください</td></tr>
+      </table>
+    </div>
+    <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;cursor:pointer;font-size:13px;color:var(--text2)">
+      <input type="checkbox" id="corp-agree" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--accent)">
+      <span><a href="/tokusho.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">特定商取引法に基づく表記</a>・<a href="#" onclick="window.openLegalModal('terms');return false;" style="color:var(--accent)">利用規約</a>・<a href="#" onclick="window.openLegalModal('privacy');return false;" style="color:var(--accent)">プライバシーポリシー</a>に同意します</span>
+    </label>
     <button class="form-submit" id="corp-submit" onclick="corpSubmit()">この内容で申し込む</button>
     <div class="form-note" style="margin-top:14px">
       送信後、受講申込確認書（PDF）をメールでお送りします。<br>
@@ -317,9 +337,10 @@
 <!-- ===== AUTH MODAL ===== -->
 <div id="auth-overlay" class="hidden">
   <div class="auth-box">
+    <button class="form-close" onclick="closeAuthModal()" aria-label="閉じる">✕</button>
     <div class="auth-logo">AI<span>Security</span>Lab</div>
     <div class="auth-title" id="auth-modal-title">受講者ログイン</div>
-    <div class="auth-sub" id="auth-modal-sub">序章と L01 はログインなしでお読みいただけます。<br>L02 以降は、ご購入後に届くメールからパスワードを設定し、お申し込みのメールアドレスでログインしてください。</div>
+    <div class="auth-sub" id="auth-modal-sub">序章と L01 はログインなしでお読みいただけます。<br>L02 以降は、ご購入後に届くメールからパスワードを設定し、お申し込みのメールアドレスでログインしてください。<br>法人のお申し込みで「進捗を見る人（管理者）」になった方も、届いたメールで設定したパスワードでログインできます。</div>
     <div class="auth-msg" id="auth-msg"></div>
 
     <!-- メール+PW フォーム -->
@@ -330,7 +351,7 @@
       </div>
       <div class="auth-field">
         <label>パスワード</label>
-        <input type="password" id="auth-pw" placeholder="••••••••" autocomplete="current-password">
+        <div class="pw-wrap"><input type="password" id="auth-pw" placeholder="パスワード" autocomplete="current-password"><button type="button" class="pw-toggle" onclick="toggleAuthPw(this)" aria-label="パスワードを表示" aria-pressed="false">表示</button></div>
       </div>
       <button class="auth-btn-email" onclick="signInWithEmail()">ログイン</button>
       <!-- 新規登録はしない（2026-11-23）。アカウントはご購入・法人のお申込みのあと Worker が作り、パスワード設定のメールが届く -->
@@ -339,7 +360,7 @@
         <a onclick="closeAuthModal();showPlans()">料金プランを見る</a>
       </div>
       <div style="text-align:center;margin-top:10px">
-        <a onclick="toggleAuthMode('reset')" style="font-size:12px;color:var(--text3);cursor:pointer;text-decoration:underline">パスワードをお忘れの方</a>
+        <a onclick="toggleAuthMode('reset')" style="font-size:12px;color:var(--text3);cursor:pointer;text-decoration:underline">パスワードをお忘れですか？</a>
       </div>
     </div>
 
@@ -357,11 +378,11 @@
     <div id="auth-form-newpw" style="display:none">
       <div class="auth-field">
         <label>新しいパスワード（10文字以上）</label>
-        <input type="password" id="auth-newpw" placeholder="••••••••" autocomplete="new-password">
+        <input type="password" id="auth-newpw" placeholder="10文字以上" autocomplete="new-password">
       </div>
       <div class="auth-field">
         <label>パスワード確認</label>
-        <input type="password" id="auth-newpw2" placeholder="••••••••" autocomplete="new-password">
+        <input type="password" id="auth-newpw2" placeholder="もう一度" autocomplete="new-password">
       </div>
       <button class="auth-btn-email" onclick="updatePassword()">パスワードを更新する</button>
     </div>
@@ -390,11 +411,13 @@
     <a href="#plans" class="ncta" id="nav-cta">受講を始める</a>
     <a href="#" id="nav-login" onclick="openAuthModal();return false;" class="nav-login-link">ログイン</a>
     <button class="ncta" id="nav-progress" onclick="openProgressPanel();return false;" style="display:none;background:var(--green-s)!important;border:none;cursor:pointer;font-family:inherit">📊 進捗 0/0</button>
+    <button id="nav-account" class="nav-acct-btn" onclick="toggleAcctMenu()" aria-label="アカウントのメニュー" aria-haspopup="true" aria-expanded="false" style="display:none">👤</button>
     <button id="guide-toggle" onclick="openGuideModal()" aria-label="使い方ガイド" style="background:none;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--text3);transition:all .2s;flex-shrink:0;font-weight:700" id="guide-toggle-btn">?</button>
     <button id="dark-toggle" onclick="toggleDark()" aria-label="ダークモード切替" style="background:none;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text3);transition:all .2s;flex-shrink:0">☀️</button>
   </div>
 </nav>
 <div id="nav-progress-bar"><div id="nav-progress-fill"></div></div>
+<div id="acct-menu" role="menu" aria-label="アカウントのメニュー" hidden></div>
 
 <!-- ===== 使い方ガイドモーダル ===== -->
 <div id="guide-modal-overlay" onclick="if(event.target===this)closeGuideModal()">
@@ -409,7 +432,7 @@
         <div class="gm-step-num">1</div>
         <div class="gm-step-icon">📖</div>
         <div class="gm-step-title">レッスンを受講する</div>
-        <div class="gm-step-desc">左のサイドバーからレッスンを選択。序章・L01は無料、L02以降はログイン後に閲覧できます。</div>
+        <div class="gm-step-desc">目次（スマホは左下の ≡）からレッスンを選択。序章・L01は無料、L02以降はご購入後に受講できます。</div>
       </div>
       <div class="gm-step">
         <div class="gm-step-num">2</div>
@@ -427,7 +450,7 @@
         <div class="gm-step-num">4</div>
         <div class="gm-step-icon">🎓</div>
         <div class="gm-step-title">修了証を取得する</div>
-        <div class="gm-step-desc">全レッスン完了後に修了証を申請できます。PDFをメールでお送りします。</div>
+        <div class="gm-step-desc">全レッスンの受講・章末ワークの提出・章末確認テストの合格・検定の合格で、修了証を申請できます。PDFをメールでお送りします。</div>
       </div>
     </div>
 
@@ -447,6 +470,7 @@
       <button class="guide-btn guide-btn-primary" onclick="closeGuideModal();goLesson('intro')">▶ レッスンを始める</button>
       <button class="guide-btn guide-btn-secondary" onclick="closeGuideModal()">閉じる</button>
     </div>
+    <div class="gm-links"><a href="#plans" onclick="closeGuideModal()">料金</a>・<a href="#faq" onclick="closeGuideModal()">よくある質問</a>・<a href="#" onclick="closeGuideModal();openLegalModal('contact');return false;">お問い合わせ</a></div>
   </div>
 </div>
 
@@ -461,7 +485,7 @@
         <div class="guide-step-num">1</div>
         <div class="guide-step-icon">📖</div>
         <div class="guide-step-title">レッスンを受講する</div>
-        <div class="guide-step-desc">上部の「レッスン」から各レッスンにアクセスできます。序章・L01は無料、L02以降はログイン後に閲覧できます。</div>
+        <div class="guide-step-desc">目次（スマホは左下の ≡）から各レッスンを開けます。序章・L01は無料、L02以降はご購入後に受講できます。</div>
       </div>
       <div class="guide-step">
         <div class="guide-step-num">2</div>
@@ -473,7 +497,7 @@
         <div class="guide-step-num">3</div>
         <div class="guide-step-icon">📊</div>
         <div class="guide-step-title">進捗を確認する</div>
-        <div class="guide-step-desc">上部の「📊 進捗」ボタンで、章ごとのレッスン・章末ワーク・確認テストの状況を確認できます。修了証の申請は、目次の下の「修了証の申請」からどうぞ。</div>
+        <div class="guide-step-desc">上部の「📊 進捗」ボタン（または目次の上の「📊 進捗」）で、章ごとのレッスン・章末ワーク・確認テストの状況を確認できます。修了証の申請は、目次の下の「修了証の申請」からどうぞ。</div>
       </div>
       <div class="guide-step">
         <div class="guide-step-num">4</div>
@@ -1641,7 +1665,7 @@
           <div class="form-field"><label>送付先メールアドレス</label><input type="email" id="cert-email" readonly style="background:var(--bg2);color:var(--text3);cursor:not-allowed" placeholder="ログイン中のアカウント"></div>
           <div class="form-msg" id="cert-msg" style="display:none"></div>
           <button class="form-submit" id="cert-submit-btn" onclick="submitCertificate()" disabled style="opacity:.4;margin-top:8px">修了証を申請する</button>
-          <div class="form-note" style="margin-top:16px">修了証PDFは、ご登録のメールアドレス宛に自動で送信されます。<br>受講状況はシステムが確認します。全レッスンの受講完了、全章の章末ワーク提出、全章の章末確認テスト合格が発行の条件です。</div>
+          <div class="form-note" style="margin-top:16px">修了証PDFは、ご登録のメールアドレス宛に自動で送信されます。<br>受講状況はシステムが確認します。全レッスンの受講完了、全章の章末ワーク提出、全章の章末確認テスト合格、生成AI情報漏洩対策検定の合格が発行の条件です。</div>
         </div>
       </div>
     </div>
@@ -1745,12 +1769,37 @@
 <div id="admin-dashboard" style="display:none;margin-top:48px;padding-top:32px;border-top:1px solid rgba(127,127,127,.18)">
   <div style="max-width:900px;margin:0 auto">
     <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.18em;margin-bottom:14px">// ADMIN</div>
-    <h2 style="font-size:22px;font-weight:700;margin-bottom:8px">受講ログ管理</h2>
+    <h2 style="font-size:24px;font-weight:700;margin-bottom:10px">運営の画面</h2>
+    <div class="adm-jump">
+      <button type="button" data-adm-jump="adm-corp">法人申込</button>
+      <button type="button" data-adm-jump="adm-user">人を探す</button>
+      <button type="button" data-adm-jump="adm-pay">個人の決済</button>
+      <button type="button" data-adm-jump="adm-logs">受講ログ</button>
+      <button type="button" data-adm-jump="admin-mfa">二段階認証</button>
+    </div>
+    <!-- ===== 人を探す（O4・O5） ===== -->
+    <h2 id="adm-user" style="font-size:20px;font-weight:700;margin:28px 0 8px">人を探す</h2>
+    <p style="font-size:14px;color:var(--text3);margin-bottom:12px">メールアドレスで、アカウントの有無・プラン・最後のログイン・受講の状況・法人の申込を確かめます。パスワード設定のメールも送り直せます。</p>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px 22px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="email" id="adm-user-email" placeholder="you@example.com" aria-label="探すメールアドレス" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px">
+        <button type="button" data-adm="user-find" style="background:var(--blue-s);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer">探す</button>
+      </div>
+      <div id="adm-user-result" style="margin-top:14px;font-size:13.5px;line-height:1.9;color:var(--text2)"></div>
+    </div>
+    <!-- ===== 個人の決済（O8） ===== -->
+    <h2 id="adm-pay" style="font-size:20px;font-weight:700;margin:28px 0 8px">個人の決済</h2>
+    <p style="font-size:14px;color:var(--text3);margin-bottom:12px">Stripe の決済（個人プラン）の新しい順の100件です。返金は Stripe の画面で行ってください（返金するとプランは自動で外れます）。</p>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px 22px">
+      <button type="button" data-adm="pay-load" style="background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer">🔄 決済の一覧を読み込む</button>
+      <div id="adm-pay-list" style="margin-top:12px;font-size:13px;color:var(--text3)"></div>
+    </div>
+    <h2 id="adm-logs" style="font-size:20px;font-weight:700;margin:28px 0 8px">受講ログ管理</h2>
     <p style="font-size:14px;color:var(--text3);margin-bottom:24px">全受講者のレッスン完了ログをCSVでダウンロードできます。受講管理にご活用ください。</p>
     <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px">
       <div style="font-size:14px;color:var(--text2);margin-bottom:16px;line-height:1.7">
         <strong>CSVに含まれる項目：</strong><br>
-        user_id（受講者ID）/ lesson_id（レッスンID）/ completed_at（完了日時）/ plan（受講プラン）
+        email（メールアドレス）/ user_id（受講者ID）/ lesson_id（レッスンID）/ completed_at（完了日時・UTC）/ completed_at_jst（日本時間）/ plan（受講プラン）
       </div>
       <button id="admin-export-btn" onclick="adminExportLogs()" style="background:var(--green-s);color:#fff;border:none;border-radius:8px;padding:12px 24px;font-size:14px;font-weight:600;cursor:pointer">
         📥 受講ログCSVをダウンロード
@@ -1772,14 +1821,18 @@
     </div>
 
     <!-- ===== 法人申込の一覧と請求書送信 ===== -->
-    <h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">法人申込</h2>
+    <h2 id="adm-corp" style="font-size:20px;font-weight:700;margin:40px 0 8px">法人申込</h2>
     <p style="font-size:14px;color:var(--text3);margin-bottom:16px">
-      申込を受けた時点でStripeに<strong>下書きの請求書</strong>が作られています。宛先と金額を確認してから「請求書を送る」を押してください。押すと確定して先方へメールで送信されます。
+      「すぐに支払う」の申込は、請求書を自動で確定してお客さまに送っています（備考がある・人数が多いなどの申込は、下書きのまま止まります）。「請求書を送る」が出ている申込は、宛先と金額を確かめてから押してください。入金されると、アカウントの発行とお知らせのメールは自動です。
     </p>
     <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px 22px">
       <button id="corp-reload-btn" onclick="loadCorpApplications()" style="background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:14px">
         🔄 申込一覧を読み込む
       </button>
+      <span class="adm-filter">
+        <select id="corp-filter" aria-label="状態で絞り込む"><option value="">すべての状態</option><option value="received">受付</option><option value="invoiced">請求済み</option><option value="paid">入金済み</option><option value="provisioned">アカウント発行済み</option><option value="cancelled">キャンセル</option></select>
+        <input type="search" id="corp-search" placeholder="会社名・申込番号・メールで絞り込む" aria-label="会社名・申込番号・メールで絞り込む">
+      </span>
       <div id="corp-admin-msg" style="font-size:13px;margin-bottom:12px"></div>
       <div id="corp-admin-list" style="font-size:13px;color:var(--text3)">「申込一覧を読み込む」を押してください。</div>
     </div>
@@ -2000,7 +2053,7 @@
 
 
     <div class="seye" style="margin-top:72px">// FAQ</div>
-    <h2 class="stit">よくあるご質問</h2>
+    <h2 class="stit" id="faq">よくあるご質問</h2>
     <p class="sdesc">受講のご検討や、社内での稟議・申請にあたってお問い合わせの多い内容をまとめました。</p>
 
     <div class="faqw">
@@ -2171,6 +2224,7 @@
     <!-- ヘッダー -->
     <div id="sb-header">
       <div id="sb-logo"><span>AI</span>SecurityLab</div>
+      <button type="button" id="sb-close" onclick="closeSbDrawer()" aria-label="目次を閉じる">✕</button>
     </div>
     <!-- タブ切替 -->
     <div id="sb-tabs">
@@ -2247,6 +2301,6 @@
 
 <script src="/assets/ga-events.js" defer></script>
 <script src="/assets/vendor/supabase-js-2.112.3.js"></script>
-<script type="module" src="/assets/app.mjs?v=fb7c77a668"></script>
+<script type="module" src="/assets/app.mjs?v=5372eedba4"></script>
 </body>
 </html>

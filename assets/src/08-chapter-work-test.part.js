@@ -537,6 +537,7 @@ window.switchTab = function(name){
   if(currentUser){
     // 前回の続きから再開できるよう、最後に開いたタブを控える（ユーザーごと）
     store.set('asl_last_tab', { u: currentUser.id, t: name });
+    learnHistoryPush(name);
     // ログイン後はshowActiveLessonで直接切替
     showActiveLesson(name);
     const completed = loadCompleted();

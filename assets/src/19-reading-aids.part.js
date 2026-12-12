@@ -107,7 +107,7 @@ function updateReadProgress(){
   document.querySelectorAll('[data-toc]').forEach(a => a.classList.toggle('is-current', a.dataset.toc === cur));
   // 読んだ位置を覚える（1秒に1回まで。読み終えたら消す）
   const now = Date.now();
-  if(tcon && now - _readSavedAt > 1000){
+  if(tcon && currentUser && now - _readSavedAt > 1000){
     _readSavedAt = now;
     const id = tcon.id.replace('tab-', '');
     const all = store.getJSON(READ_KEY, {}) || {};

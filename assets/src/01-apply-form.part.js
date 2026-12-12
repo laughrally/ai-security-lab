@@ -65,6 +65,14 @@ async function submitForm(){
       body: JSON.stringify({ plan: 'personal', email, metadata: { name, company, tel } }),
     });
     const data = await res.json();
+    // すでに受講中のアカウントがあるメールアドレス（二重の購入を防ぐ）
+    if(data.alreadyPaid){
+      closeFormModal();
+      openAuthModal();
+      document.getElementById('auth-email').value = email;
+      setAuthMsg('error', data.error || 'このメールアドレスには、すでに受講中のアカウントがあります。ログインしてご利用ください。');
+      return;
+    }
     if(data.url){
       gaBeginCheckout(gaPlanOf('personal'), data.url);
       window.location.href = data.url;
@@ -73,8 +81,9 @@ async function submitForm(){
     }
   } catch(e) {
     setFormMsg('error', e.message || '送信に失敗しました。時間をおいて再度お試しください。');
-    btn.disabled = false;
-    btn.textContent = '決済画面へ進む →';
+  } finally {
+    // 決済画面へ移る場合以外は、ボタンを押せる状態に戻す
+    if(btn.textContent === '処理中...'){ btn.disabled = false; btn.textContent = '決済画面へ進む →'; toggleSubmitBtn(); }
   }
 }
 
