@@ -713,7 +713,11 @@ async function updatePassword(){
   if(error){
     console.error('updateUser failed:', error);
     const detail = error.message || '';
-    const hint = /session|JWT|token/i.test(detail)
+    const hint = error.code === 'weak_password'
+      ? '漏えいしたことがあるか、推測されやすいパスワードのため使えません。別のパスワードにしてください。'
+      : error.code === 'same_password'
+      ? '今のパスワードと同じです。別のパスワードにしてください。'
+      : /session|JWT|token/i.test(detail)
       ? 'リンクの有効期限が切れているか、既に使用済みの可能性があります。お手数ですがパスワード再設定メールを再送してください。'
       : detail;
     setAuthMsg('error', '更新に失敗しました。' + (hint ? '（' + hint + '）' : 'もう一度お試しください。'));
