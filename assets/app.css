@@ -401,6 +401,10 @@
     .corp-row input:nth-child(2){grid-area:e}
     .corp-del{grid-area:d}
   }
+  /* 法人申込：進捗を見る人（メールアドレスだけの行） */
+  .corp-row.corp-admin-row{grid-template-columns:1fr auto;grid-template-areas:none}
+  .corp-row.corp-admin-row input:nth-child(1){grid-area:auto}
+  .corp-row.corp-admin-row .corp-del{grid-area:auto}
   .form-box{
     background:#fff;border-radius:16px;
     padding:32px 20px;width:100%;max-width:480px;

@@ -447,7 +447,7 @@ function buildProgressPanel(){
     <div class="sb-row" tabindex="0" role="button" onclick="openCorpProgress()">
       <div class="sb-row-dot"></div>
       <span class="sb-row-num">👥</span>
-      <span class="sb-row-title">受講者の進捗（担当者用）</span>
+      <span class="sb-row-title">受講者の進捗（管理者用）</span>
     </div>`;
   }
   // 受講記録（実績レポート）への導線

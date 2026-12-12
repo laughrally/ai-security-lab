@@ -62,6 +62,28 @@ function corpAddRow(name, email){
   corpRecalc();
 }
 
+// 進捗を見る人（管理者）。担当者のほかに4名まで（Worker の CORP_MAX_ADMINS − 1。index.html の説明文も同じ数）
+const CORP_MAX_EXTRA_ADMINS = 4;
+function corpAddAdminRow(email){
+  const wrap = document.getElementById('corp-admin-rows');
+  if(!wrap) return;
+  if(wrap.children.length >= CORP_MAX_EXTRA_ADMINS){
+    corpMsg('error', `進捗を見る人は、ご担当者のほかに${CORP_MAX_EXTRA_ADMINS}名まで入力できます。`);
+    return;
+  }
+  const row = document.createElement('div');
+  row.className = 'corp-row corp-admin-row';
+  const e = document.createElement('input');
+  e.type = 'email'; e.placeholder = 'メールアドレス'; e.maxLength = 100; e.value = email || '';
+  const d = document.createElement('button');
+  d.type = 'button'; d.className = 'corp-del'; d.textContent = '✕';
+  d.title = 'この行を削除';
+  d.onclick = () => row.remove();
+  row.append(e, d);
+  wrap.appendChild(row);
+  e.focus();
+}
+
 function corpRecalc(){
   const wrap = document.getElementById('corp-rows');
   const seats = wrap ? wrap.children.length : 0;
@@ -72,7 +94,7 @@ function corpRecalc(){
   const box  = document.getElementById('corp-plan-box');
   if(box) box.innerHTML = `<strong>${escHtml(COURSE.planNames.corporate)}</strong> ／ ${yen(base)}（税込）・${C.seatsIncluded}名分のアカウントを含みます。${C.seatsIncluded + 1}名目からは1名につき ${yen(C.extraSeatPrice)}（税込）を加算します。`;
   const sn = document.getElementById('corp-seats-note');
-  if(sn) sn.textContent = `${C.seatsIncluded}名までは同じ金額です。お申し込みのあとに受講者を足す場合は、お問い合わせください。`;
+  if(sn) sn.textContent = `${C.seatsIncluded}名までは同じ金額です。お申し込みのあとに受講者を足す場合は、お問い合わせください（${C.seatsIncluded}名を超える分は1名 ${yen(C.extraSeatPrice)}）。`;
   if(line) line.textContent = `${COURSE.planNames.corporate}（${C.seatsIncluded}名まで）${yen(base)}` + (extra ? ` ＋ 追加 ${extra}名 × ${yen(C.extraSeatPrice)}` : `（いま ${seats}名）`);
   if(tot)  tot.textContent  = yen(corpTotal(seats));
   // 1行しかないときは削除ボタンを無効化（0名を防ぐ）
@@ -129,6 +151,13 @@ async function corpSubmit(){
     participants.push({ name:n, email:e });
   }
   if(!participants.length){ corpMsg('error','受講者を1名以上ご入力ください。'); return; }
+  const admins = [];
+  for(const r of document.querySelectorAll('#corp-admin-rows input')){
+    const e = (r.value || '').trim().toLowerCase();
+    if(!e) continue;
+    if(!isEmail(e)){ corpMsg('error',`進捗を見る人のメールアドレスをご確認ください：${e}`); return; }
+    if(e !== contactEmail.toLowerCase() && !admins.includes(e)) admins.push(e);
+  }
   if(!billing){ corpMsg('error','お支払いの時期をお選びください。'); return; }
 
   btn.disabled = true;
@@ -140,7 +169,7 @@ async function corpSubmit(){
     const res = await fetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ company, contactName, contactEmail, plan: 'corporate', note, participants, website, billing }),
+      body: JSON.stringify({ company, contactName, contactEmail, plan: 'corporate', note, participants, admins, website, billing }),
     });
     const data = await res.json().catch(() => ({}));
     if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }
