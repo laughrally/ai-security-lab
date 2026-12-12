@@ -5,7 +5,8 @@ function lessonNo(id){ const i = ALL_LESSONS_LIST.indexOf(id); return i < 0 ? ''
 function getPlanLessons(){
   const plan = currentUserPlan || 'free';
   // 未知のプラン（無料登録のみの 'free' など）は0本。Worker と同じく拒否側に倒す
-  return ALL_LESSONS_LIST.slice(0, PLAN_LESSON_COUNT[plan] || 0);
+  // 旧プラン（basic・standard・premium）は個人プランと同じ（全課程）
+  return ALL_LESSONS_LIST.slice(0, PLAN_LESSON_COUNT[planKey(plan)] || 0);
 }
 
 function loadCompleted(){
@@ -51,7 +52,7 @@ function markComplete(tabId){
   }
 }
 
-// 次にやること：受講順で最初の未了（レッスン → その章のワーク → 確認テスト …）。最後は認定試験・修了証。
+// 次にやること：受講順で最初の未了（レッスン → その章のワーク → 確認テスト …）。最後は検定・修了証。
 // 戻り値：{ label, onclick, run } または null
 function nextStep(){
   const completed = loadCompleted();
@@ -68,9 +69,8 @@ function nextStep(){
     if(!_workSubmittedCh[c] && !(sm.workDoneList || []).includes(c)) return mk(`第${c}章の章末ワーク`, `switchTab('${id}')`, () => window.switchTab(id));
     if(!(_testResultCh[c] && _testResultCh[c].passed) && !(sm.testPassedList || []).includes(c)) return mk(`第${c}章の確認テスト`, `goChapterTest(${c})`, () => goChapterTest(c));
   }
-  if(currentUserPlan === 'premium' && !(sm.examPassed || currentExamPassed)) return mk('認定試験', `switchTab('exam')`, () => window.switchTab('exam'));
+  if(hasAdminFeatures() && !(sm.examPassed || currentExamPassed)) return mk(COURSE.examName, `switchTab('exam')`, () => window.switchTab('exam'));
   if(hasAdminFeatures()) return mk('修了証の申請', `switchTab('certificate')`, () => window.switchTab('certificate'));
-  if(currentUserPlan === 'basic') return mk('受講実績レポート（Basic の全レッスンを受講済み）', `switchTab('records')`, () => window.switchTab('records'));
   return null;
 }
 window.nextStep = nextStep;
@@ -97,8 +97,8 @@ function updateCompletionUI(){
   const count = document.getElementById('cert-count');
   const notice = document.getElementById('cert-locked-notice');
   const submitBtn = document.getElementById('cert-submit-btn');
-  // プランごとの受講範囲（PLAN_LESSON_COUNT / PLAN_RANGE_LABEL）
-  const plan = currentUserPlan || 'free';
+  // プランごとの受講範囲（PLAN_LESSON_COUNT / PLAN_RANGE_LABEL）。旧プランは個人プランと同じ（全課程）
+  const plan = planKey(currentUserPlan || 'free');
   const planLessons = getPlanLessons();
   const planDone = planLessons.filter(id => completed.includes(id));
   const planTotal = planLessons.length;
@@ -119,10 +119,10 @@ function updateCompletionUI(){
   const progFill = document.getElementById('nav-progress-fill');
   if(navProg){ navProg.textContent = '📊 進捗 ' + planDone.length + '/' + planTotal; if(currentUser) navProg.style.display = planTotal ? 'inline-flex' : 'none'; }
   const examBadge = document.getElementById('exam-plan-badge');
-  if(examBadge) examBadge.textContent = plan === 'premium' ? '✅ ご契約のプランで受験できます' : '🔒 Premiumプラン限定';
+  if(examBadge) examBadge.textContent = isPaidPlan(plan) ? '✅ ご契約のプランで受験できます' : '🔒 個人プラン・法人プランで受験できます';
   if(progFill) progFill.style.width = pct + '%';
 
-  // 修了証は Standard・Premium と、Basic＋受講管理オプション
+  // 修了証は有料のプラン（個人・法人）なら発行できる
   if(!hasAdminFeatures()){
     if(notice) notice.style.display = 'none';
     if(submitBtn){ submitBtn.disabled = true; submitBtn.style.opacity = '.4'; }
@@ -149,17 +149,17 @@ function updateCompletionUI(){
       h += row((sm.testPassedChapters || 0) >= chs, `章末確認テストに全章合格する（各章${COURSE.rules.testQuestions}問中${COURSE.rules.testPass}問以上）`, (sm.testPassedChapters || 0) + ' / ' + chs + ' 章',
         missT.length ? go(`goChapterTest(${missT[0]})`, `第${missT[0]}章のテストへ`) : '');
     }
-    if(plan === 'premium') h += row(!!(sm.examPassed || currentExamPassed), '認定試験に合格する', (sm.examPassed || currentExamPassed) ? '合格' : '未合格', go(`switchTab('exam')`, '認定試験へ'));
+    h += row(!!(sm.examPassed || currentExamPassed), COURSE.examName + 'に合格する', (sm.examPassed || currentExamPassed) ? '合格' : '未合格', go(`switchTab('exam')`, '検定へ'));
     ckEl.innerHTML = '<div style="font-weight:700;margin-bottom:4px">修了の条件</div>' + h;
     if(!currentCertifiedEarlier && chs && ((sm.chaptersSubmitted || 0) < chs || (sm.testPassedChapters || 0) < chs)) allDone = false;
   }
   const examPassed = currentExamPassed;
-  const canApply = plan === 'premium' ? (allDone && examPassed) : allDone;
+  const canApply = allDone && examPassed;
   const certDesc = document.querySelector('.cert-desc');
   if(certDesc){
     // 説明は修了の条件（下の一覧）と同じ内容にする
     const chs = COURSE.workChapters[plan] || 0;
-    const conds = [`全${planLessons.length}レッスンの受講`].concat(chs ? [`章末ワークの提出（全${chs}章）`, `章末確認テストの合格（全${chs}章）`] : []).concat(plan === 'premium' ? ['認定試験の合格'] : []);
+    const conds = [`全${planLessons.length}レッスンの受講`].concat(chs ? [`章末ワークの提出（全${chs}章）`, `章末確認テストの合格（全${chs}章）`] : []).concat([COURSE.examName + 'の合格']);
     certDesc.innerHTML = escHtml(conds.join('・')) + 'で、修了証を申請できます。<br>申請後、修了証PDFをメールでお送りします。';
   }
 
@@ -174,8 +174,8 @@ function updateCompletionUI(){
     } else if(_sm && chs && (_sm.testPassedChapters || 0) < chs && !currentCertifiedEarlier){
       const miss = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(_sm.testPassedList || []).includes(c));
       noticeText = `⚠️ 章末確認テストに未合格の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
-    } else if(plan === 'premium' && !examPassed){
-      noticeText = '⚠️ 認定試験に合格してから申請してください。';
+    } else if(!examPassed){
+      noticeText = '⚠️ ' + COURSE.examName + 'に合格してから申請してください。';
     }
   }
   // 同じプランの修了証が発行済みなら、申請はできない（Worker は 409 を返す）。最初から「発行済み」と示す

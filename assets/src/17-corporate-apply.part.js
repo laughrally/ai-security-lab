@@ -1,9 +1,8 @@
-/* ===== 法人一括申込 =====
+/* ===== 法人一括申込（法人プラン） =====
    受講者情報を受け取り、Worker 経由で受講申込確認書PDFを発行する。
-   価格と人数の上限は course.json（COURSE.prices・COURSE.rules.corpMaxSeats）から。Worker の CORP_PLAN も同じ値を使う。 */
-const CORP_PLANS = Object.fromEntries(Object.entries(COURSE.prices).map(([p, price]) => [p, { label: p[0].toUpperCase() + p.slice(1) + 'プラン', price }]));
+   金額は「1社の価格（COURSE.corporate.seatsIncluded 名まで）＋超えた人数 × 1名の追加料金」（corpTotal）。
+   価格と人数の上限は course.json から。Worker も同じ値で金額を決め直す（ページの計算は使わない）。 */
 const CORP_MAX_SEATS = COURSE.rules.corpMaxSeats;
-document.getElementById('corp-option-check')?.addEventListener('change', () => corpRecalc());
 
 function corpMsg(type, text){
   const el = document.getElementById('corp-msg');
@@ -63,29 +62,19 @@ function corpAddRow(name, email){
   corpRecalc();
 }
 
-// 受講管理オプション（Basic 専用）を付けるか。Basic 以外を選んだら外す（Standard・Premium には同じ機能が含まれる）
-function corpOptionOn(){
-  const key = document.getElementById('corp-plan')?.value;
-  const box = document.getElementById('corp-option'), chk = document.getElementById('corp-option-check');
-  const allowed = ADMIN_OPTION_ON_SALE && ADMIN_OPTION.plans.includes(key);
-  if(box) box.hidden = !allowed;
-  if(chk && !allowed) chk.checked = false;
-  return allowed && !!(chk && chk.checked);
-}
 function corpRecalc(){
   const wrap = document.getElementById('corp-rows');
   const seats = wrap ? wrap.children.length : 0;
-  const plan = CORP_PLANS[document.getElementById('corp-plan')?.value] || CORP_PLANS.standard;
-  const option = corpOptionOn();
-  // 1名あたり（プランの価格＋オプション）× 人数。金額は Worker でも決め直す。オプションも受講料に含めて一本で書く
-  const unit = plan.price + (option ? ADMIN_OPTION.price : 0);
-  const total = unit * seats;
+  const C = COURSE.corporate, base = COURSE.prices.corporate;
+  const extra = Math.max(0, seats - C.seatsIncluded);
   const line = document.getElementById('corp-calc-line');
   const tot  = document.getElementById('corp-total');
-  const op = document.getElementById('corp-option-price');
-  if(op) op.textContent = '¥' + ADMIN_OPTION.price.toLocaleString('ja-JP');
-  if(line) line.textContent = `${plan.label}${option ? '＋受講管理オプション' : ''} ¥${unit.toLocaleString('ja-JP')} × ${seats}名`;
-  if(tot)  tot.textContent  = '¥' + total.toLocaleString('ja-JP');
+  const box  = document.getElementById('corp-plan-box');
+  if(box) box.innerHTML = `<strong>${escHtml(COURSE.planNames.corporate)}</strong> ／ ${yen(base)}（税込）・${C.seatsIncluded}名分のアカウントを含みます。${C.seatsIncluded + 1}名目からは1名につき ${yen(C.extraSeatPrice)}（税込）を加算します。`;
+  const sn = document.getElementById('corp-seats-note');
+  if(sn) sn.textContent = `${C.seatsIncluded}名までは同じ金額です。お申し込みのあとに受講者を足す場合は、お問い合わせください。`;
+  if(line) line.textContent = `${COURSE.planNames.corporate}（${C.seatsIncluded}名まで）${yen(base)}` + (extra ? ` ＋ 追加 ${extra}名 × ${yen(C.extraSeatPrice)}` : `（いま ${seats}名）`);
+  if(tot)  tot.textContent  = yen(corpTotal(seats));
   // 1行しかないときは削除ボタンを無効化（0名を防ぐ）
   if(wrap) [...wrap.querySelectorAll('.corp-del')].forEach(b => {
     b.disabled = seats <= 1;
@@ -116,7 +105,6 @@ async function corpSubmit(){
   const company      = val('corp-company');
   const contactName  = val('corp-contact-name');
   const contactEmail = val('corp-contact-email');
-  const plan         = val('corp-plan');
   const note         = val('corp-note');
   const website      = val('corp-website');
   const billing      = document.querySelector('input[name="corp-billing"]:checked')?.value || '';
@@ -152,7 +140,7 @@ async function corpSubmit(){
     const res = await fetch(WORKER_URL + '/api/corporate/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ company, contactName, contactEmail, plan, note, participants, website, billing, ...(corpOptionOn() ? { option: 'admin' } : {}) }),
+      body: JSON.stringify({ company, contactName, contactEmail, plan: 'corporate', note, participants, website, billing }),
     });
     const data = await res.json().catch(() => ({}));
     if(!res.ok){ throw new Error(data.error || 'お申し込みを受け付けられませんでした。'); }
@@ -164,8 +152,7 @@ async function corpSubmit(){
       : billing === 'now' ? '内容を確認のうえ、請求書をメールでお送りします。'
       : '請求書は、ご希望の時期にお送りします。準備が整いましたらご連絡ください。';
     corpMsg('success', `お申し込みを受け付けました（申込番号 ${data.appNo}）。${doc}${next}`);
-    const gp = gaPlanOf(plan, corpOptionOn());
-    if(gp && data.appNo) gaEvent('purchase', { transaction_id: data.appNo, plan_name: gp.plan_name, value: gp.value * participants.length, currency: 'JPY' });
+    if(data.appNo) gaEvent('purchase', { transaction_id: data.appNo, plan_name: 'corporate', value: corpTotal(participants.length), currency: 'JPY' });
     // 確認書のメールを送れなかったときは、支払いページのリンクもメールで届かない
     if(canPay && data.pdfIssued === false) document.querySelector('#corp-pay div').textContent = '次のページから、クレジットカードまたは銀行振込でお支払いいただけます。メールをお送りできなかったため、このページを保存してください。';
     btn.textContent = '受付完了';

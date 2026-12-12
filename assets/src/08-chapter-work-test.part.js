@@ -463,7 +463,7 @@ function updateTestSummary(ch){
   }
   const att = (r.attempts && r.attempts > 1) ? `　<span class="test-att">受験 ${r.attempts} 回目</span>` : '';
   if(r.passed){
-    // 次の行き先（次の章の最初のレッスン、最後なら認定試験・修了証）を出す
+    // 次の行き先（次の章の最初のレッスン、最後なら検定・修了証）を出す
     const nx = typeof nextStep === 'function' ? nextStep() : null;
     el.innerHTML = `<span class="test-pass">${r.correct} / ${TEST_TOTAL_PER_CHAPTER} 問正解　合格</span>${att}`
       + (nx ? `<div style="margin-top:12px"><button type="button" class="form-submit ob-btn" onclick="${nx.onclick}">次へ：${escHtml(nx.label)} →</button></div>` : '');

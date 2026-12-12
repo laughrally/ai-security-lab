@@ -1,4 +1,4 @@
-// ===== 認定試験UI =====
+// ===== 検定（生成AI情報漏洩対策検定。旧「認定試験」）UI =====
 let examState = {
   active: false,
   answers: {},   // 出題インデックス: 「元の」選択肢番号（表示順ではない）
@@ -45,8 +45,8 @@ function fmtTime(sec){
 }
 
 async function startExam(){
-  if(currentUserPlan !== 'premium'){
-    alert('認定試験はPremiumプランの受講者のみ受験できます。');
+  if(!isPaidPlan(currentUserPlan || 'free')){
+    alert(COURSE.examName + 'は、個人プラン・法人プランで受験できます。');
     return;
   }
   // 開始前に、受験できるか（24時間の間隔）を確かめる。提出時にしか確認しないと、60分かけた解答が弾かれる
@@ -63,7 +63,7 @@ async function startExam(){
     return;
   }
   const R = COURSE.rules;
-  const confirmed = confirm(`認定試験を開始しますか？\n\n制限時間: ${R.examMinutes}分\n問題数: ${R.examQuestions}問\n合格ライン: ${R.examPass}問以上（${Math.round(R.examPass / R.examQuestions * 100)}%）\n\n開始後はカウントダウンが始まります。`);
+  const confirmed = confirm(`${COURSE.examName}を開始しますか？\n\n制限時間: ${R.examMinutes}分\n問題数: ${R.examQuestions}問\n合格ライン: ${R.examPass}問以上（${Math.round(R.examPass / R.examQuestions * 100)}%）\n\n開始後はカウントダウンが始まります。`);
   if(!confirmed) return;
   // 開始の署名は「開始する」を押したあとに受け取る
   st = await status();
@@ -102,7 +102,7 @@ function renderExam(){
   let html = `
     <div style="position:sticky;top:0;background:var(--bg);padding:16px 0;border-bottom:2px solid var(--purple);z-index:10;margin-bottom:24px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-        <div style="font-weight:700;font-size:18px">🏆 AI Security Lab 認定試験</div>
+        <div style="font-weight:700;font-size:18px">🏆 ${escHtml(COURSE.examName)}</div>
         <div style="display:flex;gap:16px;align-items:center">
           <div style="font-weight:600;color:var(--text2)">回答済み <span id="examAnswered">${Object.keys(examState.answers).length}</span> / ${examState.questions.length}</div>
           <div style="font-weight:700;color:var(--purple)">⏰ <span id="examTimer">${fmtTime(examState.remaining)}</span></div>
@@ -359,7 +359,7 @@ async function submitCertificate(){
   }
 }
 
-// 認定試験の合格画面から：修了証の申請欄を開き、氏名の入力欄へ移る。
+// 検定の合格画面から：修了証の申請欄を開き、氏名の入力欄へ移る。
 function requestCertificate(){
   if(typeof window.switchTab === 'function') window.switchTab('certificate');
   setTimeout(() => {

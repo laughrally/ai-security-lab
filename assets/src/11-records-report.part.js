@@ -38,7 +38,8 @@ function reportableDuration(log){
 
 async function fetchRecordData(){
   const data = await apiFetch('/api/records', { method: 'GET' });
-  const meta = PLAN_LABELS_JA[data.plan] || PLAN_LABELS_JA.basic;
+  // 旧プラン（basic・standard・premium）は受講範囲が個人プランと同じ。プラン名は旧名を出さず「全課程」と書く
+  const meta = PLAN_LABELS_JA[data.plan] || Object.assign({}, PLAN_LABELS_JA.personal, { name: '全課程' });
   const planLessons = getPlanLessons();
 
   const logMap = {};

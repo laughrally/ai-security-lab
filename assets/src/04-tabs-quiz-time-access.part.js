@@ -367,13 +367,13 @@ function tabDenyReason(name){
   if(FREE_TABS.includes(name)) return null;
   if(!currentUser) return 'login';
   const plan = currentUserPlan || 'free';
-  const paid = plan === 'basic' || plan === 'standard' || plan === 'premium';
   if(name === 'records' || name === 'glossary') return null;
-  if(name === 'exam') return plan === 'premium' ? null : { msg: '認定試験は Premium プランで受験できます。', upgrade: true };
-  if(name === 'certificate') return hasAdminFeatures() ? null : { msg: plan === 'basic' ? '修了証は、受講管理オプションを付けると Basic でも発行できます（Standard 以上には含まれています）。' : '修了証は Standard 以上のプラン、または Basic＋受講管理オプションで発行できます。', upgrade: true };
-  if(!paid) return { msg: '序章と L01 は無料でお読みいただけます。L02 以降はご購入後に受講できます。', upgrade: true };
-  if(PREMIUM_TABS.includes(name) && plan !== 'premium') return { msg: 'このレッスンは Premium プランで受講できます。', upgrade: true };
-  if(STANDARD_TABS.includes(name) && plan === 'basic') return { msg: 'このレッスンは Standard 以上のプランで受講できます。', upgrade: true };
+  // 2026-12-12 から有料のプラン（個人・法人）なら、全レッスン・章末ワーク・確認テスト・検定・修了証まですべて開ける
+  if(!isPaidPlan(plan)){
+    if(name === 'exam') return { msg: COURSE.examName + 'は、個人プラン・法人プランで受験できます。', upgrade: true };
+    if(name === 'certificate') return { msg: '修了証は、個人プラン・法人プランで発行できます。', upgrade: true };
+    return { msg: '序章と L01 は無料でお読みいただけます。L02 以降はご購入後に受講できます。', upgrade: true };
+  }
   if(ALL_LESSONS_LIST.includes(name) && !getPlanLessons().includes(name)) return { msg: 'このレッスンはご購入後に受講できます。', upgrade: true };
   return null;
 }
@@ -389,65 +389,32 @@ function canAccessTab(name){
   return false;
 }
 // 料金プランの案内。
-// ログイン中は学習画面がトップページの料金欄を隠しているので、今のプランより上のプランだけを小さな画面に出し、そこから申込フォームを開けるようにする
+// ログイン中は学習画面がトップページの料金欄を隠しているので、小さな画面に個人・法人の2プランを出し、そこから申し込めるようにする。
+// 有料のプランをお持ちの方は、すべて受講できる旨だけを出す
 function showPlans(reason){
   if(!currentUser){ const p = document.getElementById('plans'); if(p) p.scrollIntoView({ behavior: 'smooth' }); return; }
   closePlanPick();
-  const order = ['basic', 'standard', 'premium'];
-  const cur = order.indexOf(currentUserPlan);
-  // 差額アップグレード（2026-12-07）：Basic・Standard をご契約中の方は、上のプランとの差額だけで上げられる。
-  // 受講管理オプションをお持ちの Basic の方は、オプション代も払い済みに含める（金額は Worker が決め直す）
-  const canUpgrade = UPGRADE_FROM.includes(currentUserPlan);
-  const paidNow = (COURSE.prices[currentUserPlan] || 0) + (currentAdminOption && ADMIN_OPTION.plans.includes(currentUserPlan) ? ADMIN_OPTION.price : 0);
-  const rows = order.filter((p, i) => i > cur).map(p => canUpgrade ? `<div class="pp-row">
-      <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">差額 ${yen(COURSE.prices[p] - paidNow)}（税込）</span></div>
-      <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT[p])}<br>標準学習時間 ${escHtml(PLAN_HOURS[p])}・修了証あり</div></div>
-      <button type="button" class="form-submit pp-btn" data-upgrade="${p}" onclick="startUpgrade('${p}')">アップグレード</button></div>`
-    : `<div class="pp-row">
-      <div class="pp-info"><div class="pp-name">${p.toUpperCase()}<span class="pp-price">${yen(COURSE.prices[p])}（税込）</span></div>
-      <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT[p])}<br>標準学習時間 ${escHtml(PLAN_HOURS[p])}${p === 'basic' ? '' : '・修了証あり'}</div></div>
-      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openFormModal('${FORM_PLAN_NAME[p]}')">申し込む</button></div>`).join('')
-    // Basic をご契約中で、受講管理オプションをまだ付けていない方には、オプションの追加も出す
-    + (currentUserPlan === 'basic' && !currentAdminOption && ADMIN_OPTION_ON_SALE ? `<div class="pp-row">
-      <div class="pp-info"><div class="pp-name">受講管理オプション<span class="pp-price">${yen(ADMIN_OPTION.price)}（税込）</span></div>
-      <div class="pp-desc">いまの Basic に追加すると、全${PLAN_LESSON_COUNT.basic}レッスンの受講後に修了証PDFを発行できます（受講範囲は変わりません）</div></div>
-      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openAdminOptionForm()">追加する</button></div>` : '');
+  const paid = isPaidPlan(currentUserPlan || 'free');
+  const C = COURSE.corporate;
+  const rows = paid ? '' : `<div class="pp-row">
+      <div class="pp-info"><div class="pp-name">${escHtml(COURSE.planNames.personal)}<span class="pp-price">${yen(COURSE.prices.personal)}（税込）</span></div>
+      <div class="pp-desc">${escHtml(PLAN_RANGE_TEXT.personal)}<br>1名分・修了証あり</div></div>
+      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openFormModal('personal')">申し込む</button></div>
+    <div class="pp-row">
+      <div class="pp-info"><div class="pp-name">${escHtml(COURSE.planNames.corporate)}<span class="pp-price">${yen(COURSE.prices.corporate)}（税込）</span></div>
+      <div class="pp-desc">${C.seatsIncluded}名分まで同じ価格（追加1名 ${yen(C.extraSeatPrice)}）。受講管理・会社の受講完了証明つき</div></div>
+      <button type="button" class="form-submit pp-btn" onclick="closePlanPick();openCorpModal()">法人で申し込む</button></div>`;
   const ov = document.createElement('div');
   ov.id = 'plan-pick-overlay';
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'pp-title');
   ov.innerHTML = `<div class="pp-box"><button type="button" class="pp-close" onclick="closePlanPick()" aria-label="閉じる">×</button>
-    <div class="pp-title" id="pp-title">${reason ? '🔒 ' + escHtml(reason) : '受講範囲を広げる'}</div>
-    ${reason ? '<p class="pp-lead">上のプランにお申し込みいただくと受講できます。</p>' : ''}
-    ${canUpgrade && rows ? '<p class="pp-lead">いまのプランとの差額だけで、上のプランにアップグレードできます。これまでの受講記録はそのまま引き継がれます。</p>' : ''}
-    ${rows || '<p class="pp-desc">いまのプランで全レッスンを受講できます。</p>'}
-    <p class="pp-note" id="pp-msg" role="status">お支払いは決済画面（Stripe）で行います。ご不明点はお問い合わせください。</p></div>`;
+    <div class="pp-title" id="pp-title">${reason ? '🔒 ' + escHtml(reason) : '料金プラン'}</div>
+    ${reason && !paid ? '<p class="pp-lead">個人プラン・法人プランにお申し込みいただくと受講できます。</p>' : ''}
+    ${rows || '<p class="pp-desc">いまのプランで、全レッスンと' + escHtml(COURSE.examName) + 'まで受講できます。</p>'}
+    <p class="pp-note" id="pp-msg" role="status">個人プランのお支払いは決済画面（Stripe）、法人プランは請求書です。ご不明点はお問い合わせください。</p></div>`;
   ov.addEventListener('click', e => { if(e.target === ov) closePlanPick(); });
   document.body.appendChild(ov);
   const b = ov.querySelector('.pp-btn, .pp-close'); if(b) b.focus();
 }
 function closePlanPick(){ const ov = document.getElementById('plan-pick-overlay'); if(ov) ov.remove(); }
-// 差額アップグレードの決済画面へ。金額と対象はサーバーが今のプランから決め直す
-const UPGRADE_FROM = ['basic', 'standard'];
-async function startUpgrade(toPlan){
-  const btn = document.querySelector(`#plan-pick-overlay [data-upgrade="${toPlan}"]`);
-  const msg = document.getElementById('pp-msg');
-  if(btn){ btn.disabled = true; btn.textContent = '準備しています…'; }
-  try {
-    const r = await apiFetch('/api/upgrade', { method: 'POST', body: JSON.stringify({ toPlan }) });
-    if(!r || typeof r.url !== 'string' || !r.url.startsWith('https://checkout.stripe.com/')) throw new Error('お支払いの画面を用意できませんでした');
-    location.href = r.url;
-  } catch(e) {
-    if(msg){ msg.textContent = e.message || 'お支払いの画面を用意できませんでした。時間をおいてもう一度お試しください'; msg.classList.add('pp-err'); }
-    if(btn){ btn.disabled = false; btn.textContent = 'アップグレード'; }
-  }
-}
-// 決済画面から戻ったとき（?upgrade=success／cancel）
-function upgradeNotice(text){
-  const d = document.createElement('div');
-  d.className = 'upgrade-notice'; d.setAttribute('role', 'status');
-  d.innerHTML = `<span>${escHtml(text)}</span><button type="button" aria-label="閉じる">×</button>`;
-  d.querySelector('button').addEventListener('click', () => d.remove());
-  document.body.appendChild(d);
-}
-window.upgradeNotice = upgradeNotice;
 window.canAccessTab = canAccessTab;

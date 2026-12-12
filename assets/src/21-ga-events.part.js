@@ -1,15 +1,14 @@
 /* ===== GA4 のイベント（2026-12-11。仕様：GA計測 設定仕様 2026-12-10） =====
    受講画面（index.html）で送るもの：lesson_view・begin_checkout・purchase（個人の申込と法人申込）。
    LINE・問い合わせのリンクのクリックは /assets/ga-events.js（全ページ共通）が送る。
-   プラン名は basic / basic_option / standard / premium の4つに揃える。金額は course.json の価格から。 */
+   プラン名は personal / corporate（2026-12-12 から）。金額は course.json の価格から（法人は人数で決まる corpTotal）。 */
 function gaEvent(name, params){
   try { if(typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch(e){}
 }
-// 申込フォームのプラン名・オプションの有無 → GA のプラン名と金額（オプションだけの追加は対象外で null）
-function gaPlanOf(key, withOption){
+// プラン → GA のプラン名と金額
+function gaPlanOf(key){
   if(!key || !COURSE.prices[key]) return null;
-  const opt = !!withOption && ADMIN_OPTION.plans.includes(key);
-  return { plan_name: opt ? key + '_option' : key, value: COURSE.prices[key] + (opt ? ADMIN_OPTION.price : 0) };
+  return { plan_name: key, value: COURSE.prices[key] };
 }
 // 無料レッスン（序章・L01）の表示。lesson_id は intro / lesson01
 function gaLessonView(tabId){

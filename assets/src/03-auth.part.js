@@ -38,11 +38,6 @@ function initSupabase(){
       history.replaceState(null, '', window.location.pathname);
       gaClearCheckout();
     }
-    if(urlParams.get('upgrade') === 'success' || urlParams.get('upgrade') === 'cancel'){
-      const ok = urlParams.get('upgrade') === 'success';
-      history.replaceState(null, '', window.location.pathname);
-      if(ok) setTimeout(() => upgradeNotice('お支払いを受け付けました。カードは数分以内、銀行振込はご入金の確認後に、プランが切り替わります（切り替わったら、ページを読み込み直してください）。'), 500);
-    }
 
     // URLハッシュにアクセストークンがある場合（OAuth後のリダイレクト）
     if(window.location.hash && window.location.hash.includes('access_token')){
@@ -145,14 +140,9 @@ function claimLocalData(uid){
 let currentExamPassed = false;
 // レッスン追加（2026-11）より前に同じプランで修了証を受け取った人。Worker の /api/records が返す
 let currentCertifiedEarlier = false;
-// 受講管理オプション（Basic 専用。プランとは別に profiles.admin_option で持つ。付けるのは Worker だけ）
-let currentAdminOption = false;
-// 修了証・受講管理の機能を使えるか。Standard／Premium と、Basic＋受講管理オプション。
-// 受講範囲は変わらない（Basic＋オプションでも第1〜5章。章末ワーク・確認テスト・認定試験は対象外）。Worker の hasAdminFeatures と同じ
+// 修了証・検定・受講記録を使えるか。2026-12-12 から有料のプラン（個人・法人・旧プラン）ならだれでも（Worker の isPaidPlan と同じ）
 function hasAdminFeatures(){
-  const plan = currentUserPlan || 'free';
-  if(plan === 'standard' || plan === 'premium') return true;
-  return ADMIN_OPTION.plans.includes(plan) && currentAdminOption === true;
+  return isPaidPlan(currentUserPlan || 'free');
 }
 async function fetchUserPlan(){
   if(!_supabase || !currentUser) return;
@@ -165,11 +155,7 @@ async function _fetchUserPlan(){
   let data = null, error = null;
   for(let i = 0; i < 3; i++){
     try {
-      ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed,admin_option').eq('id', currentUser.id).single());
-      // 受講管理オプションの列を足す SQL の前でも止まらないように、列が無ければ（42703）オプションなしで読み直す
-      if(error && (error.code === '42703' || /admin_option/.test(error.message || ''))){
-        ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed').eq('id', currentUser.id).single());
-      }
+      ({ data, error } = await _supabase.from('profiles').select('plan,exam_passed').eq('id', currentUser.id).single());
     } catch(e) { error = e; }
     if(data && !error) break;
     await new Promise(r => setTimeout(r, 800 * (i + 1)));
@@ -177,7 +163,6 @@ async function _fetchUserPlan(){
   if(data && !error){
     currentUserPlan = data.plan ?? 'free';
     currentExamPassed = data.exam_passed ?? false;
-    currentAdminOption = data.admin_option === true;
   } else {
     // 読めなかったときは Worker と同じく「プランなし」に倒す
     currentUserPlan = currentUserPlan || 'free';
@@ -228,15 +213,15 @@ function updateCertificateUI(){
   const formBox   = document.querySelector('.cert-form-box');
   const upgradeBox = document.getElementById('cert-upgrade-notice');
   if(!formBox) return;
-  if(currentUserPlan !== 'standard' && currentUserPlan !== 'premium'){
+  if(!isPaidPlan(currentUserPlan || 'free')){
     formBox.style.display = 'none';
     if(!upgradeBox){
       const box = document.createElement('div');
       box.id = 'cert-upgrade-notice';
       box.style.cssText = 'background:var(--bg2);border:1.5px solid var(--amber,#f59e0b);border-radius:12px;padding:24px 28px;text-align:center;margin-top:16px;';
       box.innerHTML = '<div style="font-size:22px;margin-bottom:10px">🎓</div>'
-        + '<div style="font-weight:600;font-size:15px;margin-bottom:8px">修了証はStandard・Premiumプランの特典です</div>'
-        + '<div style="font-size:13px;color:var(--text3);margin-bottom:18px;line-height:1.7">ご契約のプランは修了証の発行対象外です。<br>Standard（' + yen(COURSE.prices.standard) + '）以上で修了証PDFを取得できます。</div>'
+        + '<div style="font-weight:600;font-size:15px;margin-bottom:8px">修了証は、個人プラン・法人プランで発行できます</div>'
+        + '<div style="font-size:13px;color:var(--text3);margin-bottom:18px;line-height:1.7">無料登録では修了証を発行できません。<br>個人プラン（' + yen(COURSE.prices.personal) + '）なら、全' + ALL_LESSONS_LIST.length + 'レッスンと' + escHtml(COURSE.examName) + 'まで受講でき、修了証PDFを発行できます。</div>'
         + '<button type="button" class="form-submit" onclick="showPlans()" style="width:auto;padding:10px 28px">料金プランを見る →</button>';
       formBox.parentNode.insertBefore(box, formBox);
     }
@@ -421,7 +406,6 @@ async function signOut(){
   LOCAL_LEARN_KEYS.forEach(k => store.remove(k));
   currentCertifiedEarlier = false;
   currentExamPassed = false;
-  currentAdminOption = false;
   await _supabase.auth.signOut();
   updateCompletionUI();
   updateDashboard();

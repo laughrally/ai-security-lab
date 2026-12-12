@@ -16,13 +16,13 @@
 | 07-corporate-progress | 法人の担当者：受講者の進捗 |
 | 08-chapter-work-test | 章末ワーク・章末確認テスト |
 | 09-completion-certificate | 受講済みの管理・修了証の申請 |
-| 10-exam-data | 認定試験の設問（正解はサーバーだけ） |
+| 10-exam-data | 検定（生成AI情報漏洩対策検定）の設問（正解はサーバーだけ） |
 | 11-records-report | 受講実績レポート |
 | 12-dashboard | 進捗ダッシュボード |
 | 13-learn-ui-shell | 学習画面の枠・サイドバーのタブ |
 | 14-podcast | 序章の音声プレーヤー |
 | 15-learn-ui-lessons | 学習画面：本文の配信・前後ナビ・目次・最初の一歩・受講済みボタン |
-| 16-exam-ui | 認定試験の画面 |
+| 16-exam-ui | 検定の画面 |
 | 17-corporate-apply | 法人一括申込 |
 | 18-admin-applications | 管理者：法人申込の一覧と請求書 |
 | 20-glossary | 用語集：本文の用語に点線と説明の吹き出し、用語集のページ（用語は asl-worker/course/glossary.json から書き出す） |

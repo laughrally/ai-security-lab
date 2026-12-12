@@ -347,6 +347,7 @@
   .lnt{font-size:13px;color:var(--text2);line-height:1.5}
 
   .pgcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:48px}
+  .pgcards.pg2{max-width:860px;margin-left:auto;margin-right:auto}
   .pc{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:var(--sh);position:relative;transition:box-shadow .2s,transform .2s}
   .pc:hover{box-shadow:var(--sh-lg);transform:translateY(-3px)}
   .pc.feat{border-color:var(--red);box-shadow:0 0 0 1px var(--red),var(--sh-md)}
@@ -1089,7 +1090,7 @@
   /* 既存要素の上書き・非表示 */
   .tabs-wrap.hidden { display: none; }
 
-  /* ===== 認定試験CSS ===== */
+  /* ===== 検定（生成AI情報漏洩対策検定）CSS ===== */
   .exam-opt:hover { border-color: var(--border2) !important; background: var(--bg2) !important; }
   @media(max-width:600px){
     .exam-q { padding: 16px 14px !important; }
@@ -1577,21 +1578,6 @@ footer a, .nright a, .fnav a{padding-block:4px;display:inline-block}
   .pcf li{font-size:14px;line-height:1.65}
 }
 
-/* 受講管理オプション（2026-12-06）：料金表の Basic の欄と、申込フォームのチェック */
-.pcopt{margin-top:18px;border:1px dashed var(--border2);border-radius:12px;padding:16px;background:var(--bg2)}
-.pcopt-h{font-weight:800;font-size:14px;color:var(--text);margin-bottom:6px}
-.pcopt-price{font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.6}
-.pcopt-price b{font-size:20px;color:var(--text);margin:0 4px}
-.pcopt-price span{display:block;font-size:12px;color:var(--text4)}
-.pcopt-list{list-style:none;margin:0 0 10px;padding:0;font-size:12.5px;color:var(--text2);line-height:1.7}
-.pcopt-list li{padding:4px 0 4px 14px;position:relative}
-.pcopt-list li::before{content:"・";position:absolute;left:0;color:var(--text3)}
-.pcopt-note{font-size:12px;color:var(--text4);margin:0 0 12px}
-.form-option-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--text)}
-.form-option-check input{width:16px;height:16px;margin-top:3px;flex-shrink:0;accent-color:var(--accent)}
-.form-option-check small{font-size:12px;color:var(--text3)}
-
-/* 差額アップグレード（2026-12-07） */
+/* 法人申込のプランの説明（2026-12-12。法人プランだけ） */
+.corp-plan-box{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--text)}
 #plan-pick-overlay .pp-err{color:var(--red)}
-.upgrade-notice{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:3000;max-width:min(560px,calc(100% - 32px));display:flex;gap:12px;align-items:flex-start;background:var(--bg);color:var(--text);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:13.5px;line-height:1.7}
-.upgrade-notice button{background:none;border:0;font-size:18px;line-height:1;cursor:pointer;color:var(--text3);padding:2px 4px}

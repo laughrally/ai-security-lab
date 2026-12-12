@@ -108,23 +108,22 @@ function renderOnboard(){
   const key = 'asl_onboard_closed:' + currentUser.id;
   if(store.get(key) || loadCompleted().length > 0){ box.hidden = true; box.innerHTML = ''; return; }
   if(!box.hidden && box.innerHTML) return;
-  const plan = currentUserPlan;
-  const paid = plan === 'basic' || plan === 'standard' || plan === 'premium';
+  const plan = planKey(currentUserPlan);
+  const paid = isPaidPlan(plan);
   const chs = COURSE.workChapters[plan] || 0;
   const steps = [];
   if(paid){
     const toc = window.innerWidth <= 860 ? '左下の ≡ から開く目次' : '左の目次';
     steps.push(`${toc}の順にレッスンを読み、最後の理解度チェック（各設問${COURSE.rules.quizMaxAttempts}回まで）に答えて「受講済み」にします（全${PLAN_LESSON_COUNT[plan]}レッスン）。`);
     if(chs) steps.push(`各章の終わりに、章末ワーク（記述${COURSE.rules.workQuestions}問）を提出し、章末確認テスト（${COURSE.rules.testQuestions}問中${COURSE.rules.testPass}問以上で合格）を受けます（全${chs}章）。`);
-    if(plan === 'premium') steps.push(`全章を終えたら、認定試験（${COURSE.rules.examQuestions}問・${COURSE.rules.examPass}問以上で合格、${COURSE.rules.examMinutes}分）を受けます。`);
-    steps.push(!hasAdminFeatures() ? '全レッスンを終えたら、受講実績レポートを出力できます（修了証は Standard 以上のプラン、または受講管理オプションで発行できます）。'
-      : plan === 'basic' ? '全レッスンを終えたら、目次の下の「修了証の申請」から申請できます（受講管理オプション）。' : '条件をすべて満たすと、目次の下の「修了証の申請」から申請できます。');
+    steps.push(`全章を終えたら、${COURSE.examName}（${COURSE.rules.examQuestions}問・${COURSE.rules.examPass}問以上で合格、${COURSE.rules.examMinutes}分）を受けます。`);
+    steps.push('条件をすべて満たすと、目次の下の「修了証の申請」から申請できます。');
   } else {
     steps.push('序章と L01 は無料でお読みいただけます。');
     steps.push('L02 以降は、ご購入後に受講できます。');
   }
   const first = planTabsOrdered().find(id => ALL_LESSONS_LIST.includes(id)) || 'intro';
-  const label = PLAN_LABELS_JA[plan] ? PLAN_LABELS_JA[plan].name : '無料登録';
+  const label = PLAN_LABELS_JA[currentUserPlan] ? PLAN_LABELS_JA[currentUserPlan].name : paid ? '全課程' : '無料登録';
   box.innerHTML = `<div class="ob-card" role="region" aria-label="最初の一歩">
     <button type="button" class="ob-close" aria-label="案内を閉じる" onclick="closeOnboard()">×</button>
     <div class="ob-title">最初の一歩（${escHtml(label)}）</div>
@@ -172,7 +171,7 @@ function showActiveLesson(tabId){
 
 // ---- 前後ナビ ----
 // プランで開けるタブだけをたどる。
-// Basic は章末ワーク（開けない）で、Standard は第7章（開けない）でアラートが出て止まった。
+// 受講範囲の外（開けないタブ）でアラートが出て止まった。
 function tabOpenable(id){
   if(id === 'records') return false;                       // 流れの外（進捗パネルから開く）
   return tabDenyReason(id) === null;
@@ -181,7 +180,7 @@ function planTabsOrdered(){ return ALL_TABS_ORDERED.filter(tabOpenable); }
 window.tabOpenable = tabOpenable;
 function tabLabel(id){
   if(id === 'certificate') return '🎉 修了証を申請する';
-  if(id === 'exam') return '🏆 認定試験を受験する';
+  if(id === 'exam') return '🏆 ' + COURSE.examName + 'を受験する';
   if(/^work\d$/.test(id)) return 'W' + id.slice(4) + '：章末ワーク・確認テスト';
   if(id === 'intro') return '序章';
   return LESSON_LABELS[id] || id;
@@ -217,12 +216,8 @@ function fixLessonNav(tabId){
   let html = '';
   if(prev) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',-1);return false;" class="lnbtn"><span class="lnl">← PREV</span><span class="lnt">${escHtml(tabLabel(prev))}</span></a>`;
   if(next) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',1);return false;" class="lnbtn" style="text-align:right"><span class="lnl">NEXT →</span><span class="lnt">${escHtml(tabLabel(next))}</span></a>`;
-  // 範囲の終わりでは、上のプランの案内を開けるようにする
-  else if(currentUserPlan === 'basic' && hasAdminFeatures()) html += `<a href="#lessons" data-tab="certificate" onclick="switchTab('certificate');return false;" class="lnbtn" style="text-align:right"><span class="lnl">🎉 Basic の全レッスンはここまで</span><span class="lnt">修了証を申請する →</span></a>`
-    + `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">続けて学ぶ</span><span class="lnt">Standard 以上で第6章へ →</span></a>`;
-  else if(currentUserPlan === 'basic') html += `<a href="#lessons" data-tab="records" onclick="switchTab('records');return false;" class="lnbtn" style="text-align:right"><span class="lnl">🎉 Basic の全レッスンはここまで</span><span class="lnt">受講実績レポートを出力する →</span></a>`
-    + `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">続けて学ぶ</span><span class="lnt">Standard 以上で第6章と修了証へ →</span></a>`;
-  else if(currentUserPlan !== 'standard' && currentUserPlan !== 'premium') html += `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">無料公開はここまで</span><span class="lnt">L02 以降はご購入後に受講できます →</span></a>`;
+  // 無料公開の終わりでは、料金プランの案内を開けるようにする
+  else if(!isPaidPlan(currentUserPlan || 'free')) html += `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">無料公開はここまで</span><span class="lnt">L02 以降はご購入後に受講できます →</span></a>`;
   nav.innerHTML = html;
 }
 window.fixLessonNav = fixLessonNav;
@@ -279,7 +274,7 @@ function buildSideNav(completed){
     if(pl === 'free') sub.textContent = '受講プランなし（担当者用・無料登録）';
     else if(sm && sm.chaptersTotal){
       sub.textContent = '章末ワーク ' + (sm.chaptersSubmitted || 0) + '/' + sm.chaptersTotal + '章 ・ 確認テスト ' + (sm.testPassedChapters || 0) + '/' + sm.chaptersTotal + '章'
-        + (pl === 'premium' ? ' ・ 認定試験 ' + ((sm.examPassed || currentExamPassed) ? '合格' : '未') : '');
+        + (isPaidPlan(pl) ? ' ・ 検定 ' + ((sm.examPassed || currentExamPassed) ? '合格' : '未') : '');
     } else sub.textContent = '';
   }
 
@@ -305,8 +300,8 @@ function buildSideNav(completed){
     });
     // 章末ワーク行（序章の擬似章には付けない）
     const chNo = parseInt((ch.tag||'').replace(/[^0-9]/g,''), 10);
-    // Basic には章末ワーク・テストが無いので行を出さない
-    if(chNo >= 1 && WORK_CHAPTERS[chNo] && (COURSE.workChapters[currentUserPlan] || 0) > 0){
+    // 章末ワーク・テストの無いプラン（無料登録）には行を出さない
+    if(chNo >= 1 && WORK_CHAPTERS[chNo] && (COURSE.workChapters[planKey(currentUserPlan)] || 0) > 0){
       const wid = 'work' + chNo;
       const wactive = wid === currentTab;
       const wdone = !!_workSubmittedCh[chNo];
@@ -329,18 +324,18 @@ function buildSideNav(completed){
   });
   list.innerHTML = html;
 
-  // Premiumのみ：認定試験リンクをサイドバーに追加
-  if(currentUserPlan === 'premium'){
+  // 有料のプラン：検定へのリンクをサイドバーに追加
+  if(isPaidPlan(currentUserPlan || 'free')){
     const examRow = list.querySelector('[data-exam]');
     if(!examRow){
       const div = document.createElement('div');
       div.setAttribute('data-exam','1');
-      div.innerHTML = '<div class="sb-ch-label">認定試験</div><div class="sb-row" data-tab="exam" onclick="switchTab(&#39;exam&#39;);closeSbDrawer()" style="color:var(--purple);font-weight:600"><div class="sb-row-dot" style="background:var(--purple)"></div><span class="sb-row-num">EX</span><span class="sb-row-title">AI Security Lab 認定試験</span></div>';
+      div.innerHTML = '<div class="sb-ch-label">検定</div><div class="sb-row' + (currentTab === 'exam' ? ' active' : '') + '" data-tab="exam" onclick="switchTab(&#39;exam&#39;);closeSbDrawer()" style="color:var(--purple);font-weight:600"><div class="sb-row-dot" style="background:var(--purple)"></div><span class="sb-row-num">EX</span><span class="sb-row-title">' + escHtml(COURSE.examName) + '</span></div>';
       list.appendChild(div);
     }
   }
 
-  // 修了証の申請（Standard 以上と、Basic＋受講管理オプション）。サイドバーの最後に常に出す
+  // 修了証の申請（有料のプラン）。サイドバーの最後に常に出す
   if(hasAdminFeatures() && !list.querySelector('[data-cert]')){
     const div = document.createElement('div');
     div.setAttribute('data-cert','1');
@@ -384,7 +379,7 @@ function updateLearnTopBar(tabId){
       bc.innerHTML = `<span class="bc-ch" style="color:${ch.color}">${ch.tag}</span><span class="bc-sep">/</span><span>L${num}</span><span class="bc-sep">—</span><span style="color:var(--text2)">${title}</span>`;
     } else {
       // 章末ワーク・修了証・試験・記録のページでは、前のレッスンの表示を残さない
-      const other = { certificate:'修了証の申請', exam:'認定試験', records:'受講実績レポート', glossary:'用語集' };
+      const other = { certificate:'修了証の申請', exam:'検定', records:'受講実績レポート', glossary:'用語集' };
       const t = /^work\d$/.test(tabId) ? ('第' + tabId.slice(4) + '章 章末ワーク・確認テスト') : (other[tabId] || '');
       bc.textContent = t;
     }
@@ -401,7 +396,7 @@ function updateLearnTopBar(tabId){
 // 進捗パネルの章ごとの「章末ワーク・確認テスト」の状態
 function wtLine(ch){
   const no = parseInt((ch.tag || '').replace(/[^0-9]/g, ''), 10);
-  if(!no || !WORK_CHAPTERS[no] || no > (COURSE.workChapters[currentUserPlan] || 0)) return '';
+  if(!no || !WORK_CHAPTERS[no] || no > (COURSE.workChapters[planKey(currentUserPlan)] || 0)) return '';
   const sm = window._recSummary || {};
   const w = !!_workSubmittedCh[no] || (sm.workDoneList || []).includes(no);
   const t = !!(_testResultCh[no] && _testResultCh[no].passed) || (sm.testPassedList || []).includes(no);
@@ -414,10 +409,10 @@ function buildProgressPanel(){
   const completed = loadCompleted();
   let html = '';
   CHAPTER_DATA.forEach(ch => {
-    // プランの外の章は、鍵付きで1行だけ出す
+    // 受講できない章（無料登録の方）は、鍵付きで1行だけ出す
     if(ch.tag !== '序章' && !ch.lessons.some(id => getPlanLessons().includes(id))){
       html += `<div class="sb-dash-ch sb-dash-locked"><div class="sb-dash-ch-head"><div><span class="sb-dash-ch-tag">${ch.tag}</span>${ch.name}</div>
-        <button type="button" class="sb-dash-wt-item" onclick="showPlans()">🔒 ${escHtml(ch.plan || '上位プラン')}</button></div></div>`;
+        <button type="button" class="sb-dash-wt-item" onclick="showPlans()">🔒 ご購入後に受講できます</button></div></div>`;
       return;
     }
     const done = ch.lessons.filter(id => completed.includes(id));
@@ -437,7 +432,7 @@ function buildProgressPanel(){
       ${wtLine(ch)}
     </div>`;
   });
-  // 修了証への導線（Standard 以上と、Basic＋受講管理オプション）。
+  // 修了証への導線（有料のプラン）。
   if(hasAdminFeatures()){
     html += `<div class="sb-ch-label" style="margin-top:14px">修了</div>
     <div class="sb-row" data-tab="certificate" onclick="switchTab('certificate');closeSbDrawer()">

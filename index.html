@@ -95,7 +95,7 @@
       "inLanguage": "ja",
       "isAccessibleForFree": false,
       "provider": { "@id": "https://ai-security-lab.com/#organization" },
-      "educationalCredentialAwarded": "修了証（Standard・Premium）／認定試験合格証（Premium）",
+      "educationalCredentialAwarded": "修了証（生成AI情報漏洩対策検定の合格を含む修了条件を満たした方）",
       "teaches": [
         "生成AIに入力してよい情報といけない情報の判断",
         "ChatGPT・Claude・Gemini・Copilotの学習オフ設定と残るリスク",
@@ -106,33 +106,24 @@
       "hasCourseInstance": [
         {
           "@type": "CourseInstance",
-          "name": "Basicプラン",
-          "courseMode": "online",
-          "courseWorkload": "PT6H10M",
-          "inLanguage": "ja",
-          "description": "序章＋第1〜5章の22レッスン（ツール別ガイドを含む）。個人の入門用途向け。"
-        },
-        {
-          "@type": "CourseInstance",
-          "name": "Standardプラン",
-          "courseMode": "online",
-          "courseWorkload": "PT14H",
-          "inLanguage": "ja",
-          "description": "序章＋第1〜6章の29レッスン。章末ワーク・確認テスト（全6章）と修了証PDFを含む。"
-        },
-        {
-          "@type": "CourseInstance",
-          "name": "Premiumプラン",
+          "name": "個人プラン",
           "courseMode": "online",
           "courseWorkload": "PT18H10M",
           "inLanguage": "ja",
-          "description": "序章＋第1〜7章の36レッスンと認定試験（60問・60分）。章末ワーク・確認テスト（全7章）、修了証・合格証PDFを含む。"
+          "description": "序章＋第1〜7章の全36レッスン、章末ワーク・確認テスト（全7章）、生成AI情報漏洩対策検定（民間検定・60問・60分）、修了証PDF。1名分のアカウント。"
+        },
+        {
+          "@type": "CourseInstance",
+          "name": "法人プラン",
+          "courseMode": "online",
+          "courseWorkload": "PT18H10M",
+          "inLanguage": "ja",
+          "description": "個人プランの内容に加えて、受講管理（受講者全員の進捗の一覧・CSV）と会社としての受講完了の記録。5名分のアカウントを含み、6名目からは1名ごとに追加できます。"
         }
       ],
       "offers": [
-        { "@type": "Offer", "name": "Basic", "category": "Paid", "price": "9800", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://ai-security-lab.com/#plans" },
-        { "@type": "Offer", "name": "Standard", "category": "Paid", "price": "59800", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://ai-security-lab.com/#plans" },
-        { "@type": "Offer", "name": "Premium", "category": "Paid", "price": "149800", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://ai-security-lab.com/#plans" }
+        { "@type": "Offer", "name": "個人プラン", "category": "Paid", "price": "9800", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://ai-security-lab.com/#plans" },
+        { "@type": "Offer", "name": "法人プラン（5名分まで）", "category": "Paid", "price": "79800", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://ai-security-lab.com/#plans" }
       ]
     }
   ]
@@ -173,7 +164,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=299f0add11">
+<link rel="stylesheet" href="/assets/app.css?v=fc5675ac44">
 </head>
 <body>
 <script>/* ダークモードを本文の描画前に適用する（以前は読み込み後に切り替えて一瞬白く光った。2026-11-22） */try{var _t=localStorage.getItem('theme');if(_t==='dark'||(!_t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.body.classList.add('dark')}catch(e){}</script>
@@ -204,41 +195,11 @@
       <label>メールアドレス<span>*</span></label>
       <input type="email" id="form-email" placeholder="you@example.com" autocomplete="email">
     </div>
-    <!-- 受講管理オプション（Basic のときだけ。Stripe の価格IDが入るまでは出さない。金額は受講料として一本で表示する） -->
-    <div class="form-field form-option" id="form-option" hidden>
-      <label class="form-option-check" for="form-option-check">
-        <input type="checkbox" id="form-option-check">
-        <span><strong>受講管理オプションを付ける</strong>（1名あたり <span id="form-option-price"></span> を受講料に加算）<br>
-        <small>Basic の全22レッスンを受講すると、修了証PDF（氏名・会社名入り）を発行できます。受講範囲は Basic と同じです。</small></span>
-      </label>
-    </div>
     <div class="form-field" id="form-password-note">
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.8;color:var(--text3)">
         🔑 <strong>パスワードの設定について</strong><br>
         お支払い完了後、ご登録のメールアドレス宛にパスワード設定用のリンクをお送りします。<br>
         そちらからご自身でパスワードをご設定ください。
-      </div>
-    </div>
-
-    <!-- スタンダード・プレミアムのみ表示 -->
-    <div id="form-consult-fields" style="display:none">
-      <div class="form-field">
-        <label>現在の課題・解決したいこと</label>
-        <textarea id="form-challenge" placeholder="例：社員がAIを使い始めているがルールがない、情報漏洩が心配など" rows="3" style="width:100%;padding:10px;border:1px solid var(--border2);border-radius:8px;background:var(--bg2);color:var(--text);font-size:14px;resize:vertical;font-family:inherit"></textarea>
-      </div>
-      <div class="form-field">
-        <label>ご連絡希望方法</label>
-        <div style="display:flex;gap:20px;margin-top:8px;flex-wrap:wrap">
-          <label style="display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;line-height:1;color:var(--text) !important">
-            <input type="radio" name="form-contact" value="電話" id="form-contact-tel" style="width:16px;height:16px;flex-shrink:0;margin:0"><span style="color:var(--text)">電話</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;line-height:1;color:var(--text) !important">
-            <input type="radio" name="form-contact" value="メール" id="form-contact-email" checked style="width:16px;height:16px;flex-shrink:0;margin:0"><span style="color:var(--text)">メール</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;line-height:1;color:var(--text) !important">
-            <input type="radio" name="form-contact" value="どちらでも可" id="form-contact-both" style="width:16px;height:16px;flex-shrink:0;margin:0"><span style="color:var(--text)">どちらでも可</span>
-          </label>
-        </div>
       </div>
     </div>
 
@@ -273,7 +234,7 @@
   <div class="form-box">
     <button class="form-close" onclick="closeCorpModal()">✕</button>
     <div class="form-plan-badge" style="background:var(--blue)">FOR BUSINESS</div>
-    <div class="form-title">法人・複数名でのお申し込み</div>
+    <div class="form-title">法人プランのお申し込み</div>
     <div class="form-sub">ご入力いただくと、受講申込確認書（PDF）をご担当者さま宛にお送りします。この時点ではお支払いは発生しません。</div>
     <div class="form-msg" id="corp-msg"></div>
     <!-- 申し込みのあと、支払いページへのリンクを出す（受付のメッセージのすぐ下） -->
@@ -293,25 +254,15 @@
       <div style="font-size:11px;color:var(--text4);margin-top:5px">受講申込確認書と請求書のお届け先になります</div>
     </div>
     <div class="form-field">
-      <label>プラン<span>*</span></label>
-      <select id="corp-plan" onchange="corpRecalc()">
-        <option value="standard">Standard ／ ¥59,800（税込・1名あたり）</option>
-        <option value="basic">Basic ／ ¥9,800（税込・1名あたり）</option>
-        <option value="premium">Premium ／ ¥149,800（税込・1名あたり）</option>
-      </select>
-    </div>
-    <!-- 受講管理オプション（Basic のときだけ。1名あたりの受講料に加算して、受講料として一本で請求する） -->
-    <div class="form-field form-option" id="corp-option" hidden>
-      <label class="form-option-check" for="corp-option-check">
-        <input type="checkbox" id="corp-option-check">
-        <span><strong>受講管理オプションを付ける</strong>（1名あたり <span id="corp-option-price"></span> を受講料に加算）<br>
-        <small>受講者全員が、Basic の全22レッスンの受講後に修了証PDF（氏名・会社名入り）を発行できます。受講範囲は Basic と同じです。</small></span>
-      </label>
+      <label>プラン</label>
+      <!-- 法人のお申し込みは法人プランだけ（2026-12-12）。金額は course.json から 17-corporate-apply が書き直す -->
+      <div class="corp-plan-box" id="corp-plan-box"><strong>法人プラン</strong> ／ ¥79,800（税込）・5名分のアカウントを含みます。6名目からは1名につき ¥9,800（税込）を加算します。</div>
+      <input type="hidden" id="corp-plan" value="corporate">
     </div>
 
     <div class="form-field">
       <label>受講者<span>*</span></label>
-      <div style="font-size:11px;color:var(--text4);margin:-2px 0 10px">お名前は修了証に記載します。メールアドレスはログインIDとパスワード設定メールの宛先になります。</div>
+      <div style="font-size:11px;color:var(--text4);margin:-2px 0 10px">お名前は修了証に記載します。メールアドレスはログインIDとパスワード設定メールの宛先になります。<span id="corp-seats-note">5名までは同じ金額です。お申し込みのあとに受講者を足す場合は、お問い合わせください。</span></div>
       <div id="corp-rows"></div>
       <button type="button" onclick="corpAddRow()" style="width:100%;padding:9px;border:1px dashed var(--border2);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit">＋ 受講者を追加</button>
     </div>
@@ -336,14 +287,14 @@
 
     <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;margin-bottom:16px">
       <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--text3);margin-bottom:6px">
-        <span id="corp-calc-line">Standardプラン ¥59,800 × 1名</span>
+        <span id="corp-calc-line">法人プラン（5名まで）¥79,800</span>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:baseline">
         <span style="font-size:13px;font-weight:700;color:var(--text)">お申込金額（税込）</span>
-        <span style="font-size:22px;font-weight:800;color:var(--text)" id="corp-total">¥59,800</span>
+        <span style="font-size:22px;font-weight:800;color:var(--text)" id="corp-total">¥79,800</span>
       </div>
       <div style="font-size:11px;color:var(--text4);margin-top:8px;line-height:1.8">
-        買い切り・受講期限なし／アカウントは受講者1名につき1つ<br>
+        買い切り・受講期限なし／アカウントは受講者1名につき1つ（5名分まで法人プランの金額に含みます）<br>
         当社は消費税の免税事業者のため、適格請求書（インボイス）の発行はできません
       </div>
     </div>
@@ -480,16 +431,8 @@
         <span>序章・L01のみ閲覧可能</span>
       </div>
       <div class="gm-plan-row">
-        <span class="gm-plan-badge" style="background:var(--bg3);color:var(--text3);border:1px solid var(--border)">Basic</span>
-        <span>序章＋第1章〜第5章　全22レッスン（ツール別ガイドを含む）</span>
-      </div>
-      <div class="gm-plan-row">
-        <span class="gm-plan-badge" style="background:#e0f2fe;color:#0369a1;border:1px solid rgba(3,105,161,.2)">Standard</span>
-        <span>Basic + 第6章（7レッスン）AI攻撃手口と防衛策・管理者設定</span>
-      </div>
-      <div class="gm-plan-row">
-        <span class="gm-plan-badge" style="background:#ede9fe;color:#6d28d9;border:1px solid rgba(109,40,217,.2)">Premium</span>
-        <span>Standard + 第7章（7レッスン）AI技術の深層・Claude Code など開発</span>
+        <span class="gm-plan-badge" style="background:#e0f2fe;color:#0369a1;border:1px solid rgba(3,105,161,.2)">個人・法人</span>
+        <span>序章＋第1章〜第7章　全36レッスン・章末ワーク・確認テスト・生成AI情報漏洩対策検定・修了証</span>
       </div>
     </div>
 
@@ -529,7 +472,7 @@
         <div class="guide-step-num">4</div>
         <div class="guide-step-icon">🎓</div>
         <div class="guide-step-title">修了証を取得する</div>
-        <div class="guide-step-desc">修了の条件（全レッスンの受講・章末ワークの提出・章末確認テストの合格。Premium は認定試験の合格も）を満たすと、修了証を申請できます（Standard以上が対象）。申請すると修了証PDFがメールで届きます。</div>
+        <div class="guide-step-desc">修了の条件（全レッスンの受講・章末ワークの提出・章末確認テストの合格・生成AI情報漏洩対策検定の合格）を満たすと、修了証を申請できます。申請すると修了証PDFがメールで届きます。</div>
       </div>
     </div>
     <div class="guide-cta">
@@ -551,15 +494,14 @@
     <div class="hnote">序章・レッスン01は無料で受講できます</div>
     <!-- 料金の要約（2026-11-23）。料金の詳細はページのかなり下にあるので、最初に価格の目安を見せる -->
     <div class="hprice" data-auth-hide="true">
-      <a href="#plans"><b>Basic</b> ¥9,800<span>第1〜5章・22本</span></a>
-      <a href="#plans"><b>Standard</b> ¥59,800<span>＋第6章・修了証</span></a>
-      <a href="#plans"><b>Premium</b> ¥149,800<span>＋第7章・認定試験</span></a>
+      <a href="#plans"><b>個人プラン</b> ¥9,800<span>全36レッスン・検定つき</span></a>
+      <a href="#plans"><b>法人プラン</b> ¥79,800<span>5名分まで・受講管理つき</span></a>
     </div>
   </div>
   <div class="hright">
     <div class="hsc"><div class="hscicon ic-r">⚠️</div><div><div class="hscn cn-r">37.5%</div><div class="hscl">生成AIの活用方針を<br>決めていない企業</div></div></div>
     <div class="hsc"><div class="hscicon ic-a">📋</div><div><div class="hscn cn-a">36</div><div class="hscl">実践的なレッスン数<br>（全7章・ほかに序章）</div></div></div>
-    <div class="hsc"><div class="hscicon ic-b">⏱</div><div><div class="hscn cn-b">約14h</div><div class="hscl">標準学習時間<br>（Standardプラン・休憩時間を除く）</div></div></div>
+    <div class="hsc"><div class="hscicon ic-b">⏱</div><div><div class="hscn cn-b">約18h</div><div class="hscl">標準学習時間<br>（全課程・休憩時間を除く）</div></div></div>
   </div>
 </div>
 
@@ -626,7 +568,7 @@
   <div class="conw">
     <div class="seye">// CURRICULUM</div>
     <h2 class="stit">カリキュラム</h2>
-    <p class="sdesc" style="margin-bottom:40px">全7章・36レッスン（ほかに序章）。Basic（第1〜5章・22本）・Standard（＋第6章・29本）・Premium（＋第7章・36本）の3段階で深く学べます。ChatGPT・Gemini・Copilot・Claude・Meta Muse のツール別ガイドと、図解を多数収録。各レッスン（序章を除く）に理解度チェック付き。</p>
+    <p class="sdesc" style="margin-bottom:40px">全7章・36レッスン（ほかに序章）。個人プラン・法人プランのどちらでも、全レッスンを受講できます。ChatGPT・Gemini・Copilot・Claude・Meta Muse のツール別ガイドと、図解を多数収録。各レッスン（序章を除く）に理解度チェック付き。</p>
     <div class="chapter open" onclick="toggleCh(this)">
       <div class="chd"><span class="ctag">序章</span><span class="cname">なぜ今、AIセキュリティを学ぶ必要があるのか</span><span class="ccnt">1レッスン</span><span class="carr">▼</span></div>
       <div class="cbd"><div class="lrow" data-tab="intro" onclick="goLesson('intro')"><span class="ln">00</span><span class="lname">3社に1社以上が、ルールのないままAIを使っている現実</span><span class="badge bf">無料</span></div></div>
@@ -636,77 +578,77 @@
       <div class="chd"><span class="ctag">第1章</span><span class="cname">AIと情報漏洩の基礎知識</span><span class="ccnt">4レッスン</span><span class="carr">▼</span></div>
       <div class="cbd">
         <div class="lrow" data-tab="lesson1" onclick="goLesson('lesson1')"><span class="ln">01</span><span class="lname">ChatGPTに入力した情報はどこへ行くのか</span><span class="badge bf">無料</span></div>
-        <div class="lrow" data-tab="lesson2" onclick="goLesson('lesson2')"  style="cursor:pointer"><span class="ln">02</span><span class="lname">「学習オフ」設定の意味と限界</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson3" onclick="goLesson('lesson3')"  style="cursor:pointer"><span class="ln">03</span><span class="lname">シャドーAIとは何か・なぜ危険か</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson4" onclick="goLesson('lesson4')"  style="cursor:pointer"><span class="ln">04</span><span class="lname">クラウドAIとオンプレAIの違い</span><span class="badge bl">Basic+</span></div>
+        <div class="lrow" data-tab="lesson2" onclick="goLesson('lesson2')"  style="cursor:pointer"><span class="ln">02</span><span class="lname">「学習オフ」設定の意味と限界</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson3" onclick="goLesson('lesson3')"  style="cursor:pointer"><span class="ln">03</span><span class="lname">シャドーAIとは何か・なぜ危険か</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson4" onclick="goLesson('lesson4')"  style="cursor:pointer"><span class="ln">04</span><span class="lname">クラウドAIとオンプレAIの違い</span><span class="badge bl">有料</span></div>
       </div>
     </div>
 
     <div class="chapter" onclick="toggleCh(this)">
       <div class="chd"><span class="ctag">第2章</span><span class="cname">ツール別リスクと設定</span><span class="ccnt">4レッスン</span><span class="carr">▼</span></div>
       <div class="cbd">
-        <div class="lrow" data-tab="lesson5" onclick="goLesson('lesson5')"  style="cursor:pointer"><span class="ln">05</span><span class="lname">ChatGPT（無料版・有料版・Business版）の違い</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson6" onclick="goLesson('lesson6')"  style="cursor:pointer"><span class="ln">06</span><span class="lname">Claude・Gemini・Copilotのセキュリティ設定比較</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson7" onclick="goLesson('lesson7')"  style="cursor:pointer"><span class="ln">07</span><span class="lname">「社外秘」「個人情報」「顧客情報」の判断基準</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson8" onclick="goLesson('lesson8')"  style="cursor:pointer"><span class="ln">08</span><span class="lname">業種別リスク事例（不動産・介護・飲食・士業）</span><span class="badge bl">Basic+</span></div>
+        <div class="lrow" data-tab="lesson5" onclick="goLesson('lesson5')"  style="cursor:pointer"><span class="ln">05</span><span class="lname">ChatGPT（無料版・有料版・Business版）の違い</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson6" onclick="goLesson('lesson6')"  style="cursor:pointer"><span class="ln">06</span><span class="lname">Claude・Gemini・Copilotのセキュリティ設定比較</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson7" onclick="goLesson('lesson7')"  style="cursor:pointer"><span class="ln">07</span><span class="lname">「社外秘」「個人情報」「顧客情報」の判断基準</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson8" onclick="goLesson('lesson8')"  style="cursor:pointer"><span class="ln">08</span><span class="lname">業種別リスク事例（不動産・介護・飲食・士業）</span><span class="badge bl">有料</span></div>
       </div>
     </div>
 
     <div class="chapter" onclick="toggleCh(this)">
       <div class="chd"><span class="ctag">第3章</span><span class="cname">法律・著作権・ハルシネーション</span><span class="ccnt">3レッスン</span><span class="carr">▼</span></div>
       <div class="cbd">
-        <div class="lrow" data-tab="lesson9" onclick="goLesson('lesson9')"  style="cursor:pointer"><span class="ln">09</span><span class="lname">AIと個人情報保護法の関係</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson10" onclick="goLesson('lesson10')"  style="cursor:pointer"><span class="ln">10</span><span class="lname">著作権侵害になるケース・ならないケース</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson11" onclick="goLesson('lesson11')"  style="cursor:pointer"><span class="ln">11</span><span class="lname">ハルシネーションと法的責任</span><span class="badge bl">Basic+</span></div>
+        <div class="lrow" data-tab="lesson9" onclick="goLesson('lesson9')"  style="cursor:pointer"><span class="ln">09</span><span class="lname">AIと個人情報保護法の関係</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson10" onclick="goLesson('lesson10')"  style="cursor:pointer"><span class="ln">10</span><span class="lname">著作権侵害になるケース・ならないケース</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson11" onclick="goLesson('lesson11')"  style="cursor:pointer"><span class="ln">11</span><span class="lname">ハルシネーションと法的責任</span><span class="badge bl">有料</span></div>
       </div>
     </div>
 
     <div class="chapter" onclick="toggleCh(this)">
       <div class="chd"><span class="ctag">第4章</span><span class="cname">組織・ガイドライン整備</span><span class="ccnt">4レッスン</span><span class="carr">▼</span></div>
       <div class="cbd">
-        <div class="lrow" data-tab="lesson12" onclick="goLesson('lesson12')"  style="cursor:pointer"><span class="ln">12</span><span class="lname">AI利用ガイドライン作成テンプレート（DL可）</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson13" onclick="goLesson('lesson13')"  style="cursor:pointer"><span class="ln">13</span><span class="lname">インシデント発生時の初動対応フロー</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson14" onclick="goLesson('lesson14')"  style="cursor:pointer"><span class="ln">14</span><span class="lname">中小企業でもできる最低限の体制づくり</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson15" onclick="goLesson('lesson15')"  style="cursor:pointer"><span class="ln">15</span><span class="lname">【まとめ】今日からできる10のアクション</span><span class="badge bl">Basic+</span></div>
+        <div class="lrow" data-tab="lesson12" onclick="goLesson('lesson12')"  style="cursor:pointer"><span class="ln">12</span><span class="lname">AI利用ガイドライン作成テンプレート（DL可）</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson13" onclick="goLesson('lesson13')"  style="cursor:pointer"><span class="ln">13</span><span class="lname">インシデント発生時の初動対応フロー</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson14" onclick="goLesson('lesson14')"  style="cursor:pointer"><span class="ln">14</span><span class="lname">中小企業でもできる最低限の体制づくり</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson15" onclick="goLesson('lesson15')"  style="cursor:pointer"><span class="ln">15</span><span class="lname">【まとめ】今日からできる10のアクション</span><span class="badge bl">有料</span></div>
       </div>
     </div>
 
     <div class="chapter" onclick="toggleCh(this)">
       <div class="chd"><span class="ctag">第5章</span><span class="cname">実践：事例研究とツール別ガイド</span><span class="ccnt">7レッスン</span><span class="carr">▼</span></div>
       <div class="cbd">
-        <div class="lrow" data-tab="lesson16" onclick="goLesson('lesson16')"  style="cursor:pointer"><span class="ln">16</span><span class="lname">業種・シーン別 よくある事例集（20事例）</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson17" onclick="goLesson('lesson17')"  style="cursor:pointer"><span class="ln">17</span><span class="lname">ChatGPT / Gemini / Claude / Genspark / Manus / Gemini Notebook 完全比較</span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson28" onclick="goLesson('lesson28')"  style="cursor:pointer"><span class="ln">18</span><span class="lname">ChatGPT を安全に使う——機能ごとの落とし穴と設定<span class="newb">NEW</span></span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson29" onclick="goLesson('lesson29')"  style="cursor:pointer"><span class="ln">19</span><span class="lname">Gemini と Google Workspace——Google 環境ならではの注意点<span class="newb">NEW</span></span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson30" onclick="goLesson('lesson30')"  style="cursor:pointer"><span class="ln">20</span><span class="lname">Microsoft Copilot と Microsoft 365——「共有しすぎ」がそのまま見える<span class="newb">NEW</span></span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson31" onclick="goLesson('lesson31')"  style="cursor:pointer"><span class="ln">21</span><span class="lname">Claude を安全に使う——チャット・デスクトップ・Cowork・Chrome 拡張<span class="newb">NEW</span></span><span class="badge bl">Basic+</span></div>
-        <div class="lrow" data-tab="lesson32" onclick="goLesson('lesson32')"  style="cursor:pointer"><span class="ln">22</span><span class="lname">Meta の Muse と SNS に組み込まれた AI——任せる前に確かめること<span class="newb">NEW</span></span><span class="badge bl">Basic+</span></div>
+        <div class="lrow" data-tab="lesson16" onclick="goLesson('lesson16')"  style="cursor:pointer"><span class="ln">16</span><span class="lname">業種・シーン別 よくある事例集（20事例）</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson17" onclick="goLesson('lesson17')"  style="cursor:pointer"><span class="ln">17</span><span class="lname">ChatGPT / Gemini / Claude / Genspark / Manus / Gemini Notebook 完全比較</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson28" onclick="goLesson('lesson28')"  style="cursor:pointer"><span class="ln">18</span><span class="lname">ChatGPT を安全に使う——機能ごとの落とし穴と設定<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson29" onclick="goLesson('lesson29')"  style="cursor:pointer"><span class="ln">19</span><span class="lname">Gemini と Google Workspace——Google 環境ならではの注意点<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson30" onclick="goLesson('lesson30')"  style="cursor:pointer"><span class="ln">20</span><span class="lname">Microsoft Copilot と Microsoft 365——「共有しすぎ」がそのまま見える<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson31" onclick="goLesson('lesson31')"  style="cursor:pointer"><span class="ln">21</span><span class="lname">Claude を安全に使う——チャット・デスクトップ・Cowork・Chrome 拡張<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson32" onclick="goLesson('lesson32')"  style="cursor:pointer"><span class="ln">22</span><span class="lname">Meta の Muse と SNS に組み込まれた AI——任せる前に確かめること<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
       </div>
     </div>
 
     <div class="chapter" onclick="toggleCh(this)">
-      <div class="chd"><span class="ctag">第6章</span><span class="cname">AI攻撃手口と防衛策・管理者設定 <span style="font-size:10px;background:#0369a1;color:#fff;padding:2px 7px;border-radius:4px;margin-left:6px;font-weight:700">Standard+</span></span><span class="ccnt">7レッスン</span><span class="carr">▼</span></div>
+      <div class="chd"><span class="ctag">第6章</span><span class="cname">AI攻撃手口と防衛策・管理者設定</span><span class="ccnt">7レッスン</span><span class="carr">▼</span></div>
       <div class="cbd">
-        <div class="lrow" data-tab="lesson18" onclick="goLesson('lesson18')"  style="cursor:pointer"><span class="ln">23</span><span class="lname">AIを使ったフィッシング詐欺——攻撃者の手口と見分け方</span><span class="badge bs">Standard+</span></div>
-        <div class="lrow" data-tab="lesson19" onclick="goLesson('lesson19')"  style="cursor:pointer"><span class="ln">24</span><span class="lname">プロンプトインジェクション攻撃——AIそのものを武器に変える手口</span><span class="badge bs">Standard+</span></div>
-        <div class="lrow" data-tab="lesson20" onclick="goLesson('lesson20')"  style="cursor:pointer"><span class="ln">25</span><span class="lname">ディープフェイクと音声詐欺——「見た目」も「声」も信用できない時代</span><span class="badge bs">Standard+</span></div>
-        <div class="lrow" data-tab="lesson21" onclick="goLesson('lesson21')"  style="cursor:pointer"><span class="ln">26</span><span class="lname">AIエージェント・自動化ツールのリスク</span><span class="badge bs">Standard+</span></div>
-        <div class="lrow" data-tab="lesson22" onclick="goLesson('lesson22')"  style="cursor:pointer"><span class="ln">27</span><span class="lname">インシデント対応ロールプレイ——「もし今、漏洩が起きたら」を体験する</span><span class="badge bs">Standard+</span></div>
-        <div class="lrow" data-tab="lesson33" onclick="goLesson('lesson33')"  style="cursor:pointer"><span class="ln">28</span><span class="lname">AI ブラウザとエージェント機能——操作を任せるときの線引き<span class="newb">NEW</span></span><span class="badge bs">Standard+</span></div>
-        <div class="lrow" data-tab="lesson34" onclick="goLesson('lesson34')"  style="cursor:pointer"><span class="ln">29</span><span class="lname">管理者のための設定集——Workspace・Microsoft 365・ChatGPT・Claude<span class="newb">NEW</span></span><span class="badge bs">Standard+</span></div>
+        <div class="lrow" data-tab="lesson18" onclick="goLesson('lesson18')"  style="cursor:pointer"><span class="ln">23</span><span class="lname">AIを使ったフィッシング詐欺——攻撃者の手口と見分け方</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson19" onclick="goLesson('lesson19')"  style="cursor:pointer"><span class="ln">24</span><span class="lname">プロンプトインジェクション攻撃——AIそのものを武器に変える手口</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson20" onclick="goLesson('lesson20')"  style="cursor:pointer"><span class="ln">25</span><span class="lname">ディープフェイクと音声詐欺——「見た目」も「声」も信用できない時代</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson21" onclick="goLesson('lesson21')"  style="cursor:pointer"><span class="ln">26</span><span class="lname">AIエージェント・自動化ツールのリスク</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson22" onclick="goLesson('lesson22')"  style="cursor:pointer"><span class="ln">27</span><span class="lname">インシデント対応ロールプレイ——「もし今、漏洩が起きたら」を体験する</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson33" onclick="goLesson('lesson33')"  style="cursor:pointer"><span class="ln">28</span><span class="lname">AI ブラウザとエージェント機能——操作を任せるときの線引き<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson34" onclick="goLesson('lesson34')"  style="cursor:pointer"><span class="ln">29</span><span class="lname">管理者のための設定集——Workspace・Microsoft 365・ChatGPT・Claude<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
       </div>
     </div>
 
     <div class="chapter" onclick="toggleCh(this)">
-      <div class="chd"><span class="ctag">第7章</span><span class="cname">AI技術とセキュリティの深層・開発 <span style="font-size:10px;background:#7c3aed;color:#fff;padding:2px 7px;border-radius:4px;margin-left:6px;font-weight:700">Premium</span></span><span class="ccnt">7レッスン</span><span class="carr">▼</span></div>
+      <div class="chd"><span class="ctag">第7章</span><span class="cname">AI技術とセキュリティの深層・開発</span><span class="ccnt">7レッスン</span><span class="carr">▼</span></div>
       <div class="cbd">
-        <div class="lrow" data-tab="lesson23" onclick="goLesson('lesson23')"  style="cursor:pointer"><span class="ln">30</span><span class="lname">LLMの仕組み入門——なぜAIは「嘘」をつくのか</span><span class="badge bp">Premium</span></div>
-        <div class="lrow" data-tab="lesson24" onclick="goLesson('lesson24')"  style="cursor:pointer"><span class="ln">31</span><span class="lname">プロンプトエンジニアリング基礎——安全で精度の高い指示の書き方</span><span class="badge bp">Premium</span></div>
-        <div class="lrow" data-tab="lesson25" onclick="goLesson('lesson25')"  style="cursor:pointer"><span class="ln">32</span><span class="lname">RAG・ファインチューニングのリスク——社内データをAIに学習させる前に</span><span class="badge bp">Premium</span></div>
-        <div class="lrow" data-tab="lesson26" onclick="goLesson('lesson26')"  style="cursor:pointer"><span class="ln">33</span><span class="lname">業種別AIロードマップ——職種ごとの安全活用と禁止事項</span><span class="badge bp">Premium</span></div>
-        <div class="lrow" data-tab="lesson27" onclick="goLesson('lesson27')"  style="cursor:pointer"><span class="ln">34</span><span class="lname">MCPとAIエージェント最前線——これからのAI活用とセキュリティ</span><span class="badge bp">Premium</span></div>
-        <div class="lrow" data-tab="lesson35" onclick="goLesson('lesson35')"  style="cursor:pointer"><span class="ln">35</span><span class="lname">Claude Code を安全に使う——権限・秘密情報・指示の乗っ取り<span class="newb">NEW</span></span><span class="badge bp">Premium</span></div>
-        <div class="lrow" data-tab="lesson36" onclick="goLesson('lesson36')"  style="cursor:pointer"><span class="ln">36</span><span class="lname">AI コーディングと秘密情報——API キー・依存パッケージ・MCP サーバー<span class="newb">NEW</span></span><span class="badge bp">Premium</span></div>
+        <div class="lrow" data-tab="lesson23" onclick="goLesson('lesson23')"  style="cursor:pointer"><span class="ln">30</span><span class="lname">LLMの仕組み入門——なぜAIは「嘘」をつくのか</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson24" onclick="goLesson('lesson24')"  style="cursor:pointer"><span class="ln">31</span><span class="lname">プロンプトエンジニアリング基礎——安全で精度の高い指示の書き方</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson25" onclick="goLesson('lesson25')"  style="cursor:pointer"><span class="ln">32</span><span class="lname">RAG・ファインチューニングのリスク——社内データをAIに学習させる前に</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson26" onclick="goLesson('lesson26')"  style="cursor:pointer"><span class="ln">33</span><span class="lname">業種別AIロードマップ——職種ごとの安全活用と禁止事項</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson27" onclick="goLesson('lesson27')"  style="cursor:pointer"><span class="ln">34</span><span class="lname">MCPとAIエージェント最前線——これからのAI活用とセキュリティ</span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson35" onclick="goLesson('lesson35')"  style="cursor:pointer"><span class="ln">35</span><span class="lname">Claude Code を安全に使う——権限・秘密情報・指示の乗っ取り<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
+        <div class="lrow" data-tab="lesson36" onclick="goLesson('lesson36')"  style="cursor:pointer"><span class="ln">36</span><span class="lname">AI コーディングと秘密情報——API キー・依存パッケージ・MCP サーバー<span class="newb">NEW</span></span><span class="badge bl">有料</span></div>
       </div>
     </div>
   </div>
@@ -1639,17 +1581,18 @@
 
 
     <!-- ===== 修了証ページ ===== -->
-    <!-- 認定試験tcon -->
+    <!-- 検定（生成AI情報漏洩対策検定。旧「認定試験」）tcon -->
     <div class="tcon" id="tab-exam">
       <div class="lc">
         <div style="padding:40px 0 24px">
           <div class="leye">// CERTIFICATION EXAM</div>
-          <h2 class="ltit">AI Security Lab 認定試験</h2>
+          <h2 class="ltit">生成AI情報漏洩対策検定</h2>
+          <p style="font-size:13px;color:var(--text3);margin-top:6px">AI Security Lab が実施する民間の検定です（公的資格・国家資格ではありません）。</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 32px">
             <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">📋 60問</span>
             <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">⏱ 制限時間60分</span>
             <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">🎯 80%以上（48問）で合格</span>
-            <span id="exam-plan-badge" style="background:var(--purple-l);border:1px solid var(--purple);border-radius:6px;padding:6px 14px;font-size:13px;color:var(--purple)">🔒 Premiumプラン限定</span>
+            <span id="exam-plan-badge" style="background:var(--purple-l);border:1px solid var(--purple);border-radius:6px;padding:6px 14px;font-size:13px;color:var(--purple)">🔒 個人プラン・法人プランで受験できます</span>
           </div>
           <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:32px">
             <h3 style="font-size:15px;font-weight:700;margin-bottom:12px">受験前に確認してください</h3>
@@ -1765,20 +1708,21 @@
         <summary>標準学習時間と実際の学習時間が違います</summary>
         <div class="faqa">
           <p>レポートに記載される「累計学習時間」は受講画面の滞在時間の実測値で、標準学習時間とは別のものです。読む速さや復習の有無によって個人差が生じます。</p>
-          <p>標準学習時間は、本文の読了時間・課題・確認テストの所要時間を積み上げた標準的な目安です（Standard 約14時間）。</p>
+          <p>標準学習時間は、本文の読了時間・課題・確認テストの所要時間を積み上げた標準的な目安です（全課程 約18時間10分）。</p>
         </div>
       </details>
 
       <details class="faq">
         <summary>修了証が発行できません</summary>
         <div class="faqa">
-          <p>次の3つをすべて満たすと発行できます。不足がある場合は、申請時にどこが未達かが表示されます。</p>
+          <p>次の4つをすべて満たすと発行できます。不足がある場合は、申請時にどこが未達かが表示されます。</p>
           <ul>
-            <li>ご契約プランの全レッスンの受講完了</li>
+            <li>全レッスンの受講完了</li>
             <li>全章の章末ワークの提出</li>
             <li>全章の章末確認テストの合格（各章5問中4問以上）</li>
+            <li>生成AI情報漏洩対策検定の合格（60問中48問以上）</li>
           </ul>
-          <p>Premiumプランはこれに加えて認定試験の合格が必要です。確認テストが不合格の場合は、該当レッスンを確認のうえ再挑戦できます（1問3回まで。使い切ったときは運営までご連絡ください）。</p>
+          <p>確認テストが不合格の場合は、該当レッスンを確認のうえ再挑戦できます（1問3回まで。使い切ったときは運営までご連絡ください）。</p>
         </div>
       </details>
 
@@ -1851,73 +1795,46 @@
     <!-- 料金を先に見せる（2026-11-23。以前は学習の進め方・助成金の説明のあとで、料金までが長かった） -->
     <div class="seye" id="plans">// PRICING</div>
     <h2 class="stit">シンプルな料金体系</h2>
-    <p class="sdesc">買い切り・永久アクセス。Standard以上は修了後に修了証PDFを発行できます。</p>
-    <div class="pgcards">
+    <p class="sdesc">買い切り・永久アクセス。どちらのプランも全36レッスンと検定まで受講でき、修了後に修了証PDFを発行できます。</p>
+    <div class="pgcards pg2">
       <div class="pc">
-        <div class="pcname">BASIC</div>
+        <div class="pcname">個人プラン</div>
         <div class="pcprice">¥9,800</div>
-        <div class="pcperiod">買い切り・税込 / 永久アクセス</div>
+        <div class="pcperiod">買い切り・税込 / 1名分 / 永久アクセス</div>
         <ul class="pcf">
-          <li>序章＋第1〜5章　全22レッスン</li>
+          <li>序章＋第1〜7章　全36レッスン</li>
           <li>ChatGPT・Gemini・Copilot・Claude・Meta Muse のツール別ガイド</li>
           <li>各レッスン 理解度チェック</li>
-          <li>標準学習時間：約6時間10分（休憩時間を除く）</li>
+          <li>章末ワーク・章末確認テスト（全7章）</li>
+          <li>生成AI情報漏洩対策検定（民間検定・全60問・80%で合格）</li>
+          <li>修了証PDF発行（氏名入り／申請制）</li>
+          <li>標準学習時間：約18時間10分（休憩時間を除く）</li>
           <li>AI利用ガイドラインテンプレート（DL）</li>
-          <li>請求書払い対応</li>
         </ul>
-        <button class="pcbtn bpo" onclick="openFormModal('ベーシック 9800円')">申し込む</button>
-        <!-- 受講管理オプション（2026-12-06・Basic 専用）。Stripe の価格IDが入るまでは出さない（data-admin-option）。
-             金額は受講料として一本で書く（「修了証発行料」などの名目に分けない） -->
-        <div class="pcopt" data-admin-option hidden>
-          <div class="pcopt-h">＋ 受講管理オプション</div>
-          <div class="pcopt-price">オプション付きの受講料 <b>¥49,600</b><span>1名あたり・税込</span></div>
-          <ul class="pcopt-list">
-            <li>全22レッスンの受講後に、修了証PDF（会社名・氏名入り／申請制）を発行</li>
-            <li>受講実績レポート・AI利用ガイドラインのひな形と合わせて、研修の記録がそろいます</li>
-            <li>受講範囲は Basic と同じです（第1〜5章。章末ワーク・確認テストはありません）</li>
-          </ul>
-          <p class="pcopt-note">Basic をご契約中の方は、ログイン後に ¥39,800（税込）で追加できます。</p>
-          <button class="pcbtn bpo" onclick="openBasicWithOption()">オプション付きで申し込む</button>
-        </div>
+        <button class="pcbtn bpo" onclick="openFormModal('personal')">個人プランで申し込む</button>
       </div>
       <div class="pc feat">
-        <div class="pcbadge">社内研修におすすめ</div>
-        <div class="pcname">STANDARD</div>
-        <div class="pcprice">¥59,800</div>
-        <div class="pcperiod">買い切り・税込 / 永久アクセス</div>
+        <div class="pcbadge">社内研修に</div>
+        <div class="pcname">法人プラン</div>
+        <div class="pcprice">¥79,800</div>
+        <div class="pcperiod">買い切り・税込 / 1社・5名分まで / 永久アクセス</div>
         <ul class="pcf">
-          <li>Basic の全内容 +</li>
-          <li>第6章（7レッスン）AI攻撃手口と防衛策・AIブラウザ・管理者の設定集</li>
-          <li>章末ワーク（全6章・記述式課題）</li>
-          <li>章末確認テスト（全6章・各5問）</li>
-          <li>標準学習時間：約14時間（休憩時間を除く）</li>
+          <li>個人プランの内容をすべて（受講者ごと）</li>
+          <li>5名分のアカウントを含みます</li>
+          <li>6名目からは1名につき ¥9,800（税込）を加算</li>
+          <li>受講管理：受講者全員の進捗（レッスン・章末ワーク・確認テスト・検定・修了証）を一覧と CSV で確認</li>
+          <li>会社としての受講完了の記録（受講者全員の受講実績レポート）</li>
           <li>修了証PDF発行（会社名・氏名入り／申請制）</li>
-          <li>請求書払い対応</li>
+          <li>受講申込確認書（PDF）・請求書払い対応</li>
         </ul>
-        <button class="pcbtn bpr" onclick="openFormModal('スタンダード 59800円')">申し込む</button>
-      </div>
-      <div class="pc">
-        
-        <div class="pcname">PREMIUM</div>
-        <div class="pcprice">¥149,800</div>
-        <div class="pcperiod">買い切り・税込 / 永久アクセス</div>
-        <ul class="pcf">
-          <li>Standard の全内容 +</li>
-          <li>第7章（7レッスン）AI技術の深層・Claude Code と AI コーディングの安全</li>
-          <li>章末ワーク・確認テスト（全7章）</li>
-          <li>標準学習時間：約18時間10分（休憩時間を除く）</li>
-          <li>認定試験（全60問・80%で合格）</li>
-          <li>修了証＋認定試験合格証PDF 発行（申請制）</li>
-          <li>請求書払い対応</li>
-        </ul>
-        <button class="pcbtn bpo" onclick="openFormModal('プレミアム 149800円')">申し込む</button>
+        <button class="pcbtn bpr" onclick="openCorpModal()">法人プランで申し込む</button>
       </div>
     </div>
 
     <!-- ===== 法人一括申込への導線 ===== -->
     <div style="max-width:760px;margin:48px auto 0;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px 30px;text-align:center">
       <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--blue);letter-spacing:.18em;margin-bottom:12px">// FOR BUSINESS</div>
-      <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">複数名でまとめてお申し込みの法人さまへ</h3>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">法人プランのお申し込みについて</h3>
       <p style="font-size:14px;color:var(--text3);line-height:1.9;margin-bottom:20px">
         受講者さまの情報をご入力いただくと、<strong>受講申込確認書（PDF）</strong>をその場で発行し、ご担当者さま宛にお送りします。<br>
         社内の稟議や各種申請の添付資料としてそのままご利用いただけます。<br>
@@ -1926,7 +1843,7 @@
       <p style="font-size:13.5px;color:var(--text2);line-height:1.9;margin:-6px auto 20px;max-width:620px;text-align:left;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px">
         <strong>受講者は、業務で個人情報や機密を扱う方から</strong>始めるのがおすすめです（経理・営業事務・顧客対応・人事など）。手順が変わる効果が出やすく、助成金をご検討の場合も、職務との関連を説明しやすくなります。対象可否は制度と交付団体の判断によります。<a href="/articles/ai-kenshu-joseikin-2026.html">2026年8月の改正点</a>
       </p>
-      <button class="pcbtn bpr" style="max-width:340px;margin:0 auto" onclick="openCorpModal()">法人・複数名でお申し込み</button>
+      <button class="pcbtn bpr" style="max-width:340px;margin:0 auto" onclick="openCorpModal()">法人プランでお申し込み</button>
       <div style="font-size:12px;color:var(--text4);margin-top:14px">アカウントは受講者1名につき1つ発行いたします。ご担当者さまには、受講者全員の進捗（レッスン・章末ワーク・確認テスト・修了証）を一覧と CSV で確認できるアカウントをお渡しします</div>
     </div>
 
@@ -1942,7 +1859,7 @@
           <li>全レッスン（序章を除く）に理解度チェック（4肢択一）を設置</li>
           <li><strong>章末ワーク</strong>：各章4問の記述式課題（150〜200字以上）</li>
           <li><strong>章末確認テスト</strong>：各章5問・4肢択一（4問以上で合格）</li>
-          <li>Premiumは認定試験（全60問・制限時間60分・80%で合格）</li>
+          <li><strong>生成AI情報漏洩対策検定</strong>：全60問・制限時間60分・80%で合格（民間検定）</li>
         </ul>
       </div>
       <div class="pc">
@@ -1964,7 +1881,7 @@
           <li><strong>受講実績レポートをPDF・CSVで出力できます</strong></li>
           <li>社内の研修記録や報告書としてご利用いただけます</li>
           <li>記述式ワークの回答全文・確認テストの章別成績も出力対象です</li>
-          <li>Standard以上は修了証PDFを発行できます</li>
+          <li>修了の条件を満たすと修了証PDFを発行できます</li>
         </ul>
       </div>
     </div>
@@ -1973,20 +1890,18 @@
     <p class="sdesc" style="margin-bottom:24px">各項目の所要時間を積み上げて算出しています（休憩時間を除く）。時間での表記は10分単位に繰り上げています。</p>
     <div style="overflow-x:auto;margin-bottom:56px">
       <table class="hrtbl">
-        <thead><tr><th>項目</th><th>Basic</th><th>Standard</th><th>Premium</th></tr></thead>
+        <thead><tr><th>項目</th><th>所要時間（個人・法人共通）</th></tr></thead>
         <tbody>
-          <tr><td>本文の読了（各レッスンに表示）</td><td>299分</td><td>419分</td><td>536分</td></tr>
-          <tr><td>理解度チェック（1レッスン1問・3分）</td><td>66分</td><td>87分</td><td>108分</td></tr>
-          <tr><td>章末ワーク（1章4問・40分）</td><td>—</td><td>240分</td><td>280分</td></tr>
-          <tr><td>章末確認テスト（1章5問・15分）</td><td>—</td><td>90分</td><td>105分</td></tr>
-          <tr><td>認定試験（全60問）</td><td>—</td><td>—</td><td>60分</td></tr>
-          <tr class="hrtot"><th>合計</th><th>365分（約6時間10分）</th><th>836分（約14時間）</th><th>1,089分（約18時間10分）</th></tr>
+          <tr><td>本文の読了（各レッスンに表示）</td><td>536分</td></tr>
+          <tr><td>理解度チェック（1レッスン1問・3分）</td><td>108分</td></tr>
+          <tr><td>章末ワーク（1章4問・40分）</td><td>280分</td></tr>
+          <tr><td>章末確認テスト（1章5問・15分）</td><td>105分</td></tr>
+          <tr><td>生成AI情報漏洩対策検定（全60問）</td><td>60分</td></tr>
+          <tr class="hrtot"><th>合計</th><th>1,089分（約18時間10分）</th></tr>
         </tbody>
       </table>
       <p style="font-size:13px;color:var(--text3);line-height:1.9;margin-top:14px">
-        ※ Basicは章末ワーク・章末確認テストおよび修了証の対象外です（個人の入門用途）。<br>
-        ※ 対象レッスンは Basic：序章＋第1〜5章（22本）／Standard：序章＋第1〜6章（29本）／Premium：序章＋第1〜7章（36本）。<br>
-        ※ 章は全7章構成です。Basic 第1〜5章／Standard 第1〜6章／Premium 第1〜7章。
+        ※ 対象は序章＋第1〜7章（全36レッスン）です。個人プラン・法人プランで内容は同じです。
       </p>
     </div>
 
@@ -2023,13 +1938,13 @@
             <li><span><strong>受講実績レポート（PDF・CSV）</strong>を受講者ごとに出力できます</span></li>
             <li><span>受講日時・学習時間・回答内容・正誤・修了状況を記載</span></li>
             <li><span>受講日時は<strong>サーバー側の時刻で記録</strong>しており、受講者側では変更できません</span></li>
-            <li><span>Standard以上は<strong>証明書番号つきの修了証PDF</strong>を発行できます</span></li>
+            <li><span>修了の条件を満たすと<strong>証明書番号つきの修了証PDF</strong>を発行できます</span></li>
           </ul>
         </div>
         <div class="pc">
           <div class="pcname" style="color:var(--text)">⏱ 学習時間と評価方法</div>
           <ul class="pcf" style="margin-top:14px">
-            <li><span>標準学習時間は<strong>約6時間10分／約14時間／約18時間10分</strong>（プラン別）</span></li>
+            <li><span>標準学習時間は<strong>約18時間10分</strong>（全課程・休憩時間を除く）</span></li>
             <li><span>その<strong>積算の内訳を上表で公開</strong>しています</span></li>
             <li><span>正解データは当社サーバー側にのみ保持し、正誤はシステムが自動判定します</span></li>
             <li><span><strong>受講者による自己採点ではありません</strong></span></li>
@@ -2045,7 +1960,7 @@
           <div class="pcname" style="color:var(--text)">📝 課題の提出が必要です</div>
           <ul class="pcf" style="margin-top:14px">
             <li><span>各レッスン（序章を除く）に<strong>理解度チェック（4肢択一）</strong>があり、<strong>回答しないと「受講済み」にできません</strong>（1問3回まで。正誤は記録に残ります）</span></li>
-            <li><span>Standard以上は<strong>章末ワーク（記述式・各章4問／150字または200字以上）の提出</strong>が必要です</span></li>
+            <li><span>修了には<strong>章末ワーク（記述式・各章4問／150字または200字以上）の提出</strong>が必要です</span></li>
             <li><span>あわせて<strong>章末確認テスト（各章5問・4問以上で合格）</strong>の合格が必要です</span></li>
             <li><span>これらは<strong>修了証の発行条件</strong>であり、任意の課題ではありません</span></li>
           </ul>
@@ -2086,20 +2001,20 @@
         <summary>標準学習時間はどのように算出していますか</summary>
         <div class="faqa">
           <p>本文の読了時間・課題・確認テストなど、各項目の所要時間を積み上げて算出しています。休憩時間は含みません。内訳は上記「標準学習時間の内訳」に掲載しています。</p>
-          <p>Basic 約6時間10分／Standard 約14時間／Premium 約18時間10分です。各レッスンの冒頭にも読了時間の目安を表示しています。</p>
+          <p>全課程で約18時間10分です（個人プラン・法人プラン共通）。各レッスンの冒頭にも読了時間の目安を表示しています。</p>
         </div>
       </details>
 
       <details class="faq">
         <summary>課題や理解度を確認する問題はありますか</summary>
         <div class="faqa">
-          <p>あります。Standardプランの場合、次の3種類・計83問です。</p>
+          <p>あります。個人プラン・法人プランとも、次の4種類です。</p>
           <table class="faqtbl">
-            <tr><th>理解度チェック</th><td>各レッスンに1問（4肢択一）・全29問</td></tr>
-            <tr><th>章末ワーク</th><td>各章4問の記述式（150字または200字以上）・全24問</td></tr>
-            <tr><th>章末確認テスト</th><td>各章5問（4肢択一・4問以上で合格）・全30問</td></tr>
+            <tr><th>理解度チェック</th><td>各レッスンに1問（4肢択一）・全36問</td></tr>
+            <tr><th>章末ワーク</th><td>各章4問の記述式（150字または200字以上）・全28問</td></tr>
+            <tr><th>章末確認テスト</th><td>各章5問（4肢択一・4問以上で合格）・全35問</td></tr>
+            <tr><th>生成AI情報漏洩対策検定</th><td>全60問（4肢択一）・制限時間60分・48問以上で合格。AI Security Lab が実施する民間の検定です</td></tr>
           </table>
-          <p>Premiumはこれに加えて認定試験（全60問・制限時間60分・80%で合格）があります。Basicは理解度チェック22問のみです。</p>
         </div>
       </details>
 
@@ -2138,10 +2053,10 @@
       <details class="faq">
         <summary>修了証は発行されますか。何が記載されますか</summary>
         <div class="faqa">
-          <p>Standard以上のプランで発行できます（申請制・PDF・メール送付）。記載事項は次のとおりです。</p>
+          <p>個人プラン・法人プランで発行できます（申請制・PDF・メール送付）。記載事項は次のとおりです。</p>
           <table class="faqtbl">
             <tr><th>記載事項</th><td>氏名／会社名／講座名／プラン／修了レッスン数／標準学習時間／修了条件／<strong>修了日</strong>／発行日／証明書番号／発行者名・所在地</td></tr>
-            <tr><th>発行条件</th><td>全レッスンの受講完了、全章の章末ワーク提出、全章の章末確認テスト合格（Premiumは認定試験の合格も必要）</td></tr>
+            <tr><th>発行条件</th><td>全レッスンの受講完了、全章の章末ワーク提出、全章の章末確認テスト合格、生成AI情報漏洩対策検定の合格</td></tr>
           </table>
           <p>受講状況はサーバー側で確認しており、条件を満たしていない場合は発行できません。証明書番号（ASL-2026-XXXXXXXX）により発行記録を管理しています。</p>
         </div>
@@ -2150,14 +2065,14 @@
       <details class="faq">
         <summary>複数名で受講する場合の料金は</summary>
         <div class="faqa">
-          <p>価格は1アカウント（受講者1名）あたりの金額です。複数名でご利用の場合は人数分のお申し込みが必要です。受講記録・実績レポート・修了証は受講者ごとに発行されます。</p>
+          <p>法人プランは1社 ¥79,800（税込）で、5名分のアカウントを含みます。6名目からは1名につき ¥9,800（税込）を加算します（例：8名なら ¥79,800 ＋ 3名 × ¥9,800 ＝ ¥109,200）。個人プランは1名分で ¥9,800（税込）です。受講記録・実績レポート・修了証は受講者ごとに発行されます。</p>
         </div>
       </details>
 
       <details class="faq">
-        <summary>あとから上のプランに変えられますか</summary>
+        <summary>法人プランで、あとから受講者を追加できますか</summary>
         <div class="faqa">
-          <p>はい。Basic・Standard をご契約中の方は、ログイン後のプランの案内から、いまのプランとの価格の差額のお支払いで上のプランにアップグレードできます（受講管理オプションをお持ちの方は、オプションの受講料も差し引きます）。これまでの受講記録はそのまま引き継がれます。下のプランへの変更はできません。</p>
+          <p>できます。お問い合わせください。5名分に空きがあれば追加料金はかかりません。5名を超える分は1名につき ¥9,800（税込）の請求書をお送りし、お支払いの確認後にアカウントを発行します。個人プラン・法人プランとも全レッスンを受講できるため、プランの変更はありません。</p>
         </div>
       </details>
 
@@ -2325,6 +2240,6 @@
 
 <script src="/assets/ga-events.js" defer></script>
 <script src="/assets/vendor/supabase-js-2.112.3.js"></script>
-<script type="module" src="/assets/app.mjs?v=ade2221ff2"></script>
+<script type="module" src="/assets/app.mjs?v=2d316b8533"></script>
 </body>
 </html>

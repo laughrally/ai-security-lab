@@ -50,7 +50,7 @@ async function loadCorpApplications(){
             <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text4);margin:3px 0 8px">${escHtml(r.app_no)}　${escHtml((r.created_at||'').slice(0,16).replace('T',' '))}</div>
             <div style="line-height:1.9">
               ご担当者：${escHtml(r.contact_name)}（${escHtml(r.contact_email)}）<br>
-              ${escHtml((CORP_PLANS[r.plan] || {}).label || r.plan)}${r.option === 'admin' ? '＋受講管理オプション' : ''}　${r.seats}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
+              ${escHtml(COURSE.planNames[r.plan] || '旧プラン（' + r.plan + '）')}　${r.seats}名　<strong style="color:var(--text)">${yen(r.total_price)}</strong>（税込）<br>
               ${CORP_BILLING_JA[r.billing] ? `お支払い：${escHtml(CORP_BILLING_JA[r.billing])}<br>` : ''}
               <span style="color:var(--text4)">受講者</span><br>${people}
               ${r.note ? `<br><span style="color:var(--text4)">備考</span><br>${escHtml(r.note)}` : ''}
