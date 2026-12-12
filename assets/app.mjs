@@ -177,14 +177,10 @@ function openFormModal(plan){
   document.getElementById('form-plan-label').textContent = COURSE.planNames.personal + ' · ' + yen(price);
   document.getElementById('legal-plan-name').textContent = COURSE.planNames.personal + '（' + PLAN_RANGE_TEXT.personal + '・1名分）';
   document.getElementById('legal-plan-price').textContent = yen(price) + '（税込）';
-  // 同意チェックと入力欄をリセット
+  // 同意のチェックだけ戻す。入力欄は残す（開き直しや、購入済みの案内のあとに別のアドレスで申し込むとき、打ち直さなくてよいように。ページを読み込み直すと消える）
   document.getElementById('form-agree').checked = false;
   toggleSubmitBtn();
   setFormMsg('','');
-  ['form-name','form-company','form-tel','form-email'].forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) el.value = '';
-  });
 }
 function closeFormModal(){
   document.getElementById('form-overlay').classList.add('hidden');
