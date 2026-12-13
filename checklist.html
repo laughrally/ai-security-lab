@@ -108,7 +108,8 @@ nav{background:var(--bg);border-bottom:1px solid var(--border);height:60px;displ
      font-family:inherit;text-decoration:none;display:inline-block}
 .btn-p{background:var(--red);color:#fff}
 .optin a{color:var(--blue)}
-.optin a.lb-btn{color:#fff}
+.optin a.lb-btn,.optin a.btn-p{color:#fff}
+.optin a.btn-s{color:var(--text)}
 /* ダークでは --red が明るい色になるので、白い文字のボタンは濃い赤のままにする（2026-11-23） */
 body.dark .ncta,body.dark .btn-p{background:#dc2626}
 .btn-p:hover{background:#b91c1c}
@@ -167,6 +168,9 @@ body.dark .sheet{border-color:#2a3347}
 .optin input:focus{outline:none;border-color:var(--blue)}
 .optin .fine{font-size:11.5px;color:var(--text4);line-height:1.8;margin-top:12px}
 .optin .fine a{color:var(--text3)}
+.optin .plans{margin:10px 0 4px 1.2em;font-size:13.5px;color:var(--text2);line-height:1.9}
+.optin .actions{margin:14px 0 0}
+.fcorp{font-size:12px;color:var(--text3);margin-bottom:6px}
 .msg{font-size:13.5px;margin-top:12px;line-height:1.8;display:none}
 .msg.ok{color:var(--green);display:block}
 .msg.ng{color:var(--red);display:block}
@@ -338,6 +342,20 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
       取扱いの詳細は<a href="https://ai-security-lab.com/#top" onclick="sessionStorage.setItem('openLegal','privacy')">プライバシーポリシー</a>をご覧ください。
     </p>
   </div>
+
+  <div class="optin noprint" id="course">
+    <h3>社員の手順として身につけてもらうなら</h3>
+    <p>このチェックリストは「何を入れないか」の早見表です。AI Security Lab の講座では、なぜ入れてはいけないのか、ツールごとの設定、入れてしまったときの手当てまでを、全36レッスン（標準学習時間 約18時間10分）で学びます。</p>
+    <p>各レッスンの理解度チェック・章末テスト・民間検定があり、受講した記録が残ります。修了後は修了証PDFを発行できます。</p>
+    <ul class="plans">
+      <li><b>個人プラン ¥9,800</b>（税込・買い切り・1名分）</li>
+      <li><b>法人プラン ¥79,800</b>（税込・買い切り・5名分まで）受講者全員の進捗を一覧で確認できます。請求書払いにも対応しています。</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-p" href="https://ai-security-lab.com/#plans" data-cta="plans">料金と講座の内容を見る</a>
+      <a class="btn btn-s" href="https://ai-security-lab.com/#corp" data-cta="corp">法人プランで申し込む</a>
+    </div>
+  </div>
 </div>
 
 <footer class="noprint">
@@ -348,6 +366,7 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
     <a href="/tokusho.html">特定商取引法に基づく表記</a>
     <a href="mailto:info@laughrally.tech">お問い合わせ</a>
   </div>
+  <div class="fcorp">運営：合同会社LaughRally</div>
   <div class="fcopy">&copy; 2026 <a href="https://www.laughrally.tech/" target="_blank" rel="noopener">LaughRally LLC</a>. All rights reserved.</div>
 </footer>
 
@@ -398,6 +417,11 @@ function subscribe(){
     btn.disabled=false; btn.textContent='Word 版を受け取る';
   });
 }
+Array.prototype.forEach.call(document.querySelectorAll('[data-cta]'),function(a){
+  a.addEventListener('click',function(){
+    if(window.gtag) gtag('event','plan_cta_click',{cta:a.getAttribute('data-cta'),transport_type:'beacon'});
+  });
+});
 document.getElementById('lead-email').addEventListener('keydown',function(e){
   if(e.key==='Enter') subscribe();
 });
