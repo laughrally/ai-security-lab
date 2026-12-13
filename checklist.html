@@ -171,6 +171,30 @@ body.dark .sheet{border-color:#2a3347}
 .optin .plans{margin:10px 0 4px 1.2em;font-size:13.5px;color:var(--text2);line-height:1.9}
 .optin .actions{margin:14px 0 0}
 .fcorp{font-size:12px;color:var(--text3);margin-bottom:6px}
+/* ===== ファーストビューの2つのボタン（2026-12-14） ===== */
+.fv{margin:20px 0 6px;padding:18px 20px;background:var(--bg);border:1px solid var(--border);border-radius:12px}
+.fv-t{font-size:13.5px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.fv-row{display:flex;flex-wrap:wrap;gap:10px}
+.fv-row .btn{flex:1 1 220px;text-align:center}
+.btn-line{background:#06c755;color:#fff}
+.btn-line:hover{opacity:.88}
+.fv-note{font-size:12px;color:var(--text4);margin-top:10px;line-height:1.7}
+.intro .actions.sub{margin:10px 0 28px}
+.intro .actions.sub .btn{padding:9px 16px;font-size:13px}
+/* ===== 公表された事例 ===== */
+.cases{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:26px;margin:34px 0 0}
+.cases h3{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.cases>p{font-size:13.5px;color:var(--text2);line-height:1.9;margin-bottom:8px}
+.case{border-left:3px solid var(--red);background:var(--bg2);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0}
+.case-h{font-size:14px;font-weight:700;margin-bottom:4px;line-height:1.6}
+.case-d{font-size:13px;color:var(--text2);line-height:1.85}
+.case-s{font-size:11.5px;color:var(--text4);margin-top:4px}
+.case-s a{color:var(--text3)}
+.cases .tie{font-size:13.5px;color:var(--text2);line-height:1.9;margin-top:12px}
+.linebox .lb-hours{display:inline-block;font-size:12px;font-weight:700;color:#05a648;background:rgba(6,199,85,.12);
+  border-radius:20px;padding:2px 10px;margin-bottom:8px}
+body.dark .linebox .lb-hours{color:#34d399}
+.linebox ul{margin:0 0 14px 1.2em;font-size:12.5px;color:var(--text2);line-height:1.85}
 .msg{font-size:13.5px;margin-top:12px;line-height:1.8;display:none}
 .msg.ok{color:var(--green);display:block}
 .msg.ng{color:var(--red);display:block}
@@ -241,9 +265,17 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
     <h1>生成AIに入れてはいけない情報<br>チェックリスト（A4一枚）</h1>
     <p>そのまま印刷して、生成AIを使う人のPCの横に貼れます。<strong>登録もダウンロードも不要</strong>です。社名を入れ替えて、社内で配ってもらって構いません。</p>
     <p>抽象的な原則を並べても守られないので、現場が手に持っているものの名前で書いています。</p>
-    <div class="actions">
-      <button class="btn btn-p" onclick="window.print()">印刷 / PDFで保存</button>
-      <a class="btn btn-s" href="/articles/seisei-ai-guideline-template.html">社内ルールのひな形も見る</a>
+    <div class="fv noprint">
+      <p class="fv-t">社名と連絡先を書き換えて配るなら、<b>編集できる Word 版</b>が便利です。社内ルールのひな形も付けてお渡しします（無料）。</p>
+      <div class="fv-row">
+        <a class="btn btn-p" href="#get-word" data-fv="word">Word 版を無料で受け取る</a>
+        <a class="btn btn-line" href="#line" data-fv="line">LINE で受け取る・相談する</a>
+      </div>
+      <p class="fv-note">LINE なら、メールアドレスの入力は要りません。「これ入れていいのか」の相談は平日10:00〜18:00に返します。</p>
+    </div>
+    <div class="actions sub">
+      <button class="btn btn-s" onclick="window.print()">このまま印刷 / PDFで保存</button>
+      <a class="btn btn-s" href="/articles/seisei-ai-guideline-template.html">社内ルールのひな形を見る</a>
     </div>
   </div>
 
@@ -272,6 +304,8 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
         <div class="item"><span class="bx"></span>各種のID・パスワード・APIキー</div>
         <div class="item"><span class="bx"></span>採用応募書類・履歴書</div>
         <div class="item"><span class="bx"></span>顧客リスト・注文データのCSV</div>
+        <div class="item"><span class="bx"></span>取引先との打ち合わせの録音・文字起こし</div>
+        <div class="item"><span class="bx"></span>翻訳ツールに貼る、社外秘の文書や英文契約書</div>
       </div>
     </div>
 
@@ -282,7 +316,7 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
         <div class="item"><span class="bx"></span>自分で書いた文章の推敲・誤字チェック</div>
         <div class="item"><span class="bx"></span>固有名詞を伏せた一般的な相談</div>
         <div class="item"><span class="bx"></span>法令・規格・公表資料の読み込み</div>
-        <div class="item"><span class="bx"></span>社内マニュアルの下書き</div>
+        <div class="item"><span class="bx"></span>社内マニュアルの下書き（顧客名・社外秘の手順は伏せる）</div>
         <div class="item"><span class="bx"></span>一般的な調べもの</div>
       </div>
     </div>
@@ -316,6 +350,22 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
     </div>
   </div>
 
+  <div class="cases noprint" id="cases">
+    <h3>大きな会社でも、同じことが起きています</h3>
+    <p>2026年に公表された2件です。どちらも外からの攻撃ではありません。社員が業務の途中で、会社が認めていない生成AIに個人情報を入れてしまったものです。</p>
+    <div class="case">
+      <div class="case-h">パナソニックのグループ会社：約33万4千人分</div>
+      <div class="case-d">人事システムを入れ替える作業のなかで、プロジェクトの担当者が、社内で使用が禁止されている外部の生成AIに、従業員・元従業員の社員番号や住所、家族の緊急連絡先などをアップロードしていました。</div>
+      <div class="case-s">2026年10月公表（パナソニック オペレーショナルエクセレンス）。参考：<a href="https://scan.netsecurity.ne.jp/article/2026/10/29/56617.html" target="_blank" rel="noopener noreferrer">ScanNetSecurity の記事</a></div>
+    </div>
+    <div class="case">
+      <div class="case-h">RIZAP：委託元の健康保険組合の1つだけで19,996名分</div>
+      <div class="case-d">特定保健指導のデータを集計していた社員が、私用の生成AIに、氏名・保険証の記号番号・疾患の情報などを含むデータを誤ってアップロードしていました。人数は委託元ごとに公表されていて、全体の人数は公表されていません。</div>
+      <div class="case-s">2026年9月公表（RIZAP グループ）。参考：<a href="https://rocket-boys.co.jp/security-measures-lab/rizap-employee-ihi-ai-upload-incident/" target="_blank" rel="noopener noreferrer">セキュリティ対策Lab の記事</a></div>
+    </div>
+    <p class="tie">上のチェックリストでいえば「社員の人事情報」と「健康診断の結果・通院や休職の記録」に当たります。禁止のルールがあっても、現場が「これは入れてはいけないもの」と気づけなければ止まりません。だから、手元の書類の名前で書いた一枚を、使う人の目の前に置いておくのが効きます。</p>
+  </div>
+
   <div class="optin noprint" id="get-word">
     <h3>社名を入れて、そのまま配れる Word 版</h3>
     <p>このチェックリストと、<a href="/articles/seisei-ai-guideline-template.html">社内ルールのひな形</a>を、編集できる Word 版でお渡しします。社名と連絡先を書き換えれば、そのまま社内に配れます。書き換える箇所は黄色にしてあります。</p>
@@ -332,9 +382,13 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
       <a href="/dl/ai-checklist-henshu.docx" download>入れてはいけない情報 チェックリスト（Word）</a>
       <a href="/dl/ai-riyou-rule-hinagata.docx" download>生成AIの業務利用ルール ひな形（Word）</a>
     </div>
-    <div class="linebox">
-      <div class="lb-t">メールより LINE がよければ</div>
-      <p class="lb-d">同じ内容を LINE でも受け取れます。「これ入れていいのか」の相談も、そのまま送ってください。平日10:00〜18:00に返します。</p>
+    <div class="linebox" id="line">
+      <div class="lb-hours">相談の受付：平日10:00〜18:00</div>
+      <div class="lb-t">Word 版を LINE で受け取る。迷ったら、そのまま相談する</div>
+      <ul>
+        <li>メールアドレスを入れずに、同じ Word 版を LINE で受け取れます</li>
+        <li>「この見積書、AIに入れていいのか」「この使い方は大丈夫か」を、そのまま送ってください。担当者が平日10:00〜18:00に返します</li>
+      </ul>
       <a class="lb-btn" href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer">LINEで友だち追加</a>
     </div>
     <p class="fine">
@@ -420,6 +474,11 @@ function subscribe(){
 Array.prototype.forEach.call(document.querySelectorAll('[data-cta]'),function(a){
   a.addEventListener('click',function(){
     if(window.gtag) gtag('event','plan_cta_click',{cta:a.getAttribute('data-cta'),transport_type:'beacon'});
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('[data-fv]'),function(a){
+  a.addEventListener('click',function(){
+    if(window.gtag) gtag('event','fv_cta_click',{cta:a.getAttribute('data-fv')});
   });
 });
 document.getElementById('lead-email').addEventListener('keydown',function(e){
