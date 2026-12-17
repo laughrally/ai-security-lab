@@ -164,6 +164,15 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape') closeLegalModal();
 });
 
+// https://ai-security-lab.com/#privacy ・#terms で規約を直接開く（チェックリストなど別のページからのリンク用。2026-12-17）
+function openLegalFromHash(){
+  const m = /^#(privacy|terms)$/.exec(location.hash);
+  if(m){ try { openLegalModal(m[1]); } catch(e){} }
+}
+if (document.readyState === 'complete') openLegalFromHash();
+else window.addEventListener('load', openLegalFromHash);
+window.addEventListener('hashchange', openLegalFromHash);
+
 
 // ===================== ガイドラインテンプレートのダウンロード =====================
 function downloadGuideline(){

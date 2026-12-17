@@ -12,8 +12,8 @@
   frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';
   upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>生成AIに入れてはいけない情報 チェックリスト｜印刷して配れるA4一枚</title>
-<meta name="description" content="生成AIに入力してはいけない情報を、現場が判断できる具体名で並べたA4一枚のチェックリスト。印刷してPCの横に貼れます。登録不要でそのまま使えます。中小企業向け。">
+<title>生成AIに入れてはいけない情報 一覧チェックリスト｜印刷して配れるA4一枚（Word版あり）</title>
+<meta name="description" content="生成AI（ChatGPT・Gemini・Copilot など）に入れてはいけない情報の一覧。顧客のメール、見積書、人事情報、図面など、現場が判断できる具体名で並べたA4一枚のチェックリストです。印刷してPCの横に貼れます。登録不要。編集できるWord版もあります。">
 <link rel="canonical" href="https://ai-security-lab.com/checklist.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -25,7 +25,7 @@
 <meta property="og:site_name" content="AI Security Lab">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://ai-security-lab.com/checklist.html">
-<meta property="og:title" content="生成AIに入れてはいけない情報 チェックリスト（A4一枚）">
+<meta property="og:title" content="生成AIに入れてはいけない情報 一覧チェックリスト（A4一枚）">
 <meta property="og:description" content="現場が判断できる具体名で並べたA4一枚。印刷してPCの横に貼れます。登録不要。">
 <meta property="og:image" content="https://ai-security-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -170,6 +170,11 @@ body.dark .sheet{border-color:#2a3347}
 .optin .fine a{color:var(--text3)}
 .optin .plans{margin:10px 0 4px 1.2em;font-size:13.5px;color:var(--text2);line-height:1.9}
 .optin .actions{margin:14px 0 0}
+.optin .who{color:var(--text2)}
+.optin .facts{margin:6px 0 8px 1.2em;font-size:13px;color:var(--text2);line-height:1.85}
+.optin .facts li{margin-bottom:6px}
+.optin .facts .src{display:block;font-size:11.5px;color:var(--text4)}
+.optin .facts .src a{color:var(--text3)}
 .fcorp{font-size:12px;color:var(--text3);margin-bottom:6px}
 /* ===== ファーストビューの2つのボタン（2026-12-14） ===== */
 .fv{margin:20px 0 6px;padding:18px 20px;background:var(--bg);border:1px solid var(--border);border-radius:12px}
@@ -262,8 +267,8 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
 
 <div class="wrap">
   <div class="intro">
-    <h1>生成AIに入れてはいけない情報<br>チェックリスト（A4一枚）</h1>
-    <p>そのまま印刷して、生成AIを使う人のPCの横に貼れます。<strong>登録もダウンロードも不要</strong>です。社名を入れ替えて、社内で配ってもらって構いません。</p>
+    <h1>生成AIに入れてはいけない情報<br>一覧チェックリスト（A4一枚）</h1>
+    <p>ChatGPT・Gemini・Copilot などの生成AIに入れてはいけない情報を、一覧にしました。そのまま印刷して、生成AIを使う人のPCの横に貼れます。<strong>登録もダウンロードも不要</strong>です。社名を入れ替えて、社内で配ってもらって構いません。</p>
     <p>抽象的な原則を並べても守られないので、現場が手に持っているものの名前で書いています。</p>
     <div class="fv noprint">
       <p class="fv-t">社名と連絡先を書き換えて配るなら、<b>編集できる Word 版</b>が便利です。社内ルールのひな形も付けてお渡しします（無料）。</p>
@@ -359,9 +364,9 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
       <div class="case-s">2026年10月公表（パナソニック オペレーショナルエクセレンス）。参考：<a href="https://scan.netsecurity.ne.jp/article/2026/10/29/56617.html" target="_blank" rel="noopener noreferrer">ScanNetSecurity の記事</a></div>
     </div>
     <div class="case">
-      <div class="case-h">RIZAP：委託元の健康保険組合の1つだけで19,996名分</div>
-      <div class="case-d">特定保健指導のデータを集計していた社員が、私用の生成AIに、氏名・保険証の記号番号・疾患の情報などを含むデータを誤ってアップロードしていました。人数は委託元ごとに公表されていて、全体の人数は公表されていません。</div>
-      <div class="case-s">2026年9月公表（RIZAP グループ）。参考：<a href="https://rocket-boys.co.jp/security-measures-lab/rizap-employee-ihi-ai-upload-incident/" target="_blank" rel="noopener noreferrer">セキュリティ対策Lab の記事</a></div>
+      <div class="case-h">RIZAP：19,996名分</div>
+      <div class="case-d">特定保健指導のデータを集計していた社員が、私用の生成AIに、氏名・保険証の記号番号・疾患の情報などを含むデータを誤ってアップロードしていました。委託元の健康保険組合の1つが、全体で19,996名分（うち、その組合の加入者は1,167名分）と公表しています。</div>
+      <div class="case-s">2026年9月公表（RIZAP グループ）。人数は委託元の全国土木建築国民健康保険組合の公表による。参考：<a href="https://xtech.nikkei.com/atcl/nxt/column/18/00598/010900381/" target="_blank" rel="noopener noreferrer">日経クロステックの記事</a></div>
     </div>
     <p class="tie">上のチェックリストでいえば「社員の人事情報」と「健康診断の結果・通院や休職の記録」に当たります。禁止のルールがあっても、現場が「これは入れてはいけないもの」と気づけなければ止まりません。だから、手元の書類の名前で書いた一枚を、使う人の目の前に置いておくのが効きます。</p>
   </div>
@@ -393,7 +398,7 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
     </div>
     <p class="fine">
       いただいたメールアドレスは、上記の情報配信にのみ使用します。第三者に提供しません。<br>
-      取扱いの詳細は<a href="https://ai-security-lab.com/#top" onclick="sessionStorage.setItem('openLegal','privacy')">プライバシーポリシー</a>をご覧ください。
+      取扱いの詳細は<a href="https://ai-security-lab.com/#privacy" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。
     </p>
   </div>
 
@@ -401,6 +406,11 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
     <h3>社員の手順として身につけてもらうなら</h3>
     <p>このチェックリストは「何を入れないか」の早見表です。AI Security Lab の講座では、なぜ入れてはいけないのか、ツールごとの設定、入れてしまったときの手当てまでを、全36レッスン（標準学習時間 約18時間10分）で学びます。</p>
     <p>各レッスンの理解度チェック・章末テスト・民間検定があり、受講した記録が残ります。修了後は修了証PDFを発行できます。</p>
+    <p class="who"><b>向いている会社：</b>社員に生成AIの扱いを教えたうえで、「全員が受講した」ことを記録で示したい会社。総務・管理部門のご担当者さまを想定しています。</p>
+    <ul class="facts">
+      <li>中小企業 2,503社への調査では、生成AIの社内ルールがある会社は <b>10.8%</b>（正式な規程 3.2%、簡易なルール 7.6%）でした。<span class="src">出典：<a href="https://www.fmltd.co.jp/wp/wp-content/uploads/2026/10/20260930.pdf" target="_blank" rel="noopener noreferrer">エフアンドエム 中小企業総合研究所「中小企業における生成AI活用に関する実態調査」</a>（2026年10月発表。同社の会員企業が対象）</span></li>
+      <li>日本企業が生成AIの活用で最も心配しているのは「社内情報の漏洩などのセキュリティリスク」で、<b>46.4%</b>でした。<span class="src">出典：<a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121140.html" target="_blank" rel="noopener noreferrer">総務省「令和8年版 情報通信白書」</a>（中小企業に限らない日本企業の回答）</span></li>
+    </ul>
     <ul class="plans">
       <li><b>個人プラン ¥9,800</b>（税込・買い切り・1名分）</li>
       <li><b>法人プラン ¥79,800</b>（税込・買い切り・5名分まで）受講者全員の進捗を一覧で確認できます。請求書払いにも対応しています。</li>
