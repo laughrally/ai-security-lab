@@ -21,8 +21,8 @@ async function adminMfaRefresh(){
     const verified = (data && data.totp || []).filter(f => f.status === 'verified');
     const { data: aal } = await _supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if(verified.length){
-      st.innerHTML = '✅ 登録済みです。管理者の操作は、ログイン時に認証アプリのコードを入れた場合だけ使えます。' +
-        (aal && aal.currentLevel === 'aal2' ? '<br>（いまのログインはコード入力済みです）' : '<br>⚠️ いまのログインはコード未入力です。管理者の操作を使うには、ページを再読み込みしてコードを入れてください。');
+      st.innerHTML = '登録済みです。管理者の操作は、ログイン時に認証アプリのコードを入れた場合だけ使えます。' +
+        (aal && aal.currentLevel === 'aal2' ? '<br>（いまのログインはコード入力済みです）' : '<br>注意：いまのログインはコード未入力です。管理者の操作を使うには、ページを再読み込みしてコードを入れてください。');
       if(startBtn) startBtn.style.display = 'none';
     } else {
       st.textContent = '未登録です。登録すると、パスワードが漏れても管理者の操作（レッスン本文の投入など）は使えなくなります。';

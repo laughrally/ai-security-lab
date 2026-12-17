@@ -314,24 +314,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --bg2:#f8f9fb; --bg3:#f1f3f7;
-  --border:#e5e7eb; --border2:#d1d5db;
-  --text:#0f172a; --text2:#334155; --text3:#5b6577; --text4:#566173;
-  --red:#b91c1c; --red-l:#fee2e2;
-  --amber:#b45309; --amber-l:#fef3c7;
-  --blue:#1d4ed8; --blue-l:#dbeafe;
-  --green:#15803d; --green-l:#dcfce7;
+  --bg:#ffffff; --bg2:#f7f6f3; --bg3:#efede8;
+  --border:#e4e1da; --border2:#cfcac0;
+  --text:#1c1c1e; --text2:#3b3b40; --text3:#54545a; --text4:#5c5c63;
+  --red:#a51d1d; --red-l:#f8ece9;
+  --amber:#82540a; --amber-l:#f5eedf;
+  --blue:#1e4a82; --blue-l:#e8eef5;
+  --green:#2b6a3a; --green-l:#e7f0e7;
   --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
   --sh-md:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04);
 }
 body.dark{
-  --bg:#0f1117; --bg2:#161b27; --bg3:#1e2535;
-  --border:#2a3347; --border2:#374155;
-  --text:#f1f5f9; --text2:#cbd5e1; --text3:#94a3b8; --text4:#8391a7;
-  --red:#f87171; --red-l:rgba(248,113,113,.12);
-  --amber:#fbbf24; --amber-l:rgba(251,191,36,.12);
-  --blue:#60a5fa; --blue-l:rgba(96,165,250,.12);
-  --green:#34d399; --green-l:rgba(52,211,153,.12);
+  --bg:#141416; --bg2:#1b1b1e; --bg3:#242428;
+  --border:#313136; --border2:#404046;
+  --text:#ecebe7; --text2:#d0cec8; --text3:#a6a49e; --text4:#9a9892;
+  --red:#ec8c83; --red-l:rgba(248,113,113,.12);
+  --amber:#d8b36c; --amber-l:rgba(251,191,36,.12);
+  --blue:#93b4dc; --blue-l:rgba(96,165,250,.12);
+  --green:#8fc49c; --green-l:rgba(52,211,153,.12);
   --sh:0 1px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);
   --sh-md:0 4px 16px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.2);
 }
@@ -351,7 +351,7 @@ nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px soli
 .nright a:hover{color:var(--text)}
 .ncta{background:var(--red);color:#fff;font-weight:700;padding:8px 18px;border-radius:6px;
       font-size:13px;white-space:nowrap}
-.ncta:hover{background:#b91c1c;color:#fff}
+.ncta:hover{background:#a51d1d;color:#fff}
 /* .nright a の灰色が勝って、赤地に灰色の文字になっていた（2026-11-23） */
 .nright a.ncta,.nright a.ncta:hover{color:#fff}
 .dark-toggle{background:none;border:1px solid var(--border);border-radius:6px;cursor:pointer;
@@ -362,17 +362,17 @@ main{max-width:760px;margin:0 auto;padding:44px 24px 0}
 .crumb a{color:var(--text3);text-decoration:none}
 .crumb a:hover{text-decoration:underline}
 .tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
-.tag{font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;
-     background:var(--bg3);color:var(--text3);padding:4px 11px;border-radius:100px;
+.tag{font-size:12px;font-family:'Noto Sans JP',sans-serif;letter-spacing:.04em;
+     background:var(--bg3);color:var(--text3);padding:3px 10px;border-radius:4px;
      border:1px solid var(--border)}
 h1{font-family:'Noto Serif JP',serif;font-size:clamp(25px,4.4vw,36px);line-height:1.42;
    font-weight:900;letter-spacing:-.02em;margin-bottom:18px}
-.meta{font-size:12px;color:var(--text4);font-family:'IBM Plex Mono',monospace;
+.meta{font-size:12px;color:var(--text4);font-family:'Noto Sans JP',sans-serif;
       padding-bottom:30px;border-bottom:1px solid var(--border);margin-bottom:38px}
 .lede{font-size:16px;color:var(--text2);line-height:1.95;margin-bottom:40px}
 
 article h2{font-family:'Noto Serif JP',serif;font-size:clamp(19px,2.9vw,24px);font-weight:800;
-           line-height:1.5;margin:56px 0 20px;padding-left:14px;border-left:4px solid var(--red)}
+           line-height:1.5;margin:60px 0 20px;padding-top:22px;border-top:1px solid var(--border)}
 article h3{font-size:16px;font-weight:700;margin:36px 0 12px;color:var(--text)}
 article p{font-size:15px;color:var(--text2);line-height:1.98;margin-bottom:20px}
 article strong{color:var(--text);font-weight:700}
@@ -381,10 +381,10 @@ article ul,article ol{margin:0 0 22px 1.35em}
 article li{font-size:15px;color:var(--text2);line-height:1.9;margin-bottom:9px}
 article hr{border:none;border-top:1px solid var(--border);margin:44px 0}
 
-.box{border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin:28px 0;
+.box{border:1px solid var(--border);border-radius:6px;padding:20px 22px;margin:28px 0;
      background:var(--bg2)}
 .box p:last-child{margin-bottom:0}
-.box-t{font-size:12px;font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.07em;
+.box-t{font-size:13px;font-family:'Noto Sans JP',sans-serif;font-weight:700;letter-spacing:.03em;
        margin-bottom:11px;display:flex;align-items:center;gap:7px}
 .box.warn{background:var(--red-l);border-color:transparent}
 .box.warn .box-t{color:var(--red)}
@@ -423,7 +423,7 @@ figure.fig figcaption{font-size:12px;color:var(--text4);line-height:1.8;margin-t
           font-family:'Noto Sans JP',sans-serif}
 .fig .s-s{fill:var(--text2);font-size:12px;font-family:'Noto Sans JP',sans-serif}
 .fig .s-xs{fill:var(--text3);font-size:11px;font-family:'Noto Sans JP',sans-serif}
-.fig .s-mono{fill:var(--text3);font-size:11px;font-family:'IBM Plex Mono',monospace;
+.fig .s-mono{fill:var(--text3);font-size:11px;font-family:'Noto Sans JP',sans-serif;
              letter-spacing:.04em}
 .fig .s-cr{fill:var(--red);font-size:12px;font-weight:700;
            font-family:'Noto Sans JP',sans-serif}
@@ -443,7 +443,7 @@ figure.fig figcaption{font-size:12px;color:var(--text4);line-height:1.8;margin-t
 .sheet-cta{margin:60px 0 0;border:1px solid var(--border);border-radius:13px;overflow:hidden;
            background:var(--bg)}
 .sheet-cta .sc-tag{background:var(--green-l);color:var(--green);font-size:11px;font-weight:700;
-                   font-family:'IBM Plex Mono',monospace;letter-spacing:.07em;padding:7px 20px}
+                   font-family:'Noto Sans JP',sans-serif;letter-spacing:.07em;padding:7px 20px}
 .sheet-cta .sc-body{padding:20px 22px 24px}
 .sheet-cta .sc-t{font-family:'Noto Serif JP',serif;font-size:17px;font-weight:800;line-height:1.55;
                  margin-bottom:10px}
@@ -460,15 +460,15 @@ figure.fig figcaption{font-size:12px;color:var(--text4);line-height:1.8;margin-t
 .cta p{font-size:14px;color:var(--text3);line-height:1.9;margin-bottom:12px}
 .cta .btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;
           padding:13px 30px;border-radius:7px;text-decoration:none;margin-top:12px}
-.cta .btn:hover{background:#b91c1c}
+.cta .btn:hover{background:#a51d1d}
 .cta .fine{font-size:12px;color:var(--text4);margin:14px 0 0;line-height:1.8}
-/* ダークでは --red が #f87171 に変わるため、白文字のボタンだけコントラストが落ちる。
+/* ダークでは --red が #ec8c83 に変わるため、白文字のボタンだけコントラストが落ちる。
    ボタンの地色だけライトと同じ濃い赤に固定する。 */
-body.dark .ncta,body.dark .cta .btn{background:#dc2626;color:#fff}
-body.dark .ncta:hover,body.dark .cta .btn:hover{background:#b91c1c}
+body.dark .ncta,body.dark .cta .btn{background:#b3261e;color:#fff}
+body.dark .ncta:hover,body.dark .cta .btn:hover{background:#a51d1d}
 
 .rel{margin:60px 0 0;padding-top:34px;border-top:1px solid var(--border)}
-.rel h2{font-size:14px;font-family:'IBM Plex Mono',monospace;letter-spacing:.07em;
+.rel h2{font-size:14px;font-family:'Noto Sans JP',sans-serif;letter-spacing:.07em;
         color:var(--text3);margin:0 0 18px;padding:0;border:none;font-weight:700}
 .rel a{display:block;padding:15px 17px;border:1px solid var(--border);border-radius:9px;
        margin-bottom:11px;text-decoration:none;background:var(--bg)}
@@ -483,7 +483,7 @@ body.dark .ncta:hover,body.dark .cta .btn:hover{background:#b91c1c}
 .card .ct{font-family:'Noto Serif JP',serif;font-size:17px;font-weight:800;color:var(--text);
           line-height:1.55;margin-bottom:9px}
 .card .cd{font-size:13px;color:var(--text3);line-height:1.85;margin-bottom:11px}
-.card .cm{font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--text4)}
+.card .cm{font-size:11px;font-family:'Noto Sans JP',sans-serif;color:var(--text4)}
 
 footer{margin-top:84px;border-top:1px solid var(--border);padding:34px 24px 44px;
        text-align:center;background:var(--bg2)}
@@ -519,7 +519,7 @@ footer{margin-top:84px;border-top:1px solid var(--border);padding:34px 24px 44px
   <div class="nright">
     <a href="/articles/" class="hide-sp">記事一覧</a>
     <a href="https://ai-security-lab.com/#curriculum" class="hide-sp">カリキュラム</a>
-    <button class="dark-toggle" id="dt" onclick="tg()" aria-label="配色を切り替える">&#9728;&#65039;</button>
+    <button class="dark-toggle" id="dt" onclick="tg()" aria-label="配色を切り替える"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button>
     <a href="https://ai-security-lab.com/?login=1">ログイン</a>
     <a href="https://ai-security-lab.com/#plans" class="ncta">受講を始める</a>
   </div>
@@ -773,6 +773,6 @@ footer{margin-top:84px;border-top:1px solid var(--border);padding:34px 24px 44px
   </div>
   <div class="fcopy">&copy; 2026 <a href="https://www.laughrally.tech/" target="_blank" rel="noopener">LaughRally LLC</a>. All rights reserved.</div>
 </footer>
-<script>(function(){if(document.documentElement.getAttribute('data-pre')==='dark'){document.body.classList.add('dark');var b=document.getElementById('dt');if(b)b.textContent='\u{1F319}';}})();function tg(){var d=document.body.classList.toggle('dark');document.getElementById('dt').textContent=d?'\u{1F319}':'\u2600\uFE0F';try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}}</script>
+<script>var SUN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>',MOON='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>';(function(){if(document.documentElement.getAttribute('data-pre')==='dark'){document.body.classList.add('dark');var b=document.getElementById('dt');if(b)b.innerHTML=MOON;}})();function tg(){var d=document.body.classList.toggle('dark');document.getElementById('dt').innerHTML=d?MOON:SUN;try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}}</script>
 </body>
 </html>

@@ -199,7 +199,7 @@ function drawGlossaryList(q){
           const label = id === 'intro' ? '序章' : 'L' + lessonNo(id);
           return tabOpenable(id)
             ? `<button type="button" class="gl-lesson" onclick="switchTab('${id}')" title="${escHtml(COURSE.titles[id] || '')}">${label}</button>`
-            : `<span class="gl-lesson is-locked" title="ご契約のプランの範囲外です">${label} 🔒</span>`;
+            : `<span class="gl-lesson is-locked" title="ご契約のプランの範囲外です">${label}（範囲外）</span>`;
         }).join('')}${t.lessons.length > 6 ? `<span class="gl-more">ほか${t.lessons.length - 6}本</span>` : ''}</div>
       </div>`).join('') + '</section>').join('');
 }

@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://ai-security-lab.com/checklist.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-icon.png">
 
@@ -66,22 +66,22 @@ if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-pre','dark');
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --bg2:#f8f9fb; --bg3:#f1f3f7;
-  --border:#e5e7eb; --border2:#d1d5db;
-  --text:#0f172a; --text2:#334155; --text3:#5b6577; --text4:#566173;
-  --red:#b91c1c; --red-l:#fee2e2;
-  --amber:#b45309; --amber-l:#fef3c7;
-  --green:#15803d; --green-l:#dcfce7;
-  --blue:#1d4ed8; --blue-l:#dbeafe;
+  --bg:#ffffff; --bg2:#f7f6f3; --bg3:#efede8;
+  --border:#e4e1da; --border2:#cfcac0;
+  --text:#1c1c1e; --text2:#3b3b40; --text3:#54545a; --text4:#5c5c63;
+  --red:#a51d1d; --red-l:#f8ece9;
+  --amber:#82540a; --amber-l:#f5eedf;
+  --green:#2b6a3a; --green-l:#e7f0e7;
+  --blue:#1e4a82; --blue-l:#e8eef5;
 }
 body.dark{
-  --bg:#0f1117; --bg2:#161b27; --bg3:#1e2535;
-  --border:#2a3347; --border2:#374155;
-  --text:#f1f5f9; --text2:#cbd5e1; --text3:#94a3b8; --text4:#8391a7;
-  --red:#f87171; --red-l:rgba(248,113,113,.12);
-  --amber:#fbbf24; --amber-l:rgba(251,191,36,.12);
-  --green:#34d399; --green-l:rgba(52,211,153,.12);
-  --blue:#60a5fa; --blue-l:rgba(96,165,250,.12);
+  --bg:#141416; --bg2:#1b1b1e; --bg3:#242428;
+  --border:#313136; --border2:#404046;
+  --text:#ecebe7; --text2:#d0cec8; --text3:#a6a49e; --text4:#9a9892;
+  --red:#ec8c83; --red-l:rgba(248,113,113,.12);
+  --amber:#d8b36c; --amber-l:rgba(251,191,36,.12);
+  --green:#8fc49c; --green-l:rgba(52,211,153,.12);
+  --blue:#93b4dc; --blue-l:rgba(96,165,250,.12);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg2);color:var(--text);font-family:'Noto Sans JP',sans-serif;line-height:1.8;
@@ -111,51 +111,51 @@ nav{background:var(--bg);border-bottom:1px solid var(--border);height:60px;displ
 .optin a.lb-btn,.optin a.btn-p{color:#fff}
 .optin a.btn-s{color:var(--text)}
 /* ダークでは --red が明るい色になるので、白い文字のボタンは濃い赤のままにする（2026-11-23） */
-body.dark .ncta,body.dark .btn-p{background:#dc2626}
-.btn-p:hover{background:#b91c1c}
+body.dark .ncta,body.dark .btn-p{background:#b3261e}
+.btn-p:hover{background:#a51d1d}
 .btn-s{background:var(--bg);color:var(--text);border:1px solid var(--border2)}
 .btn-s:hover{background:var(--bg3)}
 
 /* ===== 印刷するA4の紙 ===== */
-.sheet{background:#fff;color:#0f172a;border:1px solid var(--border);border-radius:10px;
+.sheet{background:#fff;color:#1c1c1e;border:1px solid var(--border);border-radius:10px;
        padding:32px 34px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
-body.dark .sheet{border-color:#2a3347}
+body.dark .sheet{border-color:#313136}
 .sheet .sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
-               border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:18px}
-.sheet h2{font-family:'Noto Serif JP',serif;font-size:21px;font-weight:900;line-height:1.4;color:#0f172a}
-.sheet .sh-sub{font-size:11px;color:#64748b;margin-top:5px;line-height:1.6}
+               border-bottom:2px solid #1c1c1e;padding-bottom:12px;margin-bottom:18px}
+.sheet h2{font-family:'Noto Serif JP',serif;font-size:21px;font-weight:900;line-height:1.4;color:#1c1c1e}
+.sheet .sh-sub{font-size:11px;color:#5c5c63;margin-top:5px;line-height:1.6}
 .sheet .sh-logo{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;
-                color:#0f172a;white-space:nowrap;text-align:right;line-height:1.7}
-.sheet .sh-logo span{color:#dc2626}
-.sheet .sh-logo em{font-style:normal;color:#64748b;font-size:10px}
+                color:#1c1c1e;white-space:nowrap;text-align:right;line-height:1.7}
+.sheet .sh-logo span{color:#b3261e}
+.sheet .sh-logo em{font-style:normal;color:#5c5c63;font-size:10px}
 
 .blk{margin-bottom:16px}
-.blk-h{font-size:12px;font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.06em;
+.blk-h{font-size:12.5px;font-family:'Noto Sans JP',sans-serif;font-weight:700;letter-spacing:.04em;
        padding:5px 10px;border-radius:4px;display:inline-block;margin-bottom:9px}
-.blk-ng .blk-h{background:#fee2e2;color:#b91c1c}
-.blk-ok .blk-h{background:#dcfce7;color:#15803d}
-.blk-if .blk-h{background:#fef3c7;color:#b45309}
-.blk-sos .blk-h{background:#dbeafe;color:#1d4ed8}
+.blk-ng .blk-h{background:#f8ece9;color:#a51d1d}
+.blk-ok .blk-h{background:#e7f0e7;color:#2b6a3a}
+.blk-if .blk-h{background:#f5eedf;color:#82540a}
+.blk-sos .blk-h{background:#e8eef5;color:#1e4a82}
 
 .items{display:grid;grid-template-columns:1fr 1fr;gap:3px 20px}
-.item{font-size:12.5px;color:#1e293b;line-height:1.65;display:flex;gap:7px;align-items:flex-start;
+.item{font-size:12.5px;color:#2a2a2e;line-height:1.65;display:flex;gap:7px;align-items:flex-start;
       padding:2px 0}
-.item .bx{flex:0 0 11px;height:11px;border:1.4px solid #94a3b8;border-radius:2px;margin-top:4px}
-.blk-ng .item .bx{border-color:#dc2626}
-.blk-ok .item .bx{border-color:#16a34a}
+.item .bx{flex:0 0 11px;height:11px;border:1.4px solid #a6a49e;border-radius:2px;margin-top:4px}
+.blk-ng .item .bx{border-color:#b3261e}
+.blk-ok .item .bx{border-color:#2b6a3a}
 
-.rule{font-size:12.5px;color:#1e293b;line-height:1.8;background:#f8fafc;border-left:3px solid #d97706;
+.rule{font-size:12.5px;color:#2a2a2e;line-height:1.8;background:#f7f6f3;border:1px solid #e4e1da;
       padding:10px 13px;border-radius:0 5px 5px 0}
-.rule b{color:#0f172a}
+.rule b{color:#1c1c1e}
 
-.sos{font-size:12.5px;color:#1e293b;line-height:1.75;background:#f8fafc;border-left:3px solid #2563eb;
+.sos{font-size:12.5px;color:#2a2a2e;line-height:1.75;background:#f7f6f3;border:1px solid #e4e1da;
      padding:10px 13px;border-radius:0 5px 5px 0}
 .sos ol{margin:6px 0 0 1.25em}
 .sos li{margin-bottom:2px}
-.fill{border-bottom:1px dashed #94a3b8;display:inline-block;min-width:150px}
+.fill{border-bottom:1px dashed #a6a49e;display:inline-block;min-width:150px}
 
-.sh-foot{border-top:1px solid #cbd5e1;margin-top:16px;padding-top:10px;display:flex;
-         justify-content:space-between;gap:14px;font-size:10.5px;color:#64748b;line-height:1.6}
+.sh-foot{border-top:1px solid #d0cec8;margin-top:16px;padding-top:10px;display:flex;
+         justify-content:space-between;gap:14px;font-size:10.5px;color:#5c5c63;line-height:1.6}
 
 /* ===== メール登録 ===== */
 .optin{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:26px 26px;
@@ -190,7 +190,7 @@ body.dark .sheet{border-color:#2a3347}
 .cases{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:26px;margin:34px 0 0}
 .cases h3{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:800;margin-bottom:10px;line-height:1.5}
 .cases>p{font-size:13.5px;color:var(--text2);line-height:1.9;margin-bottom:8px}
-.case{border-left:3px solid var(--red);background:var(--bg2);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0}
+.case{border:1px solid var(--border);background:var(--bg2);border-radius:8px;padding:12px 16px;margin:12px 0}
 .case-h{font-size:14px;font-weight:700;margin-bottom:4px;line-height:1.6}
 .case-d{font-size:13px;color:var(--text2);line-height:1.85}
 .case-s{font-size:11.5px;color:var(--text4);margin-top:4px}
@@ -198,7 +198,7 @@ body.dark .sheet{border-color:#2a3347}
 .cases .tie{font-size:13.5px;color:var(--text2);line-height:1.9;margin-top:12px}
 .linebox .lb-hours{display:inline-block;font-size:12px;font-weight:700;color:#05a648;background:rgba(6,199,85,.12);
   border-radius:20px;padding:2px 10px;margin-bottom:8px}
-body.dark .linebox .lb-hours{color:#34d399}
+body.dark .linebox .lb-hours{color:#8fc49c}
 .linebox ul{margin:0 0 14px 1.2em;font-size:12.5px;color:var(--text2);line-height:1.85}
 .msg{font-size:13.5px;margin-top:12px;line-height:1.8;display:none}
 .msg.ok{color:var(--green);display:block}
@@ -228,6 +228,9 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
   .wrap{padding:22px 16px 0}
   nav{padding:0 14px}
   .nright .hide-sp{display:none}
+  .nright{gap:10px}
+  .nright a{white-space:nowrap}
+  .ncta{padding:8px 14px}
 }
 
 /* ===== 印刷：紙だけを出す ===== */
@@ -237,11 +240,11 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
   body{background:#fff!important;color:#000!important}
   .wrap{max-width:none;padding:0;margin:0}
   .sheet{border:none;box-shadow:none;border-radius:0;padding:0;background:#fff!important;
-         color:#0f172a!important}
+         color:#1c1c1e!important}
   .items{grid-template-columns:1fr 1fr}
   .item,.rule,.sos{font-size:10.5pt}
   .sheet h2{font-size:15pt}
-  a{text-decoration:none;color:#0f172a}
+  a{text-decoration:none;color:#1c1c1e}
 }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-38D23PV2DV"></script>
@@ -259,7 +262,7 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
   <a href="https://ai-security-lab.com/" class="nlogo">AI<span class="r">Security</span>Lab</a>
   <div class="nright">
     <a href="/articles/" class="hide-sp">記事一覧</a>
-    <button class="dark-toggle" id="dt" onclick="tg()" aria-label="配色を切り替える">&#9728;&#65039;</button>
+    <button class="dark-toggle" id="dt" onclick="tg()" aria-label="配色を切り替える"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button>
     <a href="https://ai-security-lab.com/?login=1">ログイン</a>
     <a href="https://ai-security-lab.com/#plans" class="ncta">受講を始める</a>
   </div>
@@ -438,12 +441,12 @@ footer{margin-top:60px;border-top:1px solid var(--border);padding:30px 20px 40px
 (function(){
   if(document.documentElement.getAttribute('data-pre')==='dark'){
     document.body.classList.add('dark');
-    var b=document.getElementById('dt'); if(b)b.textContent='\u{1F319}';
+    var b=document.getElementById('dt'); if(b)b.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>';
   }
 })();
 function tg(){
   var d=document.body.classList.toggle('dark');
-  document.getElementById('dt').textContent=d?'\u{1F319}':'☀️';
+  document.getElementById('dt').innerHTML=d?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>';
   try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}
 }
 

@@ -75,19 +75,19 @@ function openCorpProgress(){
       if(!p.registered){ html += '<tr>' + td(escHtml(p.name || p.email)) + `<td colspan="7" style="padding:6px;border-top:1px solid var(--border);color:var(--text3)">アカウント未発行（お支払い確認後に発行されます）</td></tr>`; return; }
       html += `<tr${corpIsStale(p) ? ' class="corp-stale"' : ''}>` + td(escHtml(p.name || p.email)) + td(`${p.lessonsDone} / ${a.lessonsTotal}`) +
         td(a.chapters ? `${p.worksDone} / ${a.chapters}章` : '—') + td(a.chapters ? `${p.testsPassed} / ${a.chapters}章` : '—') +
-        td(p.examPassed ? '合格' : '未') + td(hrs(p.totalSeconds)) + td(fmt(p.lastActivity) + (corpIsStale(p) ? ' ⚠️' : '')) +
+        td(p.examPassed ? '合格' : '未') + td(hrs(p.totalSeconds)) + td(fmt(p.lastActivity) + (corpIsStale(p) ? ' <span style="color:var(--amber);font-weight:700">（要連絡）</span>' : '')) +
         td(p.certificateIssuedAt ? '発行済（' + fmt(p.certificateIssuedAt) + '）' : '—') + '</tr>';
     });
     html += '</table></div>';
     // M9：止まっている人への声かけ（管理者のメールソフトで下書きを作る。こちらからは送らない）
     const btns = [];
-    if(stale.length) btns.push(`<button type="button" class="corp-pbtn" data-corp-remind="${escHtml(a.appNo)}">✉️ ${CORP_STALE_DAYS}日以上受講していない ${stale.length}名にメールを作る</button>`);
+    if(stale.length) btns.push(`<button type="button" class="corp-pbtn" data-corp-remind="${escHtml(a.appNo)}">${CORP_STALE_DAYS}日以上受講していない ${stale.length}名にメールを作る</button>`);
     // M10：変更の依頼
     btns.push(`<button type="button" class="corp-pbtn" data-corp-contact="${escHtml(a.appNo)}">受講者・管理者の変更を運営に連絡する</button>`);
     html += `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${btns.join('')}</div>`;
   });
-  html += '<p style="font-size:12px;color:var(--text3);margin:16px 0 0">⚠️ は、修了証がまだで、最後の受講から' + CORP_STALE_DAYS + '日以上たっている人（一度も受講していない人を含む）です。</p>';
-  html += '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button onclick="downloadCorpCsv()" style="background:var(--green-s);color:#fff;border:none;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer;min-height:44px">📥 CSVをダウンロード</button>' +
+  html += '<p style="font-size:12px;color:var(--text3);margin:16px 0 0">（要連絡）は、修了証がまだで、最後の受講から' + CORP_STALE_DAYS + '日以上たっている人（一度も受講していない人を含む）です。</p>';
+  html += '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button onclick="downloadCorpCsv()" style="background:var(--green-s);color:#fff;border:none;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer;min-height:44px">CSVをダウンロード</button>' +
     '<button onclick="closeCorpProgress()" style="background:var(--bg2);color:var(--text2);border:1px solid var(--border2);border-radius:8px;padding:11px 18px;cursor:pointer;min-height:44px">閉じる</button></div>';
   let ov = document.getElementById('corp-progress-overlay');
   if(!ov){
@@ -208,7 +208,7 @@ async function adminExportLogs(){
   }catch(e){
     if(out) out.textContent = 'ダウンロードに失敗しました：' + (e.message || '');
   }finally{
-    if(btn){ btn.disabled = false; btn.textContent = '📥 受講ログCSVをダウンロード'; }
+    if(btn){ btn.disabled = false; btn.textContent = '受講ログCSVをダウンロード'; }
   }
 }
 

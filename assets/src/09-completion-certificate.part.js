@@ -117,9 +117,9 @@ function updateCompletionUI(){
   // ナビ進捗ボタン（全プランで更新する）
   const navProg  = document.getElementById('nav-progress');
   const progFill = document.getElementById('nav-progress-fill');
-  if(navProg){ navProg.textContent = '📊 進捗 ' + planDone.length + '/' + planTotal; if(currentUser) navProg.style.display = planTotal ? 'inline-flex' : 'none'; }
+  if(navProg){ navProg.textContent = '進捗 ' + planDone.length + '/' + planTotal; if(currentUser) navProg.style.display = planTotal ? 'inline-flex' : 'none'; }
   const examBadge = document.getElementById('exam-plan-badge');
-  if(examBadge) examBadge.textContent = isPaidPlan(plan) ? '✅ ご契約のプランで受験できます' : '🔒 個人プラン・法人プランで受験できます';
+  if(examBadge) examBadge.textContent = isPaidPlan(plan) ? 'ご契約のプランで受験できます' : '個人プラン・法人プランで受験できます';
   if(progFill) progFill.style.width = pct + '%';
 
   // 修了証は有料のプラン（個人・法人）なら発行できる
@@ -137,7 +137,7 @@ function updateCompletionUI(){
   const ckEl = document.getElementById('cert-checklist');
   if(ckEl && sm){
     // 足りない条件には、その場所へ移るボタンを付ける
-    const row = (ok, label, val, btn) => `<div class="ck-row">${ok ? '✅' : '⬜'} ${label}　<span style="color:var(--text3)">${val}</span>${ok ? '' : (btn || '')}</div>`;
+    const row = (ok, label, val, btn) => `<div class="ck-row"><span style="display:inline-block;width:1.2em;font-weight:700;color:${ok ? 'var(--green)' : 'var(--text4)'}">${ok ? '✓' : '－'}</span>${label}　<span style="color:var(--text3)">${val}</span>${ok ? '' : (btn || '')}</div>`;
     const chs = sm.chaptersTotal || 0;
     const missW = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(sm.workDoneList || []).includes(c));
     const missT = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(sm.testPassedList || []).includes(c));
@@ -164,24 +164,24 @@ function updateCompletionUI(){
   }
 
   // まだ満たしていない最初の条件を示す
-  let noticeText = `⚠️ ${PLAN_RANGE_LABEL[plan] || ''}の全${planTotal}レッスンを受講済みにしてから申請してください（いま ${planDone.length} / ${planTotal}）。`;
+  let noticeText = `${PLAN_RANGE_LABEL[plan] || ''}の全${planTotal}レッスンを受講済みにしてから申請してください（いま ${planDone.length} / ${planTotal}）。`;
   const _sm = window._recSummary;
   if(planDone.length >= planTotal || currentCertifiedEarlier){
     const chs = _sm ? (_sm.chaptersTotal || 0) : 0;
     if(_sm && chs && (_sm.chaptersSubmitted || 0) < chs && !currentCertifiedEarlier){
       const miss = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(_sm.workDoneList || []).includes(c));
-      noticeText = `⚠️ 章末ワークが未提出の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
+      noticeText = `章末ワークが未提出の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
     } else if(_sm && chs && (_sm.testPassedChapters || 0) < chs && !currentCertifiedEarlier){
       const miss = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(_sm.testPassedList || []).includes(c));
-      noticeText = `⚠️ 章末確認テストに未合格の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
+      noticeText = `章末確認テストに未合格の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
     } else if(!examPassed){
-      noticeText = '⚠️ ' + COURSE.examName + 'に合格してから申請してください。';
+      noticeText = COURSE.examName + 'に合格してから申請してください。';
     }
   }
   // 同じプランの修了証が発行済みなら、申請はできない（Worker は 409 を返す）。最初から「発行済み」と示す
   if(currentCertifiedEarlier){
     window._certSubmitted = true;
-    if(notice){ notice.textContent = '✅ このプランの修了証は発行済みです。再送や氏名の訂正は、お問い合わせからご連絡ください。'; notice.style.display = 'block'; }
+    if(notice){ notice.textContent = 'このプランの修了証は発行済みです。再送や氏名の訂正は、お問い合わせからご連絡ください。'; notice.style.display = 'block'; }
     if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '発行済み'; }
     return;
   }

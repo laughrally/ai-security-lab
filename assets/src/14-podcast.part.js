@@ -45,7 +45,7 @@ function podMute(){
 function podSyncMute(){
   const a = podAudio(), btn = document.getElementById('pod-mute');
   if(!a || !btn) return;
-  btn.textContent = (a.muted || a.volume === 0) ? '🔇' : '🔊';
+  btn.innerHTML = ic((a.muted || a.volume === 0) ? 'mute' : 'volume');
 }
 function podSpeed(rate, btn){
   const a = podAudio();
@@ -113,7 +113,7 @@ function navGo(where){
   if(!currentUser) return true;   // 未ログインは通常のアンカー動作
 
   if(where === 'curriculum'){
-    // サイドバーの「📖 学習」タブ＝レッスン一覧がカリキュラムそのもの
+    // サイドバーの「学習」タブ＝レッスン一覧がカリキュラムそのもの
     const lessonsTab = document.querySelector('#sb-tabs .sb-tab:nth-child(1)');
     if(lessonsTab) setSbTab('lessons', lessonsTab);
     if(window.innerWidth <= 860) openSbDrawer();

@@ -66,6 +66,7 @@ async function ensureLessonLoaded(tabId){
       const j = await apiFetch('/api/lesson/' + tabId);
       if(!j || typeof j.html !== 'string' || !j.html) throw new Error('本文が空です');
       tcon.innerHTML = j.html;
+      stripEmojiIn(tcon);   // 本文の絵文字は表示の前に外す（データベースの本文はまだ絵文字を含む。2026-12-18）
       tcon.dataset.loaded = '1';
       rememberServed(tabId, j.served);
       // 流し込んだ後に、選択肢シャッフルと受講済み／クイズロックの状態を復元する
@@ -201,8 +202,8 @@ function tabOpenable(id){
 function planTabsOrdered(){ return ALL_TABS_ORDERED.filter(tabOpenable); }
 window.tabOpenable = tabOpenable;
 function tabLabel(id){
-  if(id === 'certificate') return '🎉 修了証を申請する';
-  if(id === 'exam') return '🏆 ' + COURSE.examName + 'を受験する';
+  if(id === 'certificate') return '修了証を申請する';
+  if(id === 'exam') return COURSE.examName + 'を受験する';
   if(/^work\d$/.test(id)) return 'W' + id.slice(4) + '：章末ワーク・確認テスト';
   if(id === 'intro') return '序章';
   return LESSON_LABELS[id] || id;
@@ -366,7 +367,7 @@ function buildSideNav(completed){
     const div = document.createElement('div');
     div.setAttribute('data-cert','1');
     const cactive = currentTab === 'certificate';
-    div.innerHTML = '<div class="sb-ch-label">修了</div><div class="sb-row' + (cactive ? ' active' : '') + '" data-tab="certificate" onclick="switchTab(&#39;certificate&#39;);closeSbDrawer()" style="font-weight:600"><div class="sb-row-dot"></div><span class="sb-row-num">🎓</span><span class="sb-row-title">修了証の申請</span></div>';
+    div.innerHTML = '<div class="sb-ch-label">修了</div><div class="sb-row' + (cactive ? ' active' : '') + '" data-tab="certificate" onclick="switchTab(&#39;certificate&#39;);closeSbDrawer()" style="font-weight:600"><div class="sb-row-dot"></div><span class="sb-row-num">' + ic('cap') + '</span><span class="sb-row-title">修了証の申請</span></div>';
     list.appendChild(div);
   }
 
@@ -375,8 +376,8 @@ function buildSideNav(completed){
     const div = document.createElement('div');
     div.setAttribute('data-gl-row', '1');
     div.innerHTML = '<div class="sb-ch-label">調べる</div>'
-      + (isPaidPlan(currentUserPlan || 'free') ? '<div class="sb-row" tabindex="0" role="button" onclick="openLessonSearch()"><div class="sb-row-dot"></div><span class="sb-row-num">🔎</span><span class="sb-row-title">レッスンを探す</span></div>' : '')
-      + '<div class="sb-row' + (currentTab === 'glossary' ? ' active' : '') + '" data-tab="glossary" onclick="switchTab(&#39;glossary&#39;);closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">📘</span><span class="sb-row-title">用語集</span></div>';
+      + (isPaidPlan(currentUserPlan || 'free') ? '<div class="sb-row" tabindex="0" role="button" onclick="openLessonSearch()"><div class="sb-row-dot"></div><span class="sb-row-num">' + ic('search') + '</span><span class="sb-row-title">レッスンを探す</span></div>' : '')
+      + '<div class="sb-row' + (currentTab === 'glossary' ? ' active' : '') + '" data-tab="glossary" onclick="switchTab(&#39;glossary&#39;);closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">' + ic('glossary') + '</span><span class="sb-row-title">用語集</span></div>';
     list.appendChild(div);
   }
 
@@ -443,7 +444,7 @@ function buildProgressPanel(){
     html += `<div class="sb-ch-label">法人のお申し込み</div>
     <div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openCorpProgress()">
       <div class="sb-row-dot"></div>
-      <span class="sb-row-num">👥</span>
+      <span class="sb-row-num">${ic('users')}</span>
       <span class="sb-row-title">受講者の進捗（管理者用）</span>
     </div>`;
   }
@@ -454,7 +455,7 @@ function buildProgressPanel(){
       if(lockedShown) return;
       lockedShown = true;
       html += `<div class="sb-dash-ch sb-dash-locked"><div class="sb-dash-ch-head"><div>第1章〜第7章</div>`
-        + (isCorpManager() ? '<span class="sb-dash-wt-item">受講プランの方が受講します</span>' : '<button type="button" class="sb-dash-wt-item" onclick="showPlans()">🔒 ご購入後に受講できます</button>')
+        + (isCorpManager() ? '<span class="sb-dash-wt-item">受講プランの方が受講します</span>' : '<button type="button" class="sb-dash-wt-item" onclick="showPlans()">ご購入後に受講できます</button>')
         + `</div></div>`;
       return;
     }
@@ -480,7 +481,7 @@ function buildProgressPanel(){
     html += `<div class="sb-ch-label" style="margin-top:14px">修了</div>
     <div class="sb-row" data-tab="certificate" onclick="switchTab('certificate');closeSbDrawer()">
       <div class="sb-row-dot"></div>
-      <span class="sb-row-num">🎓</span>
+      <span class="sb-row-num">${ic('cap')}</span>
       <span class="sb-row-title">修了証の申請</span>
     </div>`;
   }
@@ -488,7 +489,7 @@ function buildProgressPanel(){
   html += `<div class="sb-ch-label" style="margin-top:14px">記録の出力</div>
     <div class="sb-row" data-tab="records" onclick="switchTab('records');closeSbDrawer()">
       <div class="sb-row-dot"></div>
-      <span class="sb-row-num">📄</span>
+      <span class="sb-row-num">${ic('file')}</span>
       <span class="sb-row-title">受講実績レポート</span>
     </div>`;
   panel.innerHTML = html;
@@ -526,7 +527,7 @@ function restoreQuizLocks(){
       const m = (b.getAttribute('onclick') || '').match(/doQ\(this,(\d+),/);
       if(m && Number(m[1]) === rec.s) b.classList.add('ok');
     });
-    if(rec.e) okEl.innerHTML = '✅ ' + escHtml(rec.e);
+    if(rec.e) okEl.innerHTML = escHtml(stripEmoji(rec.e));
     okEl.classList.add('show');
     const ngEl = document.getElementById(id + '-ng');
     if(ngEl) ngEl.classList.remove('show');

@@ -394,7 +394,7 @@ function lockTestQuestion(qid, selected, isCorrect, explanation){
   });
   if(exp){
     exp.className = 'test-exp is-open ' + (isCorrect ? 'ok' : 'ng');
-    exp.innerHTML = `<div class="test-verdict">${isCorrect ? '正解' : '不正解'}</div><div>${escHtml(explanation)}</div>`;
+    exp.innerHTML = `<div class="test-verdict">${isCorrect ? '正解' : '不正解'}</div><div>${escHtml(stripEmoji(explanation || ''))}</div>`;
   }
 }
 

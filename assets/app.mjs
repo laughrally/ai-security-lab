@@ -3,7 +3,7 @@
 // app.mjs を直接直さないこと（check-all.sh が食い違いを止める）。つないだ全体で1つの ES モジュールになる。
 // 冒頭の COURSE ブロックは course.json から書き出す
 // <COURSE:BEGIN> course/course-sync.py が course.json から書き出す。手で直さない
-const COURSE = {"free": ["intro", "lesson1"], "plans": {"personal": 7, "corporate": 7}, "planNames": {"personal": "個人プラン", "corporate": "法人プラン"}, "workChapters": {"personal": 7, "corporate": 7}, "prices": {"personal": 9800, "corporate": 79800}, "rules": {"quizMaxAttempts": 3, "workQuestions": 4, "testQuestions": 5, "testPass": 4, "testMaxAttempts": 3, "examQuestions": 60, "examPass": 48, "examMinutes": 60, "examCooldownHours": 24, "lessonMaxMinutes": 180, "corpMaxSeats": 50, "corpAutoMaxSeats": 9}, "chapters": [{"no": 0, "tag": "序章", "name": "なぜ今、AIセキュリティを学ぶ必要があるのか", "color": "var(--red)", "lessons": ["intro"]}, {"no": 1, "tag": "第1章", "name": "AIと情報漏洩の基礎知識", "color": "var(--red)", "lessons": ["lesson1", "lesson2", "lesson3", "lesson4"], "workGoal": "自社のAI利用実態マップ"}, {"no": 2, "tag": "第2章", "name": "ツール別リスクと設定", "color": "var(--amber)", "lessons": ["lesson5", "lesson6", "lesson7", "lesson8"], "workGoal": "入力禁止情報リスト"}, {"no": 3, "tag": "第3章", "name": "法律・著作権・ハルシネーション", "color": "var(--amber)", "lessons": ["lesson9", "lesson10", "lesson11"], "workGoal": "リスク評価シート"}, {"no": 4, "tag": "第4章", "name": "組織・ガイドライン整備", "color": "var(--blue)", "lessons": ["lesson12", "lesson13", "lesson14", "lesson15"], "workGoal": "社内AI利用ガイドライン"}, {"no": 5, "tag": "第5章", "name": "実践：事例研究とツール別ガイド", "color": "var(--blue)", "lessons": ["lesson16", "lesson17", "lesson28", "lesson29", "lesson30", "lesson31", "lesson32"], "workGoal": "AI導入計画メモ"}, {"no": 6, "tag": "第6章", "name": "AI攻撃手口と防衛策・管理者設定", "color": "#0ea5e9", "lessons": ["lesson18", "lesson19", "lesson20", "lesson21", "lesson22", "lesson33", "lesson34"], "workGoal": "インシデント対応フロー"}, {"no": 7, "tag": "第7章", "name": "AI技術とセキュリティの深層・開発", "color": "#8b5cf6", "lessons": ["lesson23", "lesson24", "lesson25", "lesson26", "lesson27", "lesson35", "lesson36"], "workGoal": "AI活用ロードマップ"}], "titles": {"intro": "序章：なぜ今学ぶか", "lesson1": "入力情報はどこへ行くのか", "lesson2": "学習オフ設定の意味と限界", "lesson3": "シャドーAIとは何か", "lesson4": "クラウドAIとオンプレAIの違い", "lesson5": "ChatGPT各プランの違い", "lesson6": "Claude・Gemini・Copilot比較", "lesson7": "社外秘・個人情報の判断基準", "lesson8": "業種別リスク事例", "lesson9": "AIと個人情報保護法", "lesson10": "著作権侵害になるケース", "lesson11": "ハルシネーションと法的責任", "lesson12": "ガイドライン作成テンプレート", "lesson13": "インシデント初動対応フロー", "lesson14": "中小企業の最低限の体制", "lesson15": "今日からできる10のアクション", "lesson16": "よくある事例集（20事例）", "lesson17": "主要AIツール完全比較", "lesson18": "AIを使ったフィッシング詐欺", "lesson19": "プロンプトインジェクション攻撃", "lesson20": "ディープフェイクと音声詐欺", "lesson21": "AIエージェント・自動化ツールのリスク", "lesson22": "インシデント対応ロールプレイ", "lesson23": "LLMの仕組み入門", "lesson24": "プロンプトエンジニアリング基礎", "lesson25": "RAG・ファインチューニングのリスク", "lesson26": "業種別AIロードマップ", "lesson27": "MCPとAIエージェント最前線", "lesson28": "ChatGPTを安全に使う", "lesson29": "GeminiとGoogle Workspace", "lesson30": "CopilotとMicrosoft 365", "lesson31": "Claudeを安全に使う", "lesson32": "MetaのMuseとSNSのAI", "lesson33": "AIブラウザとエージェント機能", "lesson34": "管理者のための設定集", "lesson35": "Claude Codeを安全に使う", "lesson36": "AIコーディングと秘密情報"}, "legacyPlans": ["basic", "standard", "premium"], "corporate": {"seatsIncluded": 5, "extraSeatPrice": 9800}, "examName": "生成AI情報漏洩対策検定"};
+const COURSE = {"free": ["intro", "lesson1"], "plans": {"personal": 7, "corporate": 7}, "planNames": {"personal": "個人プラン", "corporate": "法人プラン"}, "workChapters": {"personal": 7, "corporate": 7}, "prices": {"personal": 9800, "corporate": 79800}, "rules": {"quizMaxAttempts": 3, "workQuestions": 4, "testQuestions": 5, "testPass": 4, "testMaxAttempts": 3, "examQuestions": 60, "examPass": 48, "examMinutes": 60, "examCooldownHours": 24, "lessonMaxMinutes": 180, "corpMaxSeats": 50, "corpAutoMaxSeats": 9}, "chapters": [{"no": 0, "tag": "序章", "name": "なぜ今、AIセキュリティを学ぶ必要があるのか", "color": "var(--red)", "lessons": ["intro"]}, {"no": 1, "tag": "第1章", "name": "AIと情報漏洩の基礎知識", "color": "var(--red)", "lessons": ["lesson1", "lesson2", "lesson3", "lesson4"], "workGoal": "自社のAI利用実態マップ"}, {"no": 2, "tag": "第2章", "name": "ツール別リスクと設定", "color": "var(--amber)", "lessons": ["lesson5", "lesson6", "lesson7", "lesson8"], "workGoal": "入力禁止情報リスト"}, {"no": 3, "tag": "第3章", "name": "法律・著作権・ハルシネーション", "color": "var(--amber)", "lessons": ["lesson9", "lesson10", "lesson11"], "workGoal": "リスク評価シート"}, {"no": 4, "tag": "第4章", "name": "組織・ガイドライン整備", "color": "var(--blue)", "lessons": ["lesson12", "lesson13", "lesson14", "lesson15"], "workGoal": "社内AI利用ガイドライン"}, {"no": 5, "tag": "第5章", "name": "実践：事例研究とツール別ガイド", "color": "var(--blue)", "lessons": ["lesson16", "lesson17", "lesson28", "lesson29", "lesson30", "lesson31", "lesson32"], "workGoal": "AI導入計画メモ"}, {"no": 6, "tag": "第6章", "name": "AI攻撃手口と防衛策・管理者設定", "color": "var(--green)", "lessons": ["lesson18", "lesson19", "lesson20", "lesson21", "lesson22", "lesson33", "lesson34"], "workGoal": "インシデント対応フロー"}, {"no": 7, "tag": "第7章", "name": "AI技術とセキュリティの深層・開発", "color": "var(--purple)", "lessons": ["lesson23", "lesson24", "lesson25", "lesson26", "lesson27", "lesson35", "lesson36"], "workGoal": "AI活用ロードマップ"}], "titles": {"intro": "序章：なぜ今学ぶか", "lesson1": "入力情報はどこへ行くのか", "lesson2": "学習オフ設定の意味と限界", "lesson3": "シャドーAIとは何か", "lesson4": "クラウドAIとオンプレAIの違い", "lesson5": "ChatGPT各プランの違い", "lesson6": "Claude・Gemini・Copilot比較", "lesson7": "社外秘・個人情報の判断基準", "lesson8": "業種別リスク事例", "lesson9": "AIと個人情報保護法", "lesson10": "著作権侵害になるケース", "lesson11": "ハルシネーションと法的責任", "lesson12": "ガイドライン作成テンプレート", "lesson13": "インシデント初動対応フロー", "lesson14": "中小企業の最低限の体制", "lesson15": "今日からできる10のアクション", "lesson16": "よくある事例集（20事例）", "lesson17": "主要AIツール完全比較", "lesson18": "AIを使ったフィッシング詐欺", "lesson19": "プロンプトインジェクション攻撃", "lesson20": "ディープフェイクと音声詐欺", "lesson21": "AIエージェント・自動化ツールのリスク", "lesson22": "インシデント対応ロールプレイ", "lesson23": "LLMの仕組み入門", "lesson24": "プロンプトエンジニアリング基礎", "lesson25": "RAG・ファインチューニングのリスク", "lesson26": "業種別AIロードマップ", "lesson27": "MCPとAIエージェント最前線", "lesson28": "ChatGPTを安全に使う", "lesson29": "GeminiとGoogle Workspace", "lesson30": "CopilotとMicrosoft 365", "lesson31": "Claudeを安全に使う", "lesson32": "MetaのMuseとSNSのAI", "lesson33": "AIブラウザとエージェント機能", "lesson34": "管理者のための設定集", "lesson35": "Claude Codeを安全に使う", "lesson36": "AIコーディングと秘密情報"}, "legacyPlans": ["basic", "standard", "premium"], "corporate": {"seatsIncluded": 5, "extraSeatPrice": 9800}, "examName": "生成AI情報漏洩対策検定"};
 const FREE_TABS = COURSE.free;
 // 受講順の内部ID（序章を除く）。内部IDは追加順なので番号順ではない。表示番号はこの並び順
 const ALL_LESSONS_LIST = COURSE.chapters.filter(c => c.no >= 1).flatMap(c => c.lessons);
@@ -191,6 +191,30 @@ async function aslFetch(url, opts){
     }).observe(ov, { attributes: true, attributeFilter: ['class'] });
   });
 })();
+
+// 線のアイコン。index.html の先頭にある <symbol id="i-名前"> を使う（2026-12-18。絵文字のアイコンをやめた）
+function ic(name){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+// 文章の中の絵文字を外す（✓ ✕ ☐ ☑ は記号として残す）。レッスン本文はデータベースから届くので、表示するときに外す
+const EMOJI_RE = /(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{2604}\u{2607}-\u{260F}\u{2612}-\u{26FF}\u{2702}\u{2705}\u{2708}-\u{270D}\u{270F}\u{2712}\u{2728}\u{2733}\u{2734}\u{2744}\u{2747}\u{274C}\u{274E}\u{2753}-\u{2755}\u{2757}\u{2763}\u{2764}\u{2795}-\u{2797}\u{27B0}\u{27BF}\u{2B05}-\u{2B07}\u{2B1B}\u{2B1C}\u{2B50}\u{2B55}\u{23E9}-\u{23FA}\u{231A}\u{231B}])\u{FE0F}?\u{20E3}?[ \u3000]?/gu;
+function stripEmoji(s){ return String(s).replace(EMOJI_RE, ''); }
+function stripEmojiIn(root){
+  if(!root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/.test(n.parentNode.nodeName)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  const list = [];
+  while(w.nextNode()) list.push(w.currentNode);
+  for(const n of list){ EMOJI_RE.lastIndex = 0; if(EMOJI_RE.test(n.nodeValue)){ EMOJI_RE.lastIndex = 0; n.nodeValue = n.nodeValue.replace(EMOJI_RE, ''); } }
+  // 小見出しの「CHAPTER 02 // LESSON 05」「// 図1 …」を日本語の書き方に
+  root.querySelectorAll('.leye,.dbtit,.fig-t,.seye,.ref-tit,.qlbl').forEach(el => {
+    if(el.children.length) return;
+    let s = el.textContent;
+    s = s.replace(/^\s*\/\/\s*/, '');
+    s = s.replace(/^CHAPTER\s*0?(\d+)\s*\/\/\s*LESSON\s*(\d+)$/i, (m, c, l) => `第${c}章　レッスン${l}`);
+    s = s.replace(/^[A-Z][A-Z0-9 ]*\s*\/\/\s*/, '');
+    if(s !== el.textContent) el.textContent = s;
+  });
+}
 /* ===== 申込フォーム（個人プラン。2026-12-12 から個人・法人の2プラン） =====
    個人プランだけをここで決済画面（Stripe）へ進める。法人プランは法人申込（17-corporate-apply）から請求書で。
    決済する金額と商品名は Worker が course.json の価格から決める（ページは plan: 'personal' だけを送る） */
@@ -286,11 +310,11 @@ document.getElementById('form-overlay').addEventListener('click', function(e){
 /* ===== ダークモード ===== */
 function toggleDark(){
   const isDark = document.body.classList.toggle('dark');
-  document.getElementById('dark-toggle').textContent = isDark ? '🌙' : '☀️';
+  document.getElementById('dark-toggle').innerHTML = ic(isDark ? 'moon' : 'sun');
   store.set('theme', isDark ? 'dark' : 'light');
 }
 // 前回の設定は index.html の先頭で本文の描画前に当てている。ここではボタンの表示だけ合わせる
-{ const btn = document.getElementById('dark-toggle'); if(btn && document.body.classList.contains('dark')) btn.textContent = '🌙'; }
+{ const btn = document.getElementById('dark-toggle'); if(btn && document.body.classList.contains('dark')) btn.innerHTML = ic('moon'); }
 
 /* ============================================================
    ▼ STEP 1: Supabaseの設定値をここに貼り付けてください
@@ -519,7 +543,7 @@ function updateCertificateUI(){
       const box = document.createElement('div');
       box.id = 'cert-upgrade-notice';
       box.style.cssText = 'background:var(--bg2);border:1.5px solid var(--amber,#f59e0b);border-radius:12px;padding:24px 28px;text-align:center;margin-top:16px;';
-      box.innerHTML = '<div style="font-size:22px;margin-bottom:10px">🎓</div>'
+      box.innerHTML = '<div style="font-size:26px;margin-bottom:10px;color:var(--red)">' + ic('cap') + '</div>'
         + '<div style="font-weight:600;font-size:15px;margin-bottom:8px">修了証は、個人プラン・法人プランで発行できます</div>'
         + '<div style="font-size:13px;color:var(--text3);margin-bottom:18px;line-height:1.7">無料登録では修了証を発行できません。<br>個人プラン（' + yen(COURSE.prices.personal) + '）なら、全' + ALL_LESSONS_LIST.length + 'レッスンと' + escHtml(COURSE.examName) + 'まで受講でき、修了証PDFを発行できます。</div>'
         + '<button type="button" class="form-submit" onclick="showPlans()" style="width:auto;padding:10px 28px">料金プランを見る →</button>';
@@ -696,7 +720,7 @@ async function sendPasswordReset(){
   if(error){
     setAuthMsg('error', '送信に失敗しました。メールアドレスをご確認ください。');
   } else {
-    setAuthMsg('success', '✅ リセットメールを送信しました。メール内のリンクをクリックしてください。');
+    setAuthMsg('success', 'リセットメールを送信しました。メール内のリンクをクリックしてください。');
   }
 }
 
@@ -722,7 +746,7 @@ async function updatePassword(){
       : detail;
     setAuthMsg('error', '更新に失敗しました。' + (hint ? '（' + hint + '）' : 'もう一度お試しください。'));
   } else {
-    setAuthMsg('success', '✅ パスワードを更新しました！');
+    setAuthMsg('success', 'パスワードを更新しました。');
     setTimeout(()=>{ toggleAuthMode('login'); }, 2000);
   }
 }
@@ -912,10 +936,10 @@ window.apiFetch = apiFetch;
  * 正解はクライアントに存在せず、Workerが判定して返す。
  * 初回回答が評価対象として記録される。
  */
-// 答え合わせの先頭の記号。解説が「✅ 正解です」で始まるときは付けない
+// 答え合わせの先頭の言葉。解説が「正解です」「不正解です」で始まるときは付けない（絵文字は表示の前に外す）
 function quizMark(r){
-  const ex = String(r.explanation || '');
-  return /^[✅❌]/.test(ex) ? '' : (r.isCorrect ? '✅ ' : '❌ ');
+  const ex = stripEmoji(String(r.explanation || '')).trim();
+  return /^(正解|不正解)/.test(ex) ? '' : (r.isCorrect ? '正解。' : '不正解。');
 }
 async function doQ(btn, selected, id){
   if(!currentUser){
@@ -948,7 +972,7 @@ async function doQ(btn, selected, id){
     // 解説はレッスン本文に無く、回答した後にサーバーから返ってくる。
     // 先読みされないよう、受け取ってから流し込む。
     const fbEl = document.getElementById(id + (r.isCorrect ? '-ok' : '-ng'));
-    if(fbEl && r.explanation) fbEl.innerHTML = quizMark(r) + escHtml(r.explanation);
+    if(fbEl && r.explanation) fbEl.innerHTML = quizMark(r) + escHtml(stripEmoji(r.explanation));
 
     if(r.isCorrect){
       qopts.querySelectorAll('.qopt').forEach(b => { b.style.pointerEvents = 'none'; });
@@ -1016,7 +1040,7 @@ async function doQGuest(btn, selected, id){
     if(!res.ok) throw new Error(r.error || '通信に失敗しました');
     const fb = document.getElementById(id + (r.isCorrect ? '-ok' : '-ng'));
     const note = '<br><span style="font-size:12px;opacity:.8">※ 未ログインのため記録はされません。ご購入後は回答と受講記録が残ります。</span>';
-    if(fb) fb.innerHTML = quizMark(r) + escHtml(r.explanation || '') + note;
+    if(fb) fb.innerHTML = quizMark(r) + escHtml(stripEmoji(r.explanation || '')) + note;
     if(r.isCorrect){
       qopts.querySelectorAll('.qopt').forEach(b => { b.style.pointerEvents = 'none'; });
       btn.classList.add('ok');
@@ -1082,7 +1106,7 @@ function unlockCompleteBtn(tabId){
     // 「正解しました！受講済みにできます」メッセージ
     const note = document.getElementById('note-' + tabId);
     if(note && !btn.classList.contains('done')){
-      note.innerHTML = '✅ 正解！受講済みボタンが解放されました';
+      note.innerHTML = '正解です。受講済みボタンが押せるようになりました';
       note.style.color = 'var(--green)';
     }
   }
@@ -1150,7 +1174,7 @@ function showPlans(reason){
   ov.id = 'plan-pick-overlay';
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'pp-title');
   ov.innerHTML = `<div class="pp-box"><button type="button" class="pp-close" onclick="closePlanPick()" aria-label="閉じる">×</button>
-    <div class="pp-title" id="pp-title">${reason ? '🔒 ' + escHtml(reason) : '料金プラン'}</div>
+    <div class="pp-title" id="pp-title">${reason ? escHtml(reason) : '料金プラン'}</div>
     ${reason && !paid ? '<p class="pp-lead">個人プラン・法人プランにお申し込みいただくと受講できます。</p>' : ''}
     ${rows || '<p class="pp-desc">いまのプランで、全レッスンと' + escHtml(COURSE.examName) + 'まで受講できます。</p>'}
     <p class="pp-note" id="pp-msg" role="status">個人プランのお支払いは決済画面（Stripe）、法人プランは請求書です。ご不明点はお問い合わせください。</p></div>`;
@@ -1486,8 +1510,8 @@ async function adminMfaRefresh(){
     const verified = (data && data.totp || []).filter(f => f.status === 'verified');
     const { data: aal } = await _supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if(verified.length){
-      st.innerHTML = '✅ 登録済みです。管理者の操作は、ログイン時に認証アプリのコードを入れた場合だけ使えます。' +
-        (aal && aal.currentLevel === 'aal2' ? '<br>（いまのログインはコード入力済みです）' : '<br>⚠️ いまのログインはコード未入力です。管理者の操作を使うには、ページを再読み込みしてコードを入れてください。');
+      st.innerHTML = '登録済みです。管理者の操作は、ログイン時に認証アプリのコードを入れた場合だけ使えます。' +
+        (aal && aal.currentLevel === 'aal2' ? '<br>（いまのログインはコード入力済みです）' : '<br>注意：いまのログインはコード未入力です。管理者の操作を使うには、ページを再読み込みしてコードを入れてください。');
       if(startBtn) startBtn.style.display = 'none';
     } else {
       st.textContent = '未登録です。登録すると、パスワードが漏れても管理者の操作（レッスン本文の投入など）は使えなくなります。';
@@ -1613,19 +1637,19 @@ function openCorpProgress(){
       if(!p.registered){ html += '<tr>' + td(escHtml(p.name || p.email)) + `<td colspan="7" style="padding:6px;border-top:1px solid var(--border);color:var(--text3)">アカウント未発行（お支払い確認後に発行されます）</td></tr>`; return; }
       html += `<tr${corpIsStale(p) ? ' class="corp-stale"' : ''}>` + td(escHtml(p.name || p.email)) + td(`${p.lessonsDone} / ${a.lessonsTotal}`) +
         td(a.chapters ? `${p.worksDone} / ${a.chapters}章` : '—') + td(a.chapters ? `${p.testsPassed} / ${a.chapters}章` : '—') +
-        td(p.examPassed ? '合格' : '未') + td(hrs(p.totalSeconds)) + td(fmt(p.lastActivity) + (corpIsStale(p) ? ' ⚠️' : '')) +
+        td(p.examPassed ? '合格' : '未') + td(hrs(p.totalSeconds)) + td(fmt(p.lastActivity) + (corpIsStale(p) ? ' <span style="color:var(--amber);font-weight:700">（要連絡）</span>' : '')) +
         td(p.certificateIssuedAt ? '発行済（' + fmt(p.certificateIssuedAt) + '）' : '—') + '</tr>';
     });
     html += '</table></div>';
     // M9：止まっている人への声かけ（管理者のメールソフトで下書きを作る。こちらからは送らない）
     const btns = [];
-    if(stale.length) btns.push(`<button type="button" class="corp-pbtn" data-corp-remind="${escHtml(a.appNo)}">✉️ ${CORP_STALE_DAYS}日以上受講していない ${stale.length}名にメールを作る</button>`);
+    if(stale.length) btns.push(`<button type="button" class="corp-pbtn" data-corp-remind="${escHtml(a.appNo)}">${CORP_STALE_DAYS}日以上受講していない ${stale.length}名にメールを作る</button>`);
     // M10：変更の依頼
     btns.push(`<button type="button" class="corp-pbtn" data-corp-contact="${escHtml(a.appNo)}">受講者・管理者の変更を運営に連絡する</button>`);
     html += `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${btns.join('')}</div>`;
   });
-  html += '<p style="font-size:12px;color:var(--text3);margin:16px 0 0">⚠️ は、修了証がまだで、最後の受講から' + CORP_STALE_DAYS + '日以上たっている人（一度も受講していない人を含む）です。</p>';
-  html += '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button onclick="downloadCorpCsv()" style="background:var(--green-s);color:#fff;border:none;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer;min-height:44px">📥 CSVをダウンロード</button>' +
+  html += '<p style="font-size:12px;color:var(--text3);margin:16px 0 0">（要連絡）は、修了証がまだで、最後の受講から' + CORP_STALE_DAYS + '日以上たっている人（一度も受講していない人を含む）です。</p>';
+  html += '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button onclick="downloadCorpCsv()" style="background:var(--green-s);color:#fff;border:none;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer;min-height:44px">CSVをダウンロード</button>' +
     '<button onclick="closeCorpProgress()" style="background:var(--bg2);color:var(--text2);border:1px solid var(--border2);border-radius:8px;padding:11px 18px;cursor:pointer;min-height:44px">閉じる</button></div>';
   let ov = document.getElementById('corp-progress-overlay');
   if(!ov){
@@ -1746,7 +1770,7 @@ async function adminExportLogs(){
   }catch(e){
     if(out) out.textContent = 'ダウンロードに失敗しました：' + (e.message || '');
   }finally{
-    if(btn){ btn.disabled = false; btn.textContent = '📥 受講ログCSVをダウンロード'; }
+    if(btn){ btn.disabled = false; btn.textContent = '受講ログCSVをダウンロード'; }
   }
 }
 
@@ -2148,7 +2172,7 @@ function lockTestQuestion(qid, selected, isCorrect, explanation){
   });
   if(exp){
     exp.className = 'test-exp is-open ' + (isCorrect ? 'ok' : 'ng');
-    exp.innerHTML = `<div class="test-verdict">${isCorrect ? '正解' : '不正解'}</div><div>${escHtml(explanation)}</div>`;
+    exp.innerHTML = `<div class="test-verdict">${isCorrect ? '正解' : '不正解'}</div><div>${escHtml(stripEmoji(explanation || ''))}</div>`;
   }
 }
 
@@ -2430,9 +2454,9 @@ function updateCompletionUI(){
   // ナビ進捗ボタン（全プランで更新する）
   const navProg  = document.getElementById('nav-progress');
   const progFill = document.getElementById('nav-progress-fill');
-  if(navProg){ navProg.textContent = '📊 進捗 ' + planDone.length + '/' + planTotal; if(currentUser) navProg.style.display = planTotal ? 'inline-flex' : 'none'; }
+  if(navProg){ navProg.textContent = '進捗 ' + planDone.length + '/' + planTotal; if(currentUser) navProg.style.display = planTotal ? 'inline-flex' : 'none'; }
   const examBadge = document.getElementById('exam-plan-badge');
-  if(examBadge) examBadge.textContent = isPaidPlan(plan) ? '✅ ご契約のプランで受験できます' : '🔒 個人プラン・法人プランで受験できます';
+  if(examBadge) examBadge.textContent = isPaidPlan(plan) ? 'ご契約のプランで受験できます' : '個人プラン・法人プランで受験できます';
   if(progFill) progFill.style.width = pct + '%';
 
   // 修了証は有料のプラン（個人・法人）なら発行できる
@@ -2450,7 +2474,7 @@ function updateCompletionUI(){
   const ckEl = document.getElementById('cert-checklist');
   if(ckEl && sm){
     // 足りない条件には、その場所へ移るボタンを付ける
-    const row = (ok, label, val, btn) => `<div class="ck-row">${ok ? '✅' : '⬜'} ${label}　<span style="color:var(--text3)">${val}</span>${ok ? '' : (btn || '')}</div>`;
+    const row = (ok, label, val, btn) => `<div class="ck-row"><span style="display:inline-block;width:1.2em;font-weight:700;color:${ok ? 'var(--green)' : 'var(--text4)'}">${ok ? '✓' : '－'}</span>${label}　<span style="color:var(--text3)">${val}</span>${ok ? '' : (btn || '')}</div>`;
     const chs = sm.chaptersTotal || 0;
     const missW = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(sm.workDoneList || []).includes(c));
     const missT = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(sm.testPassedList || []).includes(c));
@@ -2477,24 +2501,24 @@ function updateCompletionUI(){
   }
 
   // まだ満たしていない最初の条件を示す
-  let noticeText = `⚠️ ${PLAN_RANGE_LABEL[plan] || ''}の全${planTotal}レッスンを受講済みにしてから申請してください（いま ${planDone.length} / ${planTotal}）。`;
+  let noticeText = `${PLAN_RANGE_LABEL[plan] || ''}の全${planTotal}レッスンを受講済みにしてから申請してください（いま ${planDone.length} / ${planTotal}）。`;
   const _sm = window._recSummary;
   if(planDone.length >= planTotal || currentCertifiedEarlier){
     const chs = _sm ? (_sm.chaptersTotal || 0) : 0;
     if(_sm && chs && (_sm.chaptersSubmitted || 0) < chs && !currentCertifiedEarlier){
       const miss = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(_sm.workDoneList || []).includes(c));
-      noticeText = `⚠️ 章末ワークが未提出の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
+      noticeText = `章末ワークが未提出の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
     } else if(_sm && chs && (_sm.testPassedChapters || 0) < chs && !currentCertifiedEarlier){
       const miss = Array.from({length: chs}, (_, i) => i + 1).filter(c => !(_sm.testPassedList || []).includes(c));
-      noticeText = `⚠️ 章末確認テストに未合格の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
+      noticeText = `章末確認テストに未合格の章があります（第${miss.join('・')}章）。上の「修了の条件」のボタンから開けます。`;
     } else if(!examPassed){
-      noticeText = '⚠️ ' + COURSE.examName + 'に合格してから申請してください。';
+      noticeText = COURSE.examName + 'に合格してから申請してください。';
     }
   }
   // 同じプランの修了証が発行済みなら、申請はできない（Worker は 409 を返す）。最初から「発行済み」と示す
   if(currentCertifiedEarlier){
     window._certSubmitted = true;
-    if(notice){ notice.textContent = '✅ このプランの修了証は発行済みです。再送や氏名の訂正は、お問い合わせからご連絡ください。'; notice.style.display = 'block'; }
+    if(notice){ notice.textContent = 'このプランの修了証は発行済みです。再送や氏名の訂正は、お問い合わせからご連絡ください。'; notice.style.display = 'block'; }
     if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '発行済み'; }
     return;
   }
@@ -3123,7 +3147,7 @@ function podMute(){
 function podSyncMute(){
   const a = podAudio(), btn = document.getElementById('pod-mute');
   if(!a || !btn) return;
-  btn.textContent = (a.muted || a.volume === 0) ? '🔇' : '🔊';
+  btn.innerHTML = ic((a.muted || a.volume === 0) ? 'mute' : 'volume');
 }
 function podSpeed(rate, btn){
   const a = podAudio();
@@ -3191,7 +3215,7 @@ function navGo(where){
   if(!currentUser) return true;   // 未ログインは通常のアンカー動作
 
   if(where === 'curriculum'){
-    // サイドバーの「📖 学習」タブ＝レッスン一覧がカリキュラムそのもの
+    // サイドバーの「学習」タブ＝レッスン一覧がカリキュラムそのもの
     const lessonsTab = document.querySelector('#sb-tabs .sb-tab:nth-child(1)');
     if(lessonsTab) setSbTab('lessons', lessonsTab);
     if(window.innerWidth <= 860) openSbDrawer();
@@ -3330,6 +3354,7 @@ async function ensureLessonLoaded(tabId){
       const j = await apiFetch('/api/lesson/' + tabId);
       if(!j || typeof j.html !== 'string' || !j.html) throw new Error('本文が空です');
       tcon.innerHTML = j.html;
+      stripEmojiIn(tcon);   // 本文の絵文字は表示の前に外す（データベースの本文はまだ絵文字を含む。2026-12-18）
       tcon.dataset.loaded = '1';
       rememberServed(tabId, j.served);
       // 流し込んだ後に、選択肢シャッフルと受講済み／クイズロックの状態を復元する
@@ -3465,8 +3490,8 @@ function tabOpenable(id){
 function planTabsOrdered(){ return ALL_TABS_ORDERED.filter(tabOpenable); }
 window.tabOpenable = tabOpenable;
 function tabLabel(id){
-  if(id === 'certificate') return '🎉 修了証を申請する';
-  if(id === 'exam') return '🏆 ' + COURSE.examName + 'を受験する';
+  if(id === 'certificate') return '修了証を申請する';
+  if(id === 'exam') return COURSE.examName + 'を受験する';
   if(/^work\d$/.test(id)) return 'W' + id.slice(4) + '：章末ワーク・確認テスト';
   if(id === 'intro') return '序章';
   return LESSON_LABELS[id] || id;
@@ -3630,7 +3655,7 @@ function buildSideNav(completed){
     const div = document.createElement('div');
     div.setAttribute('data-cert','1');
     const cactive = currentTab === 'certificate';
-    div.innerHTML = '<div class="sb-ch-label">修了</div><div class="sb-row' + (cactive ? ' active' : '') + '" data-tab="certificate" onclick="switchTab(&#39;certificate&#39;);closeSbDrawer()" style="font-weight:600"><div class="sb-row-dot"></div><span class="sb-row-num">🎓</span><span class="sb-row-title">修了証の申請</span></div>';
+    div.innerHTML = '<div class="sb-ch-label">修了</div><div class="sb-row' + (cactive ? ' active' : '') + '" data-tab="certificate" onclick="switchTab(&#39;certificate&#39;);closeSbDrawer()" style="font-weight:600"><div class="sb-row-dot"></div><span class="sb-row-num">' + ic('cap') + '</span><span class="sb-row-title">修了証の申請</span></div>';
     list.appendChild(div);
   }
 
@@ -3639,8 +3664,8 @@ function buildSideNav(completed){
     const div = document.createElement('div');
     div.setAttribute('data-gl-row', '1');
     div.innerHTML = '<div class="sb-ch-label">調べる</div>'
-      + (isPaidPlan(currentUserPlan || 'free') ? '<div class="sb-row" tabindex="0" role="button" onclick="openLessonSearch()"><div class="sb-row-dot"></div><span class="sb-row-num">🔎</span><span class="sb-row-title">レッスンを探す</span></div>' : '')
-      + '<div class="sb-row' + (currentTab === 'glossary' ? ' active' : '') + '" data-tab="glossary" onclick="switchTab(&#39;glossary&#39;);closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">📘</span><span class="sb-row-title">用語集</span></div>';
+      + (isPaidPlan(currentUserPlan || 'free') ? '<div class="sb-row" tabindex="0" role="button" onclick="openLessonSearch()"><div class="sb-row-dot"></div><span class="sb-row-num">' + ic('search') + '</span><span class="sb-row-title">レッスンを探す</span></div>' : '')
+      + '<div class="sb-row' + (currentTab === 'glossary' ? ' active' : '') + '" data-tab="glossary" onclick="switchTab(&#39;glossary&#39;);closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">' + ic('glossary') + '</span><span class="sb-row-title">用語集</span></div>';
     list.appendChild(div);
   }
 
@@ -3707,7 +3732,7 @@ function buildProgressPanel(){
     html += `<div class="sb-ch-label">法人のお申し込み</div>
     <div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openCorpProgress()">
       <div class="sb-row-dot"></div>
-      <span class="sb-row-num">👥</span>
+      <span class="sb-row-num">${ic('users')}</span>
       <span class="sb-row-title">受講者の進捗（管理者用）</span>
     </div>`;
   }
@@ -3718,7 +3743,7 @@ function buildProgressPanel(){
       if(lockedShown) return;
       lockedShown = true;
       html += `<div class="sb-dash-ch sb-dash-locked"><div class="sb-dash-ch-head"><div>第1章〜第7章</div>`
-        + (isCorpManager() ? '<span class="sb-dash-wt-item">受講プランの方が受講します</span>' : '<button type="button" class="sb-dash-wt-item" onclick="showPlans()">🔒 ご購入後に受講できます</button>')
+        + (isCorpManager() ? '<span class="sb-dash-wt-item">受講プランの方が受講します</span>' : '<button type="button" class="sb-dash-wt-item" onclick="showPlans()">ご購入後に受講できます</button>')
         + `</div></div>`;
       return;
     }
@@ -3744,7 +3769,7 @@ function buildProgressPanel(){
     html += `<div class="sb-ch-label" style="margin-top:14px">修了</div>
     <div class="sb-row" data-tab="certificate" onclick="switchTab('certificate');closeSbDrawer()">
       <div class="sb-row-dot"></div>
-      <span class="sb-row-num">🎓</span>
+      <span class="sb-row-num">${ic('cap')}</span>
       <span class="sb-row-title">修了証の申請</span>
     </div>`;
   }
@@ -3752,7 +3777,7 @@ function buildProgressPanel(){
   html += `<div class="sb-ch-label" style="margin-top:14px">記録の出力</div>
     <div class="sb-row" data-tab="records" onclick="switchTab('records');closeSbDrawer()">
       <div class="sb-row-dot"></div>
-      <span class="sb-row-num">📄</span>
+      <span class="sb-row-num">${ic('file')}</span>
       <span class="sb-row-title">受講実績レポート</span>
     </div>`;
   panel.innerHTML = html;
@@ -3790,7 +3815,7 @@ function restoreQuizLocks(){
       const m = (b.getAttribute('onclick') || '').match(/doQ\(this,(\d+),/);
       if(m && Number(m[1]) === rec.s) b.classList.add('ok');
     });
-    if(rec.e) okEl.innerHTML = '✅ ' + escHtml(rec.e);
+    if(rec.e) okEl.innerHTML = escHtml(stripEmoji(rec.e));
     okEl.classList.add('show');
     const ngEl = document.getElementById(id + '-ng');
     if(ngEl) ngEl.classList.remove('show');
@@ -3988,10 +4013,10 @@ function renderExam(){
   let html = `
     <div style="position:sticky;top:0;background:var(--bg);padding:16px 0;border-bottom:2px solid var(--purple);z-index:10;margin-bottom:24px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-        <div style="font-weight:700;font-size:18px">🏆 ${escHtml(COURSE.examName)}</div>
+        <div style="font-weight:700;font-size:18px">${escHtml(COURSE.examName)}</div>
         <div style="display:flex;gap:16px;align-items:center">
           <div style="font-weight:600;color:var(--text2)">回答済み <span id="examAnswered">${Object.keys(examState.answers).length}</span> / ${examState.questions.length}</div>
-          <div style="font-weight:700;color:var(--purple)">⏰ <span id="examTimer">${fmtTime(examState.remaining)}</span></div>
+          <div style="font-weight:700;color:var(--purple)">残り <span id="examTimer">${fmtTime(examState.remaining)}</span></div>
           <button onclick="submitExam()" style="background:var(--red-s);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:700;cursor:pointer">提出する</button>
         </div>
       </div>
@@ -4014,7 +4039,7 @@ function renderExam(){
     html += `</div></div>`;
   });
   html += `<div style="text-align:center;margin:40px 0">
-    <button onclick="submitExam()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:16px 48px;font-size:16px;font-weight:700;cursor:pointer">✅ 試験を提出する</button>
+    <button onclick="submitExam()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:16px 48px;font-size:16px;font-weight:700;cursor:pointer">試験を提出する</button>
   </div>`;
   container.innerHTML = html;
   container.style.display = 'block';
@@ -4125,18 +4150,18 @@ function renderExamResult(res){
 
   let html = `
     <div style="text-align:center;padding:40px 20px;background:${passed ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)'};border:2px solid ${passed ? 'var(--green)' : 'var(--red)'};border-radius:16px;margin-bottom:32px">
-      <div style="font-size:64px;margin-bottom:16px">${passed ? '🎉' : '😢'}</div>
+      <div style="font-size:56px;margin-bottom:16px;color:${passed ? 'var(--green)' : 'var(--text4)'}">${ic(passed ? 'check' : 'help')}</div>
       <div style="font-size:28px;font-weight:700;margin-bottom:8px;color:${passed ? 'var(--green)' : 'var(--red)'}">${passed ? '合格' : '不合格'}</div>
       <div style="font-size:20px;margin-bottom:16px">${correct} / ${total} 問正解（${pct}%）</div>
       <div style="color:var(--text3);font-size:14px">合格ライン: ${passMark}問以上（80%）${res.attemptNo ? '　／　受験回数: ' + res.attemptNo + '回目' : ''}</div>
       <div style="color:var(--text3);font-size:12px;margin-top:8px">採点は当社サーバーで行っており、受講者による自己採点ではありません。</div>
-      ${passed ? `<div style="margin-top:24px"><button onclick="requestCertificate()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer">📜 修了証を申請する</button></div>` : `<div style="margin-top:24px"><button onclick="retryExam()" style="background:var(--red-s);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer">🔄 受験の画面に戻る（再受験は ${nextExamAt()} ごろから）</button></div>`}
+      ${passed ? `<div style="margin-top:24px"><button onclick="requestCertificate()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer">修了証を申請する</button></div>` : `<div style="margin-top:24px"><button onclick="retryExam()" style="background:var(--red-s);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer">受験の画面に戻る（再受験は ${nextExamAt()} ごろから）</button></div>`}
     </div>
   `;
 
   if(passed){
     // 合格者にだけ全問の解答と解説を出す。
-    html += `<div style="font-weight:700;font-size:18px;margin-bottom:16px">📋 全問題の解答と解説</div>`;
+    html += `<div style="font-weight:700;font-size:18px;margin-bottom:16px">全問題の解答と解説</div>`;
     // 受験者が見た順（出題順）で並べる
     QS.forEach((q, idx) => {
       const r = resById[q.id];
@@ -4148,11 +4173,11 @@ function renderExamResult(res){
       const bg = r.isCorrect ? 'rgba(34,197,94,0.05)' : 'rgba(239,68,68,0.05)';
       const bc = r.isCorrect ? 'var(--green)' : 'var(--red)';
       html += `<div style="margin-bottom:16px;padding:16px;background:${bg};border-left:4px solid ${bc};border-radius:8px">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:4px">問題 ${idx+1} [${q.lesson}] ${r.isCorrect ? '✅ 正解' : '❌ 不正解'}</div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:4px">問題 ${idx+1} [${q.lesson}] <b style="color:${r.isCorrect ? 'var(--green)' : 'var(--red)'}">${r.isCorrect ? '正解' : '不正解'}</b></div>
         <div style="font-weight:700;margin-bottom:8px">${q.q}</div>
         <div style="font-size:14px;margin-bottom:4px"><strong>あなたの解答:</strong> ${r.selected !== null && r.selected !== undefined ? optText(r.selected) : '未回答'}</div>
         <div style="font-size:14px;margin-bottom:8px;color:var(--green)"><strong>正解:</strong> ${optText(r.correctIndex)}</div>
-        <div style="font-size:13px;color:var(--text3);line-height:1.6"><strong>解説:</strong> ${escHtml(r.explanation || '')}</div>
+        <div style="font-size:13px;color:var(--text3);line-height:1.6"><strong>解説:</strong> ${escHtml(stripEmoji(r.explanation || ''))}</div>
       </div>`;
     });
   } else {
@@ -4162,7 +4187,7 @@ function renderExamResult(res){
     // 設問ごとの正誤を返すと、受け直しの差分で正解が割り出せるため、サーバーも章単位でしか返さない。
     const wrongLessons = res.wrongByChapter || {};
     const keys = Object.keys(wrongLessons).sort((a, b) => (a === '序章' ? -1 : b === '序章' ? 1 : a.localeCompare(b, 'ja', {numeric:true})));
-    html += `<div style="font-weight:700;font-size:18px;margin-bottom:12px">📚 復習が必要な章</div>
+    html += `<div style="font-weight:700;font-size:18px;margin-bottom:12px">復習が必要な章</div>
       <p style="color:var(--text3);font-size:14px;line-height:1.8;margin:0 0 16px">
         公平な認定のため、正解と解説、どの設問を間違えたかは表示していません。誤答のあった章を読み直してから、あらためて受験してください。
       </p>`;
@@ -4222,7 +4247,7 @@ async function submitCertificate(){
       msg.style.display = 'block';
       msg.style.color = 'var(--green)';
       // サーバ応答をそのまま連結していたので、エスケープしてから埋める
-      msg.innerHTML = '✅ 申請を受け付けました。修了証PDFを <strong>' + escHtml(r.email || 'ご登録のメールアドレス') +
+      msg.innerHTML = '申請を受け付けました。修了証PDFを <strong>' + escHtml(r.email || 'ご登録のメールアドレス') +
                       '</strong> 宛にお送りします。<br>証明書番号：' + escHtml(r.certNo || '') ;
     }
     btn.textContent = '申請済み';
@@ -4540,7 +4565,7 @@ async function loadCorpApplications(){
     corpAdminMsg('error', '申込一覧を取得できませんでした。' + (e.message ? `（${e.message}）` : ''));
     list.textContent = '';
   }finally{
-    if(btn){ btn.disabled = false; btn.textContent = '🔄 申込一覧を読み込む'; }
+    if(btn){ btn.disabled = false; btn.textContent = '申込一覧を読み込む'; }
   }
 }
 
@@ -4610,7 +4635,7 @@ document.addEventListener('input', e => { if(e.target && e.target.id === 'corp-s
 async function sendCorpInvoice(appNo, btn){
   const row = (await apiFetch('/api/admin/applications', { method: 'GET' })).rows.find(r => r.app_no === appNo);
   const to = row ? row.contact_email : '';
-  const wait = row?.billing === 'later' ? '⚠️ このお客さまは「あとで請求書を受け取る」を選んでいます。連絡が来ていることを確かめてください。\n\n' : '';
+  const wait = row?.billing === 'later' ? '注意：このお客さまは「あとで請求書を受け取る」を選んでいます。連絡が来ていることを確かめてください。\n\n' : '';
   if(!confirm(`${wait}${appNo} の請求書を確定して送信します。\n\n宛先：${to}\n金額：¥${Number(row?.total_price||0).toLocaleString('ja-JP')}（税込）\n\n送信後は取り消せません。よろしいですか？`)) return;
   if(btn){ btn.disabled = true; btn.textContent = '送信中…'; }
   corpAdminMsg('', '');
@@ -5248,7 +5273,7 @@ function drawGlossaryList(q){
           const label = id === 'intro' ? '序章' : 'L' + lessonNo(id);
           return tabOpenable(id)
             ? `<button type="button" class="gl-lesson" onclick="switchTab('${id}')" title="${escHtml(COURSE.titles[id] || '')}">${label}</button>`
-            : `<span class="gl-lesson is-locked" title="ご契約のプランの範囲外です">${label} 🔒</span>`;
+            : `<span class="gl-lesson is-locked" title="ご契約のプランの範囲外です">${label}（範囲外）</span>`;
         }).join('')}${t.lessons.length > 6 ? `<span class="gl-more">ほか${t.lessons.length - 6}本</span>` : ''}</div>
       </div>`).join('') + '</section>').join('');
 }
@@ -5306,7 +5331,7 @@ function gaClearCheckout(){ try { sessionStorage.removeItem('asl_ga_checkout'); 
 window.gaLessonView = gaLessonView;
 window.gaPlanOf = gaPlanOf;
 /* ===== アカウントのメニュー・ブラウザの「戻る」・レッスンの検索・領収書（2026-12-12 使い勝手の精査） =====
-   - ヘッダーの 👤 から、メールアドレスの確認・パスワードの変更・領収書・ログアウトなどを開く（L4・V4・V5）
+   - ヘッダーの人のアイコンから、メールアドレスの確認・パスワードの変更・領収書・ログアウトなどを開く（L4・V4・V5）
    - 学習画面の移動を履歴に積み、ブラウザの「戻る」で前の画面に戻す。URL は #learn/lesson12 の形（L1・L2）
    - レッスン本文の検索（X4）。用語とレッスン名はその場で、本文は Worker で探す
    - 法人の管理者・運営の入口を目次の先頭に出す（M2・O1） */
@@ -5356,14 +5381,14 @@ document.addEventListener('keydown', e => {
 /* ---------- アカウントのメニュー ---------- */
 function acctItems(){
   const items = [];
-  if(isCorpManager()) items.push(['corp', '👥 受講者の進捗（管理者用）']);
-  if(typeof isAdminUser === 'function' && isAdminUser()) items.push(['admin', '🛠 運営の画面']);
-  if(isPaidPlan(currentUserPlan || 'free')) items.push(['search', '🔎 レッスンを探す']);
-  else if(!isCorpManager()) items.push(['plans', '💳 料金プランを見る']);
-  items.push(['receipt', '🧾 領収書・請求書']);
-  items.push(['password', '🔑 パスワードを変える']);
-  items.push(['contact', '✉️ メールアドレスの変更・退会・お問い合わせ']);
-  items.push(['guide', '❓ 使い方ガイド']);
+  if(isCorpManager()) items.push(['corp', '受講者の進捗（管理者用）']);
+  if(typeof isAdminUser === 'function' && isAdminUser()) items.push(['admin', '運営の画面']);
+  if(isPaidPlan(currentUserPlan || 'free')) items.push(['search', 'レッスンを探す']);
+  else if(!isCorpManager()) items.push(['plans', '料金プランを見る']);
+  items.push(['receipt', '領収書・請求書']);
+  items.push(['password', 'パスワードを変える']);
+  items.push(['contact', 'メールアドレスの変更・退会・お問い合わせ']);
+  items.push(['guide', '使い方ガイド']);
   items.push(['logout', 'ログアウト']);
   return items;
 }
@@ -5438,8 +5463,8 @@ function renderSpecialRows(){
   if(!list || !currentUser) return;
   list.querySelector('[data-special]')?.remove();
   const rows = [];
-  if(isCorpManager()) rows.push(`<div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openCorpProgress();closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">👥</span><span class="sb-row-title">受講者の進捗（管理者用）</span></div>`);
-  if(isAdminUser()) rows.push(`<div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openAdminArea();closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">🛠</span><span class="sb-row-title">運営の画面</span></div>`);
+  if(isCorpManager()) rows.push(`<div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openCorpProgress();closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">${ic('users')}</span><span class="sb-row-title">受講者の進捗（管理者用）</span></div>`);
+  if(isAdminUser()) rows.push(`<div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openAdminArea();closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">${ic('tool')}</span><span class="sb-row-title">運営の画面</span></div>`);
   if(!rows.length) return;
   const div = document.createElement('div');
   div.setAttribute('data-special', '1');

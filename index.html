@@ -47,7 +47,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://ai-security-lab.com/">
 <meta property="og:title" content="生成AIの情報漏洩対策eラーニング｜AI Security Lab">
-<meta property="og:description" content="ChatGPT・Claude・Geminiを業務で使う全ての方へ。何を入力してはいけないか、正しい設定は何か、万一の初動は何か——中小企業の現場に直結した実践的なAIセキュリティ教育。全36レッスン・理解度チェック・修了証発行。">
+<meta property="og:description" content="ChatGPT・Claude・Geminiを業務で使う全ての方へ。何を入力してはいけないか、正しい設定は何か、万一の初動は何か。中小企業の現場に直結した実践的なAIセキュリティ教育。全36レッスン・理解度チェック・修了証発行。">
 <meta property="og:image" content="https://ai-security-lab.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -165,16 +165,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=block" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=a05de5558e">
+<link rel="stylesheet" href="/assets/app.css?v=ede6f7739c">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.7 9 2.7 12 0v-5"/><path d="M22 10v6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M16 13H8M16 17H8M10 9H8"/></symbol>
+<symbol id="i-glossary" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+</svg>
 <script>/* ダークモードを本文の描画前に適用する（以前は読み込み後に切り替えて一瞬白く光った。2026-11-22） */try{var _t=localStorage.getItem('theme');if(_t==='dark'||(!_t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.body.classList.add('dark')}catch(e){}</script>
 
 
 <!-- ===== 申込フォームモーダル ===== -->
 <div id="form-overlay" class="hidden">
   <div class="form-box">
-    <button class="form-close" onclick="closeFormModal()">✕</button>
+    <button class="form-close" onclick="closeFormModal()" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="form-plan-badge" id="form-plan-label">INDIVIDUAL</div>
     <div class="form-title">受講登録・お支払い</div>
     <div class="form-sub">以下をご入力ください。お支払いのあと、パスワード設定のメールが届きます。メールのボタンからパスワードを決めると、受講を始められます。</div>
@@ -199,7 +219,7 @@
     </div>
     <div class="form-field" id="form-password-note">
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.8;color:var(--text3)">
-        🔑 <strong>パスワードの設定について</strong><br>
+        <strong>パスワードの設定について</strong><br>
         お支払い完了後、ご登録のメールアドレス宛にパスワード設定用のリンクをお送りします。<br>
         そちらからご自身でパスワードをご設定ください。
       </div>
@@ -207,7 +227,7 @@
 
     <!-- 特商法最終確認（法12条の6対応） -->
     <div id="form-legal-summary" style="background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:12px;color:var(--text2);line-height:1.7">
-      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:8px">📋 お申し込み内容の確認</div>
+      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:8px">お申し込み内容の確認</div>
       <table style="width:100%;border-collapse:collapse">
         <tr><td style="padding:3px 0;color:var(--text3);white-space:nowrap;width:90px">商品</td><td id="legal-plan-name" style="padding:3px 0;font-weight:600;color:var(--text)">—</td></tr>
         <tr><td style="padding:3px 0;color:var(--text3)">金額</td><td id="legal-plan-price" style="padding:3px 0;font-weight:600;color:var(--text)">—</td></tr>
@@ -234,7 +254,7 @@
 <!-- ===== 法人一括申込モーダル ===== -->
 <div id="corp-overlay" class="hidden">
   <div class="form-box">
-    <button class="form-close" onclick="closeCorpModal()">✕</button>
+    <button class="form-close" onclick="closeCorpModal()" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="form-plan-badge" style="background:var(--blue)">FOR BUSINESS</div>
     <div class="form-title">法人プランのお申し込み</div>
     <div class="form-sub">ご入力いただくと、受講申込確認書（PDF）をご担当者さま宛にお送りします。この時点ではお支払いは発生しません。</div>
@@ -315,7 +335,7 @@
     </div>
 
     <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:12px;color:var(--text2);line-height:1.7">
-      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:8px">📋 お申し込み内容の確認</div>
+      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:8px">お申し込み内容の確認</div>
       <table style="width:100%;border-collapse:collapse">
         <tr><td style="padding:3px 0;color:var(--text3);white-space:nowrap;width:90px;vertical-align:top">お支払い</td><td style="padding:3px 0">請求書（クレジットカードまたは銀行振込）。お申し込みの時点ではお支払いは発生しません</td></tr>
         <tr><td style="padding:3px 0;color:var(--text3);vertical-align:top">提供時期</td><td style="padding:3px 0">ご入金の確認後、受講者ごとにアカウントを発行し、パスワード設定のメールをお送りします</td></tr>
@@ -338,7 +358,7 @@
 <!-- ===== AUTH MODAL ===== -->
 <div id="auth-overlay" class="hidden">
   <div class="auth-box">
-    <button class="form-close" onclick="closeAuthModal()" aria-label="閉じる">✕</button>
+    <button class="form-close" onclick="closeAuthModal()" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="auth-logo">AI<span>Security</span>Lab</div>
     <div class="auth-title" id="auth-modal-title">受講者ログイン</div>
     <div class="auth-sub" id="auth-modal-sub">序章と L01 はログインなしでお読みいただけます。<br>L02 以降は、ご購入後に届くメールからパスワードを設定し、お申し込みのメールアドレスでログインしてください。<br>法人のお申し込みで「進捗を見る人（管理者）」になった方も、届いたメールで設定したパスワードでログインできます。</div>
@@ -411,10 +431,10 @@
     <a href="#plans" id="nav-pricing">料金</a>
     <a href="#plans" class="ncta" id="nav-cta">受講を始める</a>
     <a href="#" id="nav-login" onclick="openAuthModal();return false;" class="nav-login-link">ログイン</a>
-    <button class="ncta" id="nav-progress" onclick="openProgressPanel();return false;" style="display:none;background:var(--green-s)!important;border:none;cursor:pointer;font-family:inherit">📊 進捗 0/0</button>
-    <button id="nav-account" class="nav-acct-btn" onclick="toggleAcctMenu()" aria-label="アカウントのメニュー" aria-haspopup="true" aria-expanded="false" style="display:none">👤</button>
+    <button class="ncta" id="nav-progress" onclick="openProgressPanel();return false;" style="display:none;background:var(--green-s)!important;border:none;cursor:pointer;font-family:inherit">進捗 0/0</button>
+    <button id="nav-account" class="nav-acct-btn" onclick="toggleAcctMenu()" aria-label="アカウントのメニュー" aria-haspopup="true" aria-expanded="false" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></button>
     <button id="guide-toggle" onclick="openGuideModal()" aria-label="使い方ガイド" style="background:none;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--text3);transition:all .2s;flex-shrink:0;font-weight:700" id="guide-toggle-btn">?</button>
-    <button id="dark-toggle" onclick="toggleDark()" aria-label="ダークモード切替" style="background:none;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text3);transition:all .2s;flex-shrink:0">☀️</button>
+    <button id="dark-toggle" onclick="toggleDark()" aria-label="ダークモード切替" style="background:none;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text3);transition:all .2s;flex-shrink:0"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
   </div>
 </nav>
 <div id="nav-progress-bar"><div id="nav-progress-fill"></div></div>
@@ -423,40 +443,40 @@
 <!-- ===== 使い方ガイドモーダル ===== -->
 <div id="guide-modal-overlay" onclick="if(event.target===this)closeGuideModal()">
   <div id="guide-modal">
-    <button id="guide-modal-close" onclick="closeGuideModal()">✕</button>
-    <div class="gm-eye">// HOW TO USE</div>
+    <button id="guide-modal-close" onclick="closeGuideModal()" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="gm-eye">使い方</div>
     <h2 class="gm-title">AI Security Lab の使い方</h2>
     <p class="gm-sub">ご契約プランの全レッスンを通じて、生成AIを安全に使うための知識を身につけましょう。</p>
 
     <div class="gm-steps">
       <div class="gm-step">
         <div class="gm-step-num">1</div>
-        <div class="gm-step-icon">📖</div>
+        <div class="gm-step-icon"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></div>
         <div class="gm-step-title">レッスンを受講する</div>
         <div class="gm-step-desc">目次（スマホは左下の ≡）からレッスンを選択。序章・L01は無料、L02以降はご購入後に受講できます。</div>
       </div>
       <div class="gm-step">
         <div class="gm-step-num">2</div>
-        <div class="gm-step-icon">❓</div>
+        <div class="gm-step-icon"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></div>
         <div class="gm-step-title">理解度チェックに答える</div>
         <div class="gm-step-desc">各レッスン末尾のクイズに正解するか、3回答え終えると「受講済み」ボタンが押せるようになります。</div>
       </div>
       <div class="gm-step">
         <div class="gm-step-num">3</div>
-        <div class="gm-step-icon">✅</div>
+        <div class="gm-step-icon"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
         <div class="gm-step-title">受講済みにする</div>
         <div class="gm-step-desc">「受講済みにする」ボタンを押すと進捗に記録されます。別端末でも引き継がれます。</div>
       </div>
       <div class="gm-step">
         <div class="gm-step-num">4</div>
-        <div class="gm-step-icon">🎓</div>
+        <div class="gm-step-icon"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></div>
         <div class="gm-step-title">修了証を取得する</div>
         <div class="gm-step-desc">全レッスンの受講・章末ワークの提出・章末確認テストの合格・検定の合格で、修了証を申請できます。PDFをメールでお送りします。</div>
       </div>
     </div>
 
     <div class="gm-plan-section">
-      <div class="gm-plan-title">🔓 プランとアクセス範囲</div>
+      <div class="gm-plan-title">プランとアクセス範囲</div>
       <div class="gm-plan-row">
         <span class="gm-plan-badge" style="background:var(--green-l);color:var(--green);border:1px solid rgba(22,163,74,.2)">無料</span>
         <span>序章・L01のみ閲覧可能</span>
@@ -478,31 +498,31 @@
 <!-- ===== 使い方ガイド（ログイン時・旧） ===== -->
 <div id="how-to-use">
   <div class="guide-wrap">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.18em;margin-bottom:14px">// HOW TO USE</div>
+    <div style="font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.04em;margin-bottom:12px">使い方</div>
     <h2 style="font-family:'Noto Serif JP',serif;font-size:clamp(22px,3vw,32px);font-weight:700;margin-bottom:8px">ようこそ、AI Security Lab へ</h2>
     <p style="font-size:15px;color:var(--text3);line-height:1.9;margin-bottom:40px">ご契約プランの全レッスンを通じて、生成AIを安全に使うための知識を身につけましょう。<br>各レッスンを受講後に「受講済み」ボタンを押すと、進捗が記録されます。</p>
     <div class="guide-steps">
       <div class="guide-step">
         <div class="guide-step-num">1</div>
-        <div class="guide-step-icon">📖</div>
+        <div class="guide-step-icon"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></div>
         <div class="guide-step-title">レッスンを受講する</div>
         <div class="guide-step-desc">目次（スマホは左下の ≡）から各レッスンを開けます。序章・L01は無料でお読みいただけます（L02以降は個人プラン・法人プランで受講できます）。</div>
       </div>
       <div class="guide-step">
         <div class="guide-step-num">2</div>
-        <div class="guide-step-icon">✅</div>
+        <div class="guide-step-icon"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
         <div class="guide-step-title">受講済みにする</div>
         <div class="guide-step-desc">各レッスンの最後にある「受講済みにする」ボタンを押すと進捗に記録されます。</div>
       </div>
       <div class="guide-step">
         <div class="guide-step-num">3</div>
-        <div class="guide-step-icon">📊</div>
+        <div class="guide-step-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div>
         <div class="guide-step-title">進捗を確認する</div>
-        <div class="guide-step-desc">上部の「📊 進捗」ボタン（または目次の上の「📊 進捗」）で、章ごとのレッスン・章末ワーク・確認テストの状況を確認できます。修了証の申請は、目次の下の「修了証の申請」からどうぞ。</div>
+        <div class="guide-step-desc">上部の「進捗」ボタン（または目次の上の「進捗」）で、章ごとのレッスン・章末ワーク・確認テストの状況を確認できます。修了証の申請は、目次の下の「修了証の申請」からどうぞ。</div>
       </div>
       <div class="guide-step">
         <div class="guide-step-num">4</div>
-        <div class="guide-step-icon">🎓</div>
+        <div class="guide-step-icon"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></div>
         <div class="guide-step-title">修了証を取得する</div>
         <div class="guide-step-desc">修了の条件（全レッスンの受講・章末ワークの提出・章末確認テストの合格・生成AI情報漏洩対策検定の合格）を満たすと、修了証を申請できます。申請すると修了証PDFがメールで届きます。</div>
       </div>
@@ -516,11 +536,11 @@
 
 <div class="hero" id="top">
   <div class="hleft">
-    <div class="eyebrow"><span class="edot"></span>生成AI × セキュリティ eラーニング</div>
+    <div class="eyebrow">中小企業向け　生成AIの情報漏洩対策 eラーニング</div>
     <h1 class="htitle">あなたの会社の<span class="nobr">情報は、</span><br><em>今も漏れている</em><br>かもしれない。</h1>
-    <p class="hdesc">ChatGPT・Claude・Geminiを業務で使う全ての方へ。「何を入力してはいけないか」「正しい設定は何か」「万が一の初動は何か」——中小企業の現場に直結した、実践的なAIセキュリティ教育。</p>
+    <p class="hdesc">ChatGPT・Claude・Geminiを業務で使う全ての方へ。「何を入力してはいけないか」「正しい設定は何か」「万が一の初動は何か」。中小企業の現場に直結した、実践的なAIセキュリティ教育。</p>
     <div class="hacts">
-      <a href="#lessons" class="btnp">▶ レッスンを見る</a>
+      <a href="#lessons" class="btnp">無料のレッスンを読む</a>
       <a href="#curriculum" class="btng">カリキュラムを確認 →</a>
     </div>
     <div class="hnote">序章・レッスン01は無料で受講できます</div>
@@ -531,15 +551,14 @@
     </div>
   </div>
   <div class="hright">
-    <div class="hsc"><div class="hscicon ic-r">⚠️</div><div><div class="hscn cn-r">37.5%</div><div class="hscl">生成AIの活用方針を<br>決めていない企業</div></div></div>
-    <div class="hsc"><div class="hscicon ic-a">📋</div><div><div class="hscn cn-a">36</div><div class="hscl">実践的なレッスン数<br>（全7章・ほかに序章）</div></div></div>
-    <div class="hsc"><div class="hscicon ic-b">⏱</div><div><div class="hscn cn-b">約18h</div><div class="hscl">標準学習時間<br>（全課程・休憩時間を除く）</div></div></div>
+    <div class="hsc"><div><div class="hscn cn-r">37.5%</div><div class="hscl">生成AIの活用方針を<br>決めていない企業</div></div></div>
+    <div class="hsc"><div><div class="hscn cn-a">36</div><div class="hscl">実践的なレッスン数<br>（全7章・ほかに序章）</div></div></div>
+    <div class="hsc"><div><div class="hscn cn-b">約18h</div><div class="hscl">標準学習時間<br>（全課程・休憩時間を除く）</div></div></div>
   </div>
 </div>
 
 <section class="sec" id="problem">
   <div class="conw">
-    <div class="seye">// WHY IT MATTERS</div>
     <h2 class="stit">こんな状況に、心当たりはありませんか？</h2>
     <div class="pgrid">
       <div class="pcard"><div class="pcard-head"><span class="pbadge pb1">01</span><div class="pttl">社員がAIを使い始めているが、何を入力しているかわからない</div></div><div class="ptxt">顧客名・契約内容・社内資料が毎日プロンプトに入力されている可能性があります。</div></div>
@@ -549,14 +568,14 @@
       <div class="pcard"><div class="pcard-head"><span class="pbadge pb5">05</span><div class="pttl">無料版と有料版で情報の扱いが違うと聞いたが正確にわからない</div></div><div class="ptxt">プランによってデータの扱いは大きく異なります。正確な情報を持っていますか？</div></div>
       <div class="pcard"><div class="pcard-head"><span class="pbadge pb6">06</span><div class="pttl">万が一情報漏洩が起きたとき、最初に何をすればいいかわからない</div></div><div class="ptxt">初動対応の遅れが被害を拡大させます。事後対応を知っておくことは必須です。</div></div>
     </div>
-    <div class="sbanner">東京商工リサーチの調査（2026年4月公表）によると、生成AIの活用について<strong>「方針を決めていない」企業は37.5%</strong>。また総務省「情報通信白書 令和7年版」では、生成AIを業務に活用している従業員は<strong>全体の約35%</strong>にとどまります。<strong>ルールも教育も整備しないまま、社員が個別にAIを使っている</strong>——多くの企業がこの状態にあります。このeラーニングは、その空白を埋めるために作られました。</div>
+    <div class="sbanner">東京商工リサーチの調査（2026年4月公表）によると、生成AIの活用について<strong>「方針を決めていない」企業は37.5%</strong>。また総務省「情報通信白書 令和7年版」では、生成AIを業務に活用している従業員は<strong>全体の約35%</strong>にとどまります。<strong>ルールも教育も整備しないまま、社員が個別にAIを使っている</strong>。多くの企業がこの状態にあります。このeラーニングは、その空白を埋めるために作られました。</div>
   </div>
 </section>
 
 <section class="sec" id="why-now" style="padding-top:0">
   <div class="conw">
     <div class="nowbox">
-      <div class="nb-eye">// 2026年秋に起きたこと</div>
+      <div class="nb-eye">2026年秋に起きたこと</div>
       <h3>「見分けられる前提」の研修は、もう効きません。</h3>
       <p>2026年秋、大手で情報漏洩が続きました。佐川急便では送り主と届け先の氏名・住所・電話番号が、ソースネクストでは会社名・役職名・部署名などが、流出した可能性があると各社が公表しています。</p>
       <p>この2つが揃った状態で、自然な日本語の文面をいくらでも作れる道具が、いまは誰にでも使えます。IPAも「情報セキュリティ10大脅威 2026」の解説書で、攻撃する側の翻訳能力が上がったことを指摘しています。</p>
@@ -572,22 +591,22 @@
 <section class="sec" style="padding-top:0">
   <div class="conw">
     <div class="freebox">
-      <div class="fb-eye">// FREE</div>
+      <div class="fb-eye">無料で試せること</div>
       <h3>いきなり受講しなくて大丈夫です。</h3>
       <p class="fb-lead">まず無料のところから試してください。序章とレッスン01は登録なしで読めますし、下の3つも費用はかかりません。</p>
       <div class="fb-grid">
         <a class="fb-card" href="/checklist.html">
-          <div class="fb-ic">📋</div>
+          <div class="fb-ic"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></div>
           <div class="fb-t">入れてはいけない情報<br>チェックリスト</div>
           <div class="fb-d">A4一枚。印刷して席に貼れます</div>
         </a>
         <a class="fb-card" href="/articles/">
-          <div class="fb-ic">📖</div>
-          <div class="fb-t">記事を読む（全44本）</div>
+          <div class="fb-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></div>
+          <div class="fb-t">記事を読む（全46本）</div>
           <div class="fb-d">業種別・場面別。登録は要りません</div>
         </a>
         <a class="fb-card" href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer">
-          <div class="fb-ic">💬</div>
+          <div class="fb-ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
           <div class="fb-t">LINEで相談する</div>
           <div class="fb-d">平日10:00〜18:00に返します</div>
         </a>
@@ -598,7 +617,6 @@
 
 <section class="sec" id="curriculum">
   <div class="conw">
-    <div class="seye">// CURRICULUM</div>
     <h2 class="stit">カリキュラム</h2>
     <p class="sdesc" style="margin-bottom:40px">全7章・36レッスン（ほかに序章）。個人プラン・法人プランのどちらでも、全レッスンを受講できます。ChatGPT・Gemini・Copilot・Claude・Meta Muse のツール別ガイドと、図解を多数収録。各レッスン（序章を除く）に理解度チェック付き。</p>
     <div class="chapter open" onclick="toggleCh(this)">
@@ -690,7 +708,6 @@
   <!-- 未ログイン時のレッスンプレビュー -->
   <div id="lessons-preview" style="padding:96px 32px">
     <div class="conw">
-      <div class="seye">// LESSONS</div>
       <h2 class="stit" style="margin-bottom:32px">レッスン</h2>
       <div id="lesson-layout">
       <div id="lesson-sidenav"></div>
@@ -742,7 +759,7 @@
       <button class="tab" data-tab="lesson35" onclick="switchTab('lesson35')">L35</button>
       <button class="tab" data-tab="lesson36" onclick="switchTab('lesson36')">L36</button>
       <button class="tab tab-work" data-tab="work7" onclick="switchTab('work7')">W7</button>
-      <button class="tab" id="cert-tab-btn" data-tab="certificate" onclick="switchTab('certificate')" style="display:none">🎓</button>
+      <button class="tab" id="cert-tab-btn" data-tab="certificate" onclick="switchTab('certificate')" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></button>
     </div>
     </div><!-- /tabs-wrap -->
 
@@ -750,12 +767,12 @@
     <!-- ===== 第1章 章末ワーク ===== -->
     <div class="tcon" id="tab-work1">
       <div class="lc">
-        <div class="leye">WORK // 第1章 章末ワーク</div>
+        <div class="leye">第1章 章末ワーク</div>
         <h2 class="ltit">自社のAI利用実態マップ</h2>
         <div class="lmeta">
-          <span class="lmi">📝 所要時間：約40分</span>
-          <span class="lmi">📚 対象：L01〜L04（AIと情報漏洩の基礎知識）</span>
-          <span class="lmi">💾 自動保存</span>
+          <span class="lmi">所要時間：約40分</span>
+          <span class="lmi">対象：L01〜L04（AIと情報漏洩の基礎知識）</span>
+          <span class="lmi">自動保存</span>
         </div>
         <div class="work-intro">
           <p>この章で学んだ内容を、<strong>自社の状況にあてはめて</strong>記述してください。抽象的な一般論ではなく、実際の業務・ツール・情報を具体的に書くことが重要です。</p>
@@ -769,12 +786,12 @@
         </div>
 
         <div class="test-sec">
-          <div class="leye">TEST // 第1章 確認テスト</div>
+          <div class="leye">第1章 確認テスト</div>
           <h2 class="test-h">理解度の確認</h2>
           <div class="lmeta">
-            <span class="lmi">📝 所要時間：約15分</span>
-            <span class="lmi">📊 全5問・4肢択一</span>
-            <span class="lmi">🎯 合格ライン：4問以上</span>
+            <span class="lmi">所要時間：約15分</span>
+            <span class="lmi">全5問・4肢択一</span>
+            <span class="lmi">合格ライン：4問以上</span>
           </div>
           <p class="test-note">章全体の理解を確認します。回答すると自動で採点され、結果は受講実績レポートに記録されます。不合格の場合は該当レッスンを確認のうえ再挑戦できます。正解した設問には解説が表示されます。間違えた設問は解説の代わりに読み直す範囲を示し、1問につき3回まで回答できます（初回の回答は理解度の記録として保持されます）。</p>
           <div id="test-body-1"></div>
@@ -786,12 +803,12 @@
     <!-- ===== 第2章 章末ワーク ===== -->
     <div class="tcon" id="tab-work2">
       <div class="lc">
-        <div class="leye">WORK // 第2章 章末ワーク</div>
+        <div class="leye">第2章 章末ワーク</div>
         <h2 class="ltit">入力禁止情報リスト</h2>
         <div class="lmeta">
-          <span class="lmi">📝 所要時間：約40分</span>
-          <span class="lmi">📚 対象：L05〜L08（ツール別リスクと設定）</span>
-          <span class="lmi">💾 自動保存</span>
+          <span class="lmi">所要時間：約40分</span>
+          <span class="lmi">対象：L05〜L08（ツール別リスクと設定）</span>
+          <span class="lmi">自動保存</span>
         </div>
         <div class="work-intro">
           <p>この章で学んだ内容を、<strong>自社の状況にあてはめて</strong>記述してください。抽象的な一般論ではなく、実際の業務・ツール・情報を具体的に書くことが重要です。</p>
@@ -805,12 +822,12 @@
         </div>
 
         <div class="test-sec">
-          <div class="leye">TEST // 第2章 確認テスト</div>
+          <div class="leye">第2章 確認テスト</div>
           <h2 class="test-h">理解度の確認</h2>
           <div class="lmeta">
-            <span class="lmi">📝 所要時間：約15分</span>
-            <span class="lmi">📊 全5問・4肢択一</span>
-            <span class="lmi">🎯 合格ライン：4問以上</span>
+            <span class="lmi">所要時間：約15分</span>
+            <span class="lmi">全5問・4肢択一</span>
+            <span class="lmi">合格ライン：4問以上</span>
           </div>
           <p class="test-note">章全体の理解を確認します。回答すると自動で採点され、結果は受講実績レポートに記録されます。不合格の場合は該当レッスンを確認のうえ再挑戦できます。正解した設問には解説が表示されます。間違えた設問は解説の代わりに読み直す範囲を示し、1問につき3回まで回答できます（初回の回答は理解度の記録として保持されます）。</p>
           <div id="test-body-2"></div>
@@ -822,12 +839,12 @@
     <!-- ===== 第3章 章末ワーク ===== -->
     <div class="tcon" id="tab-work3">
       <div class="lc">
-        <div class="leye">WORK // 第3章 章末ワーク</div>
+        <div class="leye">第3章 章末ワーク</div>
         <h2 class="ltit">リスク評価シート</h2>
         <div class="lmeta">
-          <span class="lmi">📝 所要時間：約40分</span>
-          <span class="lmi">📚 対象：L09〜L11（法律・著作権・ハルシネーション）</span>
-          <span class="lmi">💾 自動保存</span>
+          <span class="lmi">所要時間：約40分</span>
+          <span class="lmi">対象：L09〜L11（法律・著作権・ハルシネーション）</span>
+          <span class="lmi">自動保存</span>
         </div>
         <div class="work-intro">
           <p>この章で学んだ内容を、<strong>自社の状況にあてはめて</strong>記述してください。抽象的な一般論ではなく、実際の業務・ツール・情報を具体的に書くことが重要です。</p>
@@ -841,12 +858,12 @@
         </div>
 
         <div class="test-sec">
-          <div class="leye">TEST // 第3章 確認テスト</div>
+          <div class="leye">第3章 確認テスト</div>
           <h2 class="test-h">理解度の確認</h2>
           <div class="lmeta">
-            <span class="lmi">📝 所要時間：約15分</span>
-            <span class="lmi">📊 全5問・4肢択一</span>
-            <span class="lmi">🎯 合格ライン：4問以上</span>
+            <span class="lmi">所要時間：約15分</span>
+            <span class="lmi">全5問・4肢択一</span>
+            <span class="lmi">合格ライン：4問以上</span>
           </div>
           <p class="test-note">章全体の理解を確認します。回答すると自動で採点され、結果は受講実績レポートに記録されます。不合格の場合は該当レッスンを確認のうえ再挑戦できます。正解した設問には解説が表示されます。間違えた設問は解説の代わりに読み直す範囲を示し、1問につき3回まで回答できます（初回の回答は理解度の記録として保持されます）。</p>
           <div id="test-body-3"></div>
@@ -858,12 +875,12 @@
     <!-- ===== 第4章 章末ワーク ===== -->
     <div class="tcon" id="tab-work4">
       <div class="lc">
-        <div class="leye">WORK // 第4章 章末ワーク</div>
+        <div class="leye">第4章 章末ワーク</div>
         <h2 class="ltit">社内AI利用ガイドライン</h2>
         <div class="lmeta">
-          <span class="lmi">📝 所要時間：約40分</span>
-          <span class="lmi">📚 対象：L12〜L15（組織・ガイドライン整備）</span>
-          <span class="lmi">💾 自動保存</span>
+          <span class="lmi">所要時間：約40分</span>
+          <span class="lmi">対象：L12〜L15（組織・ガイドライン整備）</span>
+          <span class="lmi">自動保存</span>
         </div>
         <div class="work-intro">
           <p>この章で学んだ内容を、<strong>自社の状況にあてはめて</strong>記述してください。抽象的な一般論ではなく、実際の業務・ツール・情報を具体的に書くことが重要です。</p>
@@ -877,12 +894,12 @@
         </div>
 
         <div class="test-sec">
-          <div class="leye">TEST // 第4章 確認テスト</div>
+          <div class="leye">第4章 確認テスト</div>
           <h2 class="test-h">理解度の確認</h2>
           <div class="lmeta">
-            <span class="lmi">📝 所要時間：約15分</span>
-            <span class="lmi">📊 全5問・4肢択一</span>
-            <span class="lmi">🎯 合格ライン：4問以上</span>
+            <span class="lmi">所要時間：約15分</span>
+            <span class="lmi">全5問・4肢択一</span>
+            <span class="lmi">合格ライン：4問以上</span>
           </div>
           <p class="test-note">章全体の理解を確認します。回答すると自動で採点され、結果は受講実績レポートに記録されます。不合格の場合は該当レッスンを確認のうえ再挑戦できます。正解した設問には解説が表示されます。間違えた設問は解説の代わりに読み直す範囲を示し、1問につき3回まで回答できます（初回の回答は理解度の記録として保持されます）。</p>
           <div id="test-body-4"></div>
@@ -894,12 +911,12 @@
     <!-- ===== 第5章 章末ワーク ===== -->
     <div class="tcon" id="tab-work5">
       <div class="lc">
-        <div class="leye">WORK // 第5章 章末ワーク</div>
+        <div class="leye">第5章 章末ワーク</div>
         <h2 class="ltit">AI導入計画メモ</h2>
         <div class="lmeta">
-          <span class="lmi">📝 所要時間：約40分</span>
-          <span class="lmi">📚 対象：L16〜L22（実践：事例研究とツール別ガイド）</span>
-          <span class="lmi">💾 自動保存</span>
+          <span class="lmi">所要時間：約40分</span>
+          <span class="lmi">対象：L16〜L22（実践：事例研究とツール別ガイド）</span>
+          <span class="lmi">自動保存</span>
         </div>
         <div class="work-intro">
           <p>この章で学んだ内容を、<strong>自社の状況にあてはめて</strong>記述してください。抽象的な一般論ではなく、実際の業務・ツール・情報を具体的に書くことが重要です。</p>
@@ -913,12 +930,12 @@
         </div>
 
         <div class="test-sec">
-          <div class="leye">TEST // 第5章 確認テスト</div>
+          <div class="leye">第5章 確認テスト</div>
           <h2 class="test-h">理解度の確認</h2>
           <div class="lmeta">
-            <span class="lmi">📝 所要時間：約15分</span>
-            <span class="lmi">📊 全5問・4肢択一</span>
-            <span class="lmi">🎯 合格ライン：4問以上</span>
+            <span class="lmi">所要時間：約15分</span>
+            <span class="lmi">全5問・4肢択一</span>
+            <span class="lmi">合格ライン：4問以上</span>
           </div>
           <p class="test-note">章全体の理解を確認します。回答すると自動で採点され、結果は受講実績レポートに記録されます。不合格の場合は該当レッスンを確認のうえ再挑戦できます。正解した設問には解説が表示されます。間違えた設問は解説の代わりに読み直す範囲を示し、1問につき3回まで回答できます（初回の回答は理解度の記録として保持されます）。</p>
           <div id="test-body-5"></div>
@@ -930,12 +947,12 @@
     <!-- ===== 第6章 章末ワーク ===== -->
     <div class="tcon" id="tab-work6">
       <div class="lc">
-        <div class="leye">WORK // 第6章 章末ワーク</div>
+        <div class="leye">第6章 章末ワーク</div>
         <h2 class="ltit">インシデント対応フロー</h2>
         <div class="lmeta">
-          <span class="lmi">📝 所要時間：約40分</span>
-          <span class="lmi">📚 対象：L23〜L29（AI攻撃手口と防衛策・管理者設定）</span>
-          <span class="lmi">💾 自動保存</span>
+          <span class="lmi">所要時間：約40分</span>
+          <span class="lmi">対象：L23〜L29（AI攻撃手口と防衛策・管理者設定）</span>
+          <span class="lmi">自動保存</span>
         </div>
         <div class="work-intro">
           <p>この章で学んだ内容を、<strong>自社の状況にあてはめて</strong>記述してください。抽象的な一般論ではなく、実際の業務・ツール・情報を具体的に書くことが重要です。</p>
@@ -949,12 +966,12 @@
         </div>
 
         <div class="test-sec">
-          <div class="leye">TEST // 第6章 確認テスト</div>
+          <div class="leye">第6章 確認テスト</div>
           <h2 class="test-h">理解度の確認</h2>
           <div class="lmeta">
-            <span class="lmi">📝 所要時間：約15分</span>
-            <span class="lmi">📊 全5問・4肢択一</span>
-            <span class="lmi">🎯 合格ライン：4問以上</span>
+            <span class="lmi">所要時間：約15分</span>
+            <span class="lmi">全5問・4肢択一</span>
+            <span class="lmi">合格ライン：4問以上</span>
           </div>
           <p class="test-note">章全体の理解を確認します。回答すると自動で採点され、結果は受講実績レポートに記録されます。不合格の場合は該当レッスンを確認のうえ再挑戦できます。正解した設問には解説が表示されます。間違えた設問は解説の代わりに読み直す範囲を示し、1問につき3回まで回答できます（初回の回答は理解度の記録として保持されます）。</p>
           <div id="test-body-6"></div>
@@ -966,12 +983,12 @@
     <!-- ===== 第7章 章末ワーク ===== -->
     <div class="tcon" id="tab-work7">
       <div class="lc">
-        <div class="leye">WORK // 第7章 章末ワーク</div>
+        <div class="leye">第7章 章末ワーク</div>
         <h2 class="ltit">AI活用ロードマップ</h2>
         <div class="lmeta">
-          <span class="lmi">📝 所要時間：約40分</span>
-          <span class="lmi">📚 対象：L30〜L36（AI技術とセキュリティの深層・開発）</span>
-          <span class="lmi">💾 自動保存</span>
+          <span class="lmi">所要時間：約40分</span>
+          <span class="lmi">対象：L30〜L36（AI技術とセキュリティの深層・開発）</span>
+          <span class="lmi">自動保存</span>
         </div>
         <div class="work-intro">
           <p>この章で学んだ内容を、<strong>自社の状況にあてはめて</strong>記述してください。抽象的な一般論ではなく、実際の業務・ツール・情報を具体的に書くことが重要です。</p>
@@ -985,12 +1002,12 @@
         </div>
 
         <div class="test-sec">
-          <div class="leye">TEST // 第7章 確認テスト</div>
+          <div class="leye">第7章 確認テスト</div>
           <h2 class="test-h">理解度の確認</h2>
           <div class="lmeta">
-            <span class="lmi">📝 所要時間：約15分</span>
-            <span class="lmi">📊 全5問・4肢択一</span>
-            <span class="lmi">🎯 合格ライン：4問以上</span>
+            <span class="lmi">所要時間：約15分</span>
+            <span class="lmi">全5問・4肢択一</span>
+            <span class="lmi">合格ライン：4問以上</span>
           </div>
           <p class="test-note">章全体の理解を確認します。回答すると自動で採点され、結果は受講実績レポートに記録されます。不合格の場合は該当レッスンを確認のうえ再挑戦できます。正解した設問には解説が表示されます。間違えた設問は解説の代わりに読み直す範囲を示し、1問につき3回まで回答できます（初回の回答は理解度の記録として保持されます）。</p>
           <div id="test-body-7"></div>
@@ -1002,16 +1019,16 @@
     <!-- ===== 序章 ===== -->
     <div class="tcon active" id="tab-intro">
       <div class="lc">
-        <div class="leye">INTRO // 序章</div>
+        <div class="leye">序章</div>
         <h2 class="ltit">3社に1社以上が、<br>ルールのないままAIを使っている現実</h2>
         <div class="lmeta">
-          <span class="lmi">📖 読了時間：約9分</span>
-          <span class="lmi">🎯 難易度：入門</span>
+          <span class="lmi">読了時間：約9分</span>
+          <span class="lmi">難易度：入門</span>
           <span class="lmi">🆓 無料公開</span>
         </div>
         <div class="podcast-box">
-          <div class="podcast-label">// PODCAST</div>
-          <div class="podcast-title">🎙 序章：音声で聴く「AI Security Lab」</div>
+          <div class="podcast-label">音声で聴く</div>
+          <div class="podcast-title">序章：音声で聴く「AI Security Lab」</div>
           <div class="podcast-desc">このレッスンの内容を対話形式の音声で聴けます。通勤・移動中などにご活用ください。</div>
           <!-- 2026-08-21：Google Drive の埋め込みから自前プレーヤーへ変更。
                Drive は別ドメインのiframeなので再生ボタンの大きさ・色・余白を制御できず、
@@ -1028,7 +1045,7 @@
             </div>
             <div class="pod-bottom">
               <div class="pod-vol-wrap">
-                <button class="pod-mute-btn" id="pod-mute" onclick="podMute()" aria-label="ミュート切替">🔊</button>
+                <button class="pod-mute-btn" id="pod-mute" onclick="podMute()" aria-label="ミュート切替"><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg></button>
                 <input type="range" class="pod-vol" id="pod-vol" min="0" max="1" step="0.05" value="1"
                        oninput="podVol(this.value)" aria-label="音量">
               </div>
@@ -1048,12 +1065,12 @@
         </div>
 
         <div class="lb">
-<p>2022年11月、OpenAIがChatGPTを公開してからわずか2年あまりで、生成AIは日本のビジネス現場に急速に浸透しました。メールの下書き、議事録の要約、企画書のアイデア出し——かつては人間が1〜2時間かけて行っていた作業が、数十秒で完了するようになりました。</p>
+<p>2022年11月、OpenAIがChatGPTを公開してからわずか2年あまりで、生成AIは日本のビジネス現場に急速に浸透しました。メールの下書き、議事録の要約、企画書のアイデア出し。かつては人間が1〜2時間かけて行っていた作業が、数十秒で完了するようになりました。</p>
 <p>その利便性は本物です。ある不動産会社では、物件資料の作成時間が従来の3分の1に短縮されました。介護施設では、申し送り文書の下書きをAIが作成することで、担当者の残業が月20時間減ったという報告もあります。</p>
 <p>しかし、その便利さの裏で、静かに進行しているリスクがあります。</p>
 
 <div class="co cr">
-  <div class="col">// 実態データ：ルール整備が追いついていない</div>
+  <div class="col">実態データ：ルール整備が追いついていない</div>
   東京商工リサーチの企業向けアンケート（2026年4月公表）では、生成AIの活用について<strong>「方針は決めていない」企業が37.5%</strong>。前回調査（2025年8月）の50.9%からは改善したものの、依然として3社に1社以上がルール未整備のままである。<br>
   また総務省「情報通信白書 令和7年版」によれば、生成AIを業務に活用している従業員は<strong>全体の約35%</strong>。導入した企業でも、組織全体への浸透と統制の整備には至っていない。
 </div>
@@ -1064,7 +1081,7 @@
 <p>おそらく、正確に答えられる方はほとんどいないはずです。それが問題の本質です。生成AIは「入力した内容を外部サーバーに送信して処理する」仕組みです。社員が何気なく入力した顧客名・契約金額・社内の人事情報が、毎日何十回も外部に送り出されている可能性があります。</p>
 
 <figure class="fig">
-  <div class="fig-t">// 図1 情報漏洩が起きるまでの典型的な流れ</div>
+  <div class="fig-t">図1 情報漏洩が起きるまでの典型的な流れ</div>
   <div class="flow">
     <div class="fs"><b>① 使い始める</b><span>「便利だから」。ルール不在</span></div><div class="fa"></div>
     <div class="fs a"><b>② 顧客情報を入力</b><span>業務効率化のため。無意識のリスク</span></div><div class="fa"></div>
@@ -1082,7 +1099,7 @@
 <p>メールの誤送信なら、送信済みフォルダに記録が残ります。USBメモリの持ち出しなら、資産管理の仕組みで分かることがあります。ところが生成AIへの入力は、本人が黙っていれば誰も知りません。</p>
 
 <figure class="fig">
-  <div class="fig-t">// 図2 発覚の経路は、実質この3つしかない</div>
+  <div class="fig-t">図2 発覚の経路は、実質この3つしかない</div>
   <div class="cmp">
     <div class="cc ok"><div class="cc-h">本人が申告する</div><ul>
       <li>最も早い</li>
@@ -1116,14 +1133,14 @@
 </div>
 
 <div class="co ca">
-  <div class="col">// 共通点</div>
+  <div class="col">共通点</div>
   これらの事例に共通するのは、<strong>「悪意がなかった」</strong>という点です。業務を効率化しようとした善意の行動が、情報漏洩リスクを生みました。「知らなかった」では済まないのが情報管理の世界です。
 </div>
 
 <p>この「悪意がない」という点は、対策の設計にも関わります。従来の情報漏洩対策は<strong>不正な持ち出しを止める</strong>設計でした。ファイアウォール、ウイルス対策、USBメモリの使用禁止。しかし生成AIへの入力は、本人が業務のために、正規の手順で、良かれと思って行います。<strong>止める対象として想定されていないのです。</strong></p>
 
 <figure class="fig">
-  <div class="fig-t">// 図3 従来の対策が想定していたもの、生成AIへの入力</div>
+  <div class="fig-t">図3 従来の対策が想定していたもの、生成AIへの入力</div>
   <div class="cmp">
     <div class="cc inf"><div class="cc-h">従来の情報漏洩対策</div><ul>
       <li>不正な持ち出しを止める設計</li>
@@ -1141,10 +1158,10 @@
 
 <h2>このコースで身につくこと</h2>
 <ul class="slist">
-  <li><span class="snum">1</span><span><strong>判断基準が明確になる</strong>——「これは入力していいか？」を毎回上司に確認しなくても自分で判断できるようになります。</span></li>
-  <li><span class="snum">2</span><span><strong>今すぐ設定すべきことがわかる</strong>——ChatGPT・Claude・Gemini・Copilotそれぞれの設定方法と、最低限すべき対応がわかります。</span></li>
-  <li><span class="snum">3</span><span><strong>社内ルールを作れるようになる</strong>——ゼロからガイドラインを作るためのテンプレートと実践手順を提供します。</span></li>
-  <li><span class="snum">4</span><span><strong>万が一の初動を知る</strong>——インシデントが発生したとき、最初の1時間に何をすべきかを理解します。</span></li>
+  <li><span class="snum">1</span><span><strong>判断基準が明確になる</strong>。「これは入力していいか？」を毎回上司に確認しなくても自分で判断できるようになります。</span></li>
+  <li><span class="snum">2</span><span><strong>今すぐ設定すべきことがわかる</strong>。ChatGPT・Claude・Gemini・Copilotそれぞれの設定方法と、最低限すべき対応がわかります。</span></li>
+  <li><span class="snum">3</span><span><strong>社内ルールを作れるようになる</strong>。ゼロからガイドラインを作るためのテンプレートと実践手順を提供します。</span></li>
+  <li><span class="snum">4</span><span><strong>万が一の初動を知る</strong>。インシデントが発生したとき、最初の1時間に何をすべきかを理解します。</span></li>
 </ul>
 
 <h2>このコースの進め方</h2>
@@ -1152,7 +1169,7 @@
 <p>順番に読み進める設計になっていますが、置かれている状況によって急ぐべき場所が違います。目安を示します。</p>
 
 <div class="dbox">
-  <div class="dbtit">// 立場別：先に読むとよいところ</div>
+  <div class="dbtit">立場別：先に読むとよいところ</div>
   <div class="dr"><span class="drl">これから社内ルールを作る</span><span class="drv" style="color:var(--text3)">L03（実態把握）→ L12（ガイドラインの雛形）→ L14（体制づくり）</span></div>
   <div class="dr"><span class="drl">すでに使っていて、設定が不安</span><span class="drv" style="color:var(--text3)">L02（設定手順）→ L05（プランの違い）→ L17（ツール比較）</span></div>
   <div class="dr"><span class="drl">法令面の整理を知りたい</span><span class="drv" style="color:var(--text3)">L07（判断基準）→ L09（個人情報保護法）→ L10（著作権）</span></div>
@@ -1161,15 +1178,15 @@
 
 <p>各レッスンの終わりには理解度チェックがあります。読み飛ばしても進めますが、<strong>答えられなかった問いがあったら、その箇所を読み直してください。</strong>「分かったつもり」で終わると、現場で判断するときに迷います。</p>
 
-<div class="co cb"><div class="col">// 記録が残ります</div>受講の開始・完了の日時はサーバー側で記録され、受講者側では変更できません。学習時間や設問の回答・正誤も含めて、受講実績として出力できます。取引先から教育の実施状況を問われたときに、口頭ではなく記録で示せる状態になります。</div>
+<div class="co cb"><div class="col">記録が残ります</div>受講の開始・完了の日時はサーバー側で記録され、受講者側では変更できません。学習時間や設問の回答・正誤も含めて、受講実績として出力できます。取引先から教育の実施状況を問われたときに、口頭ではなく記録で示せる状態になります。</div>
 
 <div class="co cg">
-  <div class="col">// 対象者</div>
+  <div class="col">対象者</div>
   AI導入を検討している経営者・管理職 / すでにAIを使っている現場社員 / 社内のAIルール整備担当者 / 不動産・介護・飲食・士業に携わる方。特別なIT知識は一切不要です。
 </div>
 
 <div class="ref">
-  <div class="ref-tit">// 参考文献・出典</div>
+  <div class="ref-tit">参考文献・出典</div>
   <ul class="ref-list">
     <li>総務省・経済産業省「AI事業者ガイドライン（第1.2版）」2026年3月31日公表 <a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/index.html" target="_blank" rel="noopener">→ 経済産業省</a></li>
     <li>個人情報保護委員会「生成AIサービスの利用に関する注意喚起等について」2023年6月2日 <a href="https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/" target="_blank" rel="noopener">→ 個人情報保護委員会</a></li>
@@ -1191,20 +1208,20 @@
     <!-- ===== L01 ===== -->
     <div class="tcon" id="tab-lesson1">
       <div class="lc">
-        <div class="leye">CHAPTER 01 // LESSON 01</div>
+        <div class="leye">第1章　レッスン01</div>
         <h2 class="ltit">ChatGPTに入力した情報は<br>どこへ行くのか</h2>
         <div class="lmeta">
-          <span class="lmi">📖 読了時間：約13分</span>
-          <span class="lmi">🎯 難易度：入門</span>
+          <span class="lmi">読了時間：約13分</span>
+          <span class="lmi">難易度：入門</span>
           <span class="lmi">🆓 無料公開</span>
         </div>
         <div class="lb">
-<p>「ChatGPTに入力した内容はOpenAIのサーバーに送られる」——これを知っている方は多いでしょう。しかし問題は<strong>「その先、何が起きるか」を正確に理解している人がほとんどいない</strong>ことです。</p>
+<p>「ChatGPTに入力した内容はOpenAIのサーバーに送られる」。これを知っている方は多いでしょう。しかし問題は<strong>「その先、何が起きるか」を正確に理解している人がほとんどいない</strong>ことです。</p>
 <p>「サーバーに送られる」という事実だけでは、リスクを適切に判断できません。このレッスンでは、情報の流れを具体的に追いながら、どこにリスクがあるかを整理します。</p>
 
 <h2>情報が「旅する」経路を理解する</h2>
 <figure class="fig">
-  <div class="fig-t">// 図1 あなたが送信ボタンを押した後に起きること</div>
+  <div class="fig-t">図1 あなたが送信ボタンを押した後に起きること</div>
   <div class="flow">
     <div class="fs g"><b>① 暗号化して送信</b><span>HTTPS通信。通信経路上の盗聴リスクは低い</span></div><div class="fa"></div>
     <div class="fs a"><b>② OpenAIのサーバーに到達</b><span>ここで「外部」に出た状態。日本国内に保存できるのは Enterprise・Edu だけ</span></div><div class="fa"></div>
@@ -1216,7 +1233,7 @@
 </figure>
 
 <div class="co cr">
-  <div class="col">// 重要：外国への個人データ送信</div>
+  <div class="col">重要：外国への個人データ送信</div>
   ChatGPTのデータは、日本国内保存を選べる Enterprise・Edu を除き、国外のサーバーで扱われます。個人情報保護法第28条は<strong>「外国にある第三者への提供の制限」</strong>を定めており、個人データを米国の事業者に送信する際には特別な対応が必要になる場合があります。無料プランで何気なく使っている場合、この規制を無意識に違反している可能性があります。
 </div>
 
@@ -1225,7 +1242,7 @@
 <p>「入力した文章が送られる」と聞くと、キーボードで打った文字だけを思い浮かべます。実際には、それ以外のものも一緒に渡っています。</p>
 
 <div class="dbox">
-  <div class="dbtit">// 一緒に送られるもの</div>
+  <div class="dbtit">一緒に送られるもの</div>
   <div class="dr"><span class="drl">添付したファイルの中身すべて</span><span class="drv vr">本文だけでなく、別紙・付録・隠し列・非表示シートも含む</span></div>
   <div class="dr"><span class="drl">ファイルに埋め込まれた情報</span><span class="drv vr">作成者名、編集履歴、変更履歴のコメント。PDFに変換しても残ることがある</span></div>
   <div class="dr"><span class="drl">画像に写り込んだもの</span><span class="drv vr">背景の書類、ホワイトボード、名札、画面に映った別のウィンドウ</span></div>
@@ -1235,11 +1252,11 @@
 
 <p>とくにファイルの添付は、<strong>「1ファイル送っただけ」という感覚と、実際に出た情報量が大きく食い違います。</strong>50ページの資料を渡せば、50ページ全部が渡ります。読んでいない付録も一緒です。</p>
 
-<div class="co ca"><div class="col">// 渡す前に、最後までスクロールする</div>大げさに聞こえますが、これだけで防げる事故がかなりあります。別紙に顧客名簿が付いていた、最終ページに原価表が残っていた——いずれも実際に起こります。30秒の確認で済みます。</div>
+<div class="co ca"><div class="col">渡す前に、最後までスクロールする</div>大げさに聞こえますが、これだけで防げる事故がかなりあります。別紙に顧客名簿が付いていた、最終ページに原価表が残っていた。いずれも実際に起こります。30秒の確認で済みます。</div>
 
 <h2>プランによってリスクは大きく変わる</h2>
 <figure class="fig">
-  <div class="fig-t">// 図2 ChatGPT：プラン別データ取り扱い（2026年11月時点）</div>
+  <div class="fig-t">図2 ChatGPT：プラン別データ取り扱い（2026年11月時点）</div>
   <div class="cmp">
     <div class="cc mid"><div class="cc-h">個人向け：Free・Go・Plus・Pro</div><ul>
       <li>学習：4プランとも既定でON</li>
@@ -1259,14 +1276,14 @@
   <figcaption>OpenAI の Data controls FAQ と Enterprise privacy に基づきます。有料でも個人向けなら学習は既定でONです。分かれ目は金額ではなく、個人向けか法人向けかです。</figcaption>
 </figure>
 
-<div class="co cb"><div class="col">// 金額ではなく、プランの種別で分かれる</div>プラン構成と価格は頻繁に変わります。実際、法人向けの「Team」は「Business」へ名称が変更されました。<strong>最新の金額とプラン構成は、必ずOpenAI公式の料金ページで確認してください。</strong><br><br>このレッスンで押さえてほしいのは金額ではなく、<strong>「個人向けか法人向けかで、学習利用とデータ保護の取り決めが根本的に異なる」</strong>という構造です。名称や価格が変わっても、この構造は変わりません。</div>
+<div class="co cb"><div class="col">金額ではなく、プランの種別で分かれる</div>プラン構成と価格は頻繁に変わります。実際、法人向けの「Team」は「Business」へ名称が変更されました。<strong>最新の金額とプラン構成は、必ずOpenAI公式の料金ページで確認してください。</strong><br><br>このレッスンで押さえてほしいのは金額ではなく、<strong>「個人向けか法人向けかで、学習利用とデータ保護の取り決めが根本的に異なる」</strong>という構造です。名称や価格が変わっても、この構造は変わりません。</div>
 
 <h2>「学習に使われない」≠「安全」</h2>
 <p>ここが最も誤解される部分です。<strong>学習をオフにしても、情報はサーバーに送信・保存されています。</strong>以下のリスクは設定に関係なく残ります。</p>
 <ul class="slist">
-  <li><span class="snum">①</span><span><strong>OpenAI社員によるアクセス</strong>——安全性確認・品質管理のため、従業員が会話内容を確認することがOpenAI利用規約に明記されています。</span></li>
-  <li><span class="snum">②</span><span><strong>法的開示要請</strong>——司法機関から要請があれば、会話データが開示される可能性があります。米国法の適用を受けるOpenAIには、米国の裁判所命令が優先されます。</span></li>
-  <li><span class="snum">③</span><span><strong>サービス障害による流出</strong>——2023年3月20日、ChatGPTで実際に一部のChatGPT Plus会員（全体の約1.2%）の氏名・メールアドレス・支払い住所・クレジットカード番号下4桁が他ユーザーに表示されるバグが発生し、サービスが一時停止しました（OpenAI公式発表）。</span></li>
+  <li><span class="snum">①</span><span><strong>OpenAI社員によるアクセス</strong>。安全性確認・品質管理のため、従業員が会話内容を確認することがOpenAI利用規約に明記されています。</span></li>
+  <li><span class="snum">②</span><span><strong>法的開示要請</strong>。司法機関から要請があれば、会話データが開示される可能性があります。米国法の適用を受けるOpenAIには、米国の裁判所命令が優先されます。</span></li>
+  <li><span class="snum">③</span><span><strong>サービス障害による流出</strong>。2023年3月20日、ChatGPTで実際に一部のChatGPT Plus会員（全体の約1.2%）の氏名・メールアドレス・支払い住所・クレジットカード番号下4桁が他ユーザーに表示されるバグが発生し、サービスが一時停止しました（OpenAI公式発表）。</span></li>
 </ul>
 
 <p>③について補足します。この障害で重要なのは規模ではなく、<strong>利用者側に落ち度がなくても起きた</strong>という点です。設定をオフにしていても、入力を慎重にしていても、預けた先の不具合までは制御できません。</p>
@@ -1275,32 +1292,32 @@
 
 <h2>入力してよいもの・いけないものを判断する</h2>
 <div class="dbox">
-  <div class="dbtit">// Before / After：不動産業の入力例</div>
-  <div class="dr"><span class="drl" style="color:var(--red);font-weight:700">❌ Before（危険）</span><span class="drv" style="color:var(--text3);font-size:12px">「田中様（42歳・年収700万・○○市在住）へのマンション提案書を作って」</span></div>
-  <div class="dr"><span class="drl" style="color:var(--green);font-weight:700">✅ After（安全）</span><span class="drv" style="color:var(--text3);font-size:12px">「40代・年収700万円台のサラリーマン向けマンション提案書のフォーマットを作って」</span></div>
+  <div class="dbtit">入力の例（不動産業）</div>
+  <div class="dr"><span class="drl" style="color:var(--red);font-weight:700">危険な入力</span><span class="drv" style="color:var(--text3);font-size:12px">「田中様（42歳・年収700万・○○市在住）へのマンション提案書を作って」</span></div>
+  <div class="dr"><span class="drl" style="color:var(--green);font-weight:700">安全な入力</span><span class="drv" style="color:var(--text3);font-size:12px">「40代・年収700万円台のサラリーマン向けマンション提案書のフォーマットを作って」</span></div>
 </div>
 <div class="dbox">
-  <div class="dbtit">// Before / After：介護業の入力例</div>
-  <div class="dr"><span class="drl" style="color:var(--red);font-weight:700">❌ Before（危険）</span><span class="drv" style="color:var(--text3);font-size:12px">「鈴木さん（82歳・認知症・骨折後リハビリ中）の申し送り文を書いて」</span></div>
-  <div class="dr"><span class="drl" style="color:var(--green);font-weight:700">✅ After（安全）</span><span class="drv" style="color:var(--text3);font-size:12px">「80代・認知機能低下・骨折後リハビリ中の利用者の申し送り文のフォーマットを作って」</span></div>
+  <div class="dbtit">入力の例（介護業）</div>
+  <div class="dr"><span class="drl" style="color:var(--red);font-weight:700">危険な入力</span><span class="drv" style="color:var(--text3);font-size:12px">「鈴木さん（82歳・認知症・骨折後リハビリ中）の申し送り文を書いて」</span></div>
+  <div class="dr"><span class="drl" style="color:var(--green);font-weight:700">安全な入力</span><span class="drv" style="color:var(--text3);font-size:12px">「80代・認知機能低下・骨折後リハビリ中の利用者の申し送り文のフォーマットを作って」</span></div>
 </div>
 <div class="dbox">
-  <div class="dbtit">// Before / After：飲食業の入力例</div>
-  <div class="dr"><span class="drl" style="color:var(--red);font-weight:700">❌ Before（危険）</span><span class="drv" style="color:var(--text3);font-size:12px">「常連の佐藤様（小麦アレルギー・毎週金曜来店）へのお礼メールを書いて」</span></div>
-  <div class="dr"><span class="drl" style="color:var(--green);font-weight:700">✅ After（安全）</span><span class="drv" style="color:var(--text3);font-size:12px">「食物アレルギーのある常連客向けのお礼メールのテンプレートを作って」</span></div>
+  <div class="dbtit">入力の例（飲食業）</div>
+  <div class="dr"><span class="drl" style="color:var(--red);font-weight:700">危険な入力</span><span class="drv" style="color:var(--text3);font-size:12px">「常連の佐藤様（小麦アレルギー・毎週金曜来店）へのお礼メールを書いて」</span></div>
+  <div class="dr"><span class="drl" style="color:var(--green);font-weight:700">安全な入力</span><span class="drv" style="color:var(--text3);font-size:12px">「食物アレルギーのある常連客向けのお礼メールのテンプレートを作って」</span></div>
 </div>
 
 <p>3つの例に共通するのは、<strong>置き換えても回答の質が落ちていない</strong>ことです。AIに求めているのは文面の型であって、相手が誰かという情報ではありません。固有名詞は、できあがった文章に後から差し込めば足ります。</p>
 
 <div class="co cr">
-  <div class="col">// 判断の原則</div>
-  「この情報が外部に漏れたとき、会社・顧客・取引先に不利益が生じるか？」——YESなら入力しない。<strong>迷ったら入力しない</strong>が絶対原則です。
+  <div class="col">判断の原則</div>
+  「この情報が外部に漏れたとき、会社・顧客・取引先に不利益が生じるか？」の答えが YES なら入力しない。<strong>迷ったら入力しない</strong>が絶対原則です。
 </div>
 
 <h2>一度入力した情報は、消せるのか</h2>
 <p>「うっかり入力してしまっても、あとで消せばいい」と考える人は多い。しかし「消す」という言葉には、実は<strong>3つの異なる段階</strong>がある。この違いを理解しないまま安心してしまうのが、最も危ういパターンだ。</p>
 <figure class="fig">
-  <div class="fig-t">// 図3 「削除」の3つの段階</div>
+  <div class="fig-t">図3 「削除」の3つの段階</div>
   <div class="flow">
     <div class="fs g"><b>① 自分の画面から消える</b><span>すぐ可能</span></div><div class="fa"></div>
     <div class="fs a"><b>② 事業者のサーバーから消える</b><span>規約上の期間後</span></div><div class="fa"></div>
@@ -1312,7 +1329,7 @@
 <p>問題は③だ。入力した内容がすでに学習に使われてモデルに反映されていた場合、<strong>そこから特定の情報だけを取り除くことは、現在の技術では現実的でない</strong>。モデルは文章をそのまま保管しているわけではなく、膨大なパラメータの中に溶かし込んで持っているためだ。「1件の顧客名だけ抜いてください」という操作に相当するものが存在しない。</p>
 <p>さらに見落としがちなのが、<strong>AIサービス以外に残るコピー</strong>である。AIに貼り付けた文章は、たいてい元のファイルや別のメール、スクリーンショット、あるいは出力を貼り付けた社内資料にも残っている。「AI側で消したから完了」と考えると、社内に散らばったコピーが放置される。</p>
 <div class="co cr">
-  <div class="col">⚠️ 結論</div>
+  <div class="col">結論</div>
   削除機能は<strong>被害を小さくする手段であって、なかったことにする手段ではない</strong>。だからこのレッスンの結論は「消し方を覚える」ではなく「入力しない基準を持つ」になる。入力前の判断が、事後のどんな操作よりも確実に効く。
 </div>
 
@@ -1332,18 +1349,18 @@
 </div>
 <div class="ccase">
   <div class="cchd"><span class="ctg">誤解④</span><span class="cco">「AIに直接入力していないから関係ない」</span></div>
-  <p class="cdesc">自分でプロンプトを打っていなくても、<strong>外部のサーバーに業務データを送っている経路は複数ある</strong>。議事録ツール、翻訳ツール、AI-OCR、ブラウザ拡張、業務システムに組み込まれたAI機能——いずれも入力している自覚が生まれにくい。<br><br>社内ルールを「生成AIの利用について」と書くと、こうしたツールが対象から漏れる。<strong>「外部のクラウドサービスに業務データを送る場合」</strong>と書くと自動的に含まれる。</p>
+  <p class="cdesc">自分でプロンプトを打っていなくても、<strong>外部のサーバーに業務データを送っている経路は複数ある</strong>。議事録ツール、翻訳ツール、AI-OCR、ブラウザ拡張、業務システムに組み込まれたAI機能。いずれも入力している自覚が生まれにくい。<br><br>社内ルールを「生成AIの利用について」と書くと、こうしたツールが対象から漏れる。<strong>「外部のクラウドサービスに業務データを送る場合」</strong>と書くと自動的に含まれる。</p>
 </div>
 
 <h2>今日から実践する3つのこと</h2>
 <ul class="slist">
-  <li><span class="snum">1</span><span><strong>ChatGPTの設定を今すぐ確認する</strong>——Settings → Data Controls → 「Improve the model for everyone」をオフに。（5分で完了）</span></li>
-  <li><span class="snum">2</span><span><strong>実名・住所・金額を入力前に仮名に置き換える習慣をつける</strong>——「田中様」→「A様」、「○○円」→「●●円」。入力前の15秒の確認が情報漏洩を防ぎます。</span></li>
-  <li><span class="snum">3</span><span><strong>このレッスンをチームに共有する</strong>——一人が知っていても組織は守れません。まずこのページのURLを同僚に送ってください。</span></li>
+  <li><span class="snum">1</span><span><strong>ChatGPTの設定を今すぐ確認する</strong>。Settings → Data Controls → 「Improve the model for everyone」をオフに。（5分で完了）</span></li>
+  <li><span class="snum">2</span><span><strong>実名・住所・金額を入力前に仮名に置き換える習慣をつける</strong>。「田中様」→「A様」、「○○円」→「●●円」。入力前の15秒の確認が情報漏洩を防ぎます。</span></li>
+  <li><span class="snum">3</span><span><strong>このレッスンをチームに共有する</strong>。一人が知っていても組織は守れません。まずこのページのURLを同僚に送ってください。</span></li>
 </ul>
 
 <div class="ref">
-  <div class="ref-tit">// 参考文献・出典</div>
+  <div class="ref-tit">参考文献・出典</div>
   <ul class="ref-list">
     <li>OpenAI「March 20 ChatGPT outage: Here's what happened」2023年3月24日 <a href="https://openai.com/index/march-20-chatgpt-outage/" target="_blank" rel="noopener">→ OpenAI公式</a></li>
     <li>個人情報の保護に関する法律 第27条（第三者提供の制限）・第28条（外国にある第三者への提供の制限）</li>
@@ -1355,7 +1372,7 @@
 </div>
           <div class="hr"></div>
           <div class="quiz">
-            <div class="qlbl">// 理解度チェック</div>
+            <div class="qlbl">理解度チェック</div>
             <div class="qq">ChatGPT無料プランで「学習オフ」設定をした場合、正しい説明はどれですか？</div>
             <div class="qopts">
               <button class="qopt" onclick="doQ(this,0,'q1')">入力した情報が外部のサーバーへ送信されること自体がまったく起こらなくなる</button>
@@ -1617,14 +1634,14 @@
     <div class="tcon" id="tab-exam">
       <div class="lc">
         <div style="padding:40px 0 24px">
-          <div class="leye">// CERTIFICATION EXAM</div>
+          <div class="leye">検定</div>
           <h2 class="ltit">生成AI情報漏洩対策検定</h2>
           <p style="font-size:13px;color:var(--text3);margin-top:6px">AI Security Lab が実施する民間の検定です（公的資格・国家資格ではありません）。</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 32px">
-            <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">📋 60問</span>
-            <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">⏱ 制限時間60分</span>
-            <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">🎯 80%以上（48問）で合格</span>
-            <span id="exam-plan-badge" style="background:var(--purple-l);border:1px solid var(--purple);border-radius:6px;padding:6px 14px;font-size:13px;color:var(--purple)">🔒 個人プラン・法人プランで受験できます</span>
+            <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">60問</span>
+            <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">制限時間60分</span>
+            <span style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">80%以上（48問）で合格</span>
+            <span id="exam-plan-badge" style="background:var(--purple-l);border:1px solid var(--purple);border-radius:6px;padding:6px 14px;font-size:13px;color:var(--purple)">個人プラン・法人プランで受験できます</span>
           </div>
           <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:32px">
             <h3 style="font-size:15px;font-weight:700;margin-bottom:12px">受験前に確認してください</h3>
@@ -1638,7 +1655,7 @@
           </div>
           <div id="examIntro" style="text-align:center">
             <button onclick="startExam()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:18px 56px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;box-shadow:0 4px 20px rgba(124,58,237,.3)">
-              🏆 試験を開始する
+              試験を開始する
             </button>
             <p style="font-size:12px;color:var(--text4);margin-top:12px">開始確認ダイアログが表示されます</p>
           </div>
@@ -1649,7 +1666,7 @@
 
     <div class="tcon" id="tab-certificate">
       <div class="cert-wrap">
-        <div class="cert-icon">🎓</div>
+        <div class="cert-icon"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></div>
         <h2 class="cert-title">修了証を取得する</h2>
         <p class="cert-desc">下の「修了の条件」をすべて満たすと、修了証を申請できます。<br>申請後、ご登録のメールアドレス宛に修了証PDFが自動送信されます。</p>
         <div class="cert-progress-box">
@@ -1661,7 +1678,7 @@
           <div class="cert-form-title">修了証 発行申請フォーム</div>
           <div class="cert-form-desc">以下を入力して申請してください。修了の条件をすべて満たすと送信できます。</div>
           <div id="cert-checklist" style="margin:14px 0;font-size:13.5px;line-height:2"></div>
-          <div id="cert-locked-notice" class="cert-locked-notice">⚠️ 修了の条件を満たしてから申請してください。</div>
+          <div id="cert-locked-notice" class="cert-locked-notice">修了の条件を満たしてから申請してください。</div>
           <div class="form-field"><label for="cert-company">会社名<span style="font-size:11px;color:var(--text3);margin-left:6px">（任意）</span></label><input type="text" id="cert-company" autocomplete="organization" placeholder="株式会社〇〇（個人の方は空欄でOK）"></div>
           <div class="form-field"><label for="cert-name">修了証に記載する氏名<span style="color:var(--red)">*</span></label><input type="text" id="cert-name" autocomplete="name" placeholder="山田 太郎"></div>
           <div class="form-field"><label for="cert-email">送付先メールアドレス</label><input type="email" id="cert-email" autocomplete="email" readonly style="background:var(--bg2);color:var(--text3);cursor:not-allowed" placeholder="ログイン中のアカウント"></div>
@@ -1679,12 +1696,12 @@
     <div class="tcon" id="tab-records">
       <div class="lc">
         <div style="padding:40px 0 24px">
-          <div class="leye">// RECORDS</div>
+          <div class="leye">受講の記録</div>
           <h2 class="ltit">受講記録</h2>
 
     <!-- 受講実績レポート -->
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-top:28px">
-      <div style="font-size:15px;font-weight:700;margin-bottom:6px">📄 受講実績レポート</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:6px">受講実績レポート</div>
       <div style="font-size:13px;color:var(--text3);line-height:1.8;margin-bottom:16px">
         受講日時・学習時間・理解度チェックの回答と正誤・修了状況をまとめた記録を出力します。<br>
         社内の研修記録や報告書としてご利用いただけます。
@@ -1710,7 +1727,7 @@
     </div>
 
     <div class="rec-faq">
-      <div class="leye">FAQ // 受講記録について</div>
+      <div class="leye">受講記録について</div>
       <h3 class="rec-faq-h">記録の出力とご提出について</h3>
 
       <details class="faq">
@@ -1770,7 +1787,7 @@
 <!-- ===== 管理者：受講ログエクスポート ===== -->
 <div id="admin-dashboard" style="display:none;margin-top:48px;padding-top:32px;border-top:1px solid rgba(127,127,127,.18)">
   <div style="max-width:900px;margin:0 auto">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.18em;margin-bottom:14px">// ADMIN</div>
+    <div style="font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.04em;margin-bottom:12px">運営の画面</div>
     <h2 style="font-size:24px;font-weight:700;margin-bottom:10px">運営の画面</h2>
     <div class="adm-jump">
       <button type="button" data-adm-jump="adm-corp">法人申込</button>
@@ -1793,7 +1810,7 @@
     <h2 id="adm-pay" style="font-size:20px;font-weight:700;margin:28px 0 8px">個人の決済</h2>
     <p style="font-size:14px;color:var(--text3);margin-bottom:12px">Stripe の決済（個人プラン）の新しい順の100件です。返金は Stripe の画面で行ってください（返金するとプランは自動で外れます）。</p>
     <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px 22px">
-      <button type="button" data-adm="pay-load" style="background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer">🔄 決済の一覧を読み込む</button>
+      <button type="button" data-adm="pay-load" style="background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer">決済の一覧を読み込む</button>
       <div id="adm-pay-list" style="margin-top:12px;font-size:13px;color:var(--text3)"></div>
     </div>
     <h2 id="adm-logs" style="font-size:20px;font-weight:700;margin:28px 0 8px">受講ログ管理</h2>
@@ -1804,13 +1821,13 @@
         email（メールアドレス）/ user_id（受講者ID）/ lesson_id（レッスンID）/ completed_at（完了日時・UTC）/ completed_at_jst（日本時間）/ plan（受講プラン）
       </div>
       <button id="admin-export-btn" onclick="adminExportLogs()" style="background:var(--green-s);color:#fff;border:none;border-radius:8px;padding:12px 24px;font-size:14px;font-weight:600;cursor:pointer">
-        📥 受講ログCSVをダウンロード
+        受講ログCSVをダウンロード
       </button>
       <div id="admin-export-result" style="margin-top:12px;font-size:14px;color:var(--green)"></div>
     </div>
     <!-- 管理者の二段階認証（2026-11-22）。登録すると、管理者の操作は認証アプリのコードを入れたログインのときだけ通る -->
     <div id="admin-mfa" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:16px">
-      <div style="font-weight:700;margin-bottom:8px">🔐 管理者の二段階認証（認証アプリ）</div>
+      <div style="font-weight:700;margin-bottom:8px">管理者の二段階認証（認証アプリ）</div>
       <div id="admin-mfa-status" style="font-size:14px;color:var(--text2);line-height:1.8">確認中…</div>
       <div id="admin-mfa-enroll" style="display:none;margin-top:14px">
         <p style="font-size:13.5px;color:var(--text2);line-height:1.8;margin:0 0 10px">Google Authenticator・Microsoft Authenticator・1Password などで下の QR コードを読み取り、表示された6桁のコードを入れてください。</p>
@@ -1829,7 +1846,7 @@
     </p>
     <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px 22px">
       <button id="corp-reload-btn" onclick="loadCorpApplications()" style="background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:14px">
-        🔄 申込一覧を読み込む
+        申込一覧を読み込む
       </button>
       <span class="adm-filter">
         <select id="corp-filter" aria-label="状態で絞り込む"><option value="">すべての状態</option><option value="received">受付</option><option value="invoiced">請求済み</option><option value="paid">入金済み</option><option value="provisioned">アカウント発行済み</option><option value="cancelled">キャンセル</option></select>
@@ -1855,7 +1872,7 @@
 <section class="sec" id="pricing" data-auth-hide="true">
   <div class="conw">
     <!-- 料金を先に見せる（2026-11-23。以前は学習の進め方・助成金の説明のあとで、料金までが長かった） -->
-    <div class="seye" id="plans">// PRICING</div>
+    <div id="plans"></div>
     <h2 class="stit">シンプルな料金体系</h2>
     <p class="sdesc">買い切り・永久アクセス。どちらのプランも全36レッスンと検定まで受講でき、修了後に修了証PDFを発行できます。</p>
     <div class="pgcards pg2">
@@ -1895,7 +1912,7 @@
 
     <!-- ===== 法人一括申込への導線 ===== -->
     <div style="max-width:760px;margin:48px auto 0;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px 30px;text-align:center">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--blue);letter-spacing:.18em;margin-bottom:12px">// FOR BUSINESS</div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.04em;margin-bottom:12px">法人のお客さま</div>
       <h3 style="font-size:20px;font-weight:800;margin-bottom:10px">法人プランのお申し込みについて</h3>
       <p style="font-size:14px;color:var(--text3);line-height:1.9;margin-bottom:20px">
         受講者さまの情報をご入力いただくと、<strong>受講申込確認書（PDF）</strong>をその場で発行し、ご担当者さま宛にお送りします。<br>
@@ -1910,13 +1927,12 @@
     </div>
 
     <div style="height:72px"></div>
-    <div class="seye">// LEARNING FORMAT</div>
     <h2 class="stit">学習の進め方と評価方法</h2>
     <p class="sdesc">動画視聴・資料閲覧のみで完結する講座ではありません。<br>回答・評価・記録が残る仕組みを備えています。</p>
 
     <div class="pgcards" style="margin-bottom:56px">
       <div class="pc">
-        <div class="pcname" style="color:var(--text)">📝 課題への回答</div>
+        <div class="pcname" style="color:var(--text)">課題への回答</div>
         <ul class="pcf" style="margin-top:14px">
           <li>全レッスン（序章を除く）に理解度チェック（4肢択一）を設置</li>
           <li><strong>章末ワーク</strong>：各章4問の記述式課題（150〜200字以上）</li>
@@ -1925,7 +1941,7 @@
         </ul>
       </div>
       <div class="pc">
-        <div class="pcname" style="color:var(--text)">⚖️ 客観的な自動評価</div>
+        <div class="pcname" style="color:var(--text)">客観的な自動評価</div>
         <ul class="pcf" style="margin-top:14px">
           <li>正解データは当社サーバー側にのみ保持しています</li>
           <li>正誤は講座システムが自動判定します</li>
@@ -1937,7 +1953,7 @@
         </ul>
       </div>
       <div class="pc">
-        <div class="pcname" style="color:var(--text)">📄 記録の出力</div>
+        <div class="pcname" style="color:var(--text)">記録の出力</div>
         <ul class="pcf" style="margin-top:14px">
           <li>受講日時・学習時間・回答内容・正誤・修了状況を記録</li>
           <li><strong>受講実績レポートをPDF・CSVで出力できます</strong></li>
@@ -1972,7 +1988,6 @@
          当社が判断・保証できる事柄ではない。ここに書いてよいのは
          「本講座が備えている機能」という検証可能な事実だけ。 -->
     <div id="subsidy">
-      <div class="seye">// FOR SUBSIDY APPLICANTS</div>
       <h2 class="stit">補助金・助成金をご検討の方へ</h2>
       <p class="sdesc" style="margin-bottom:20px">
         申請や実績報告で求められることの多い書類・要件について、<br>
@@ -1985,7 +2000,7 @@
 
       <div class="pgcards" style="margin-bottom:24px">
         <div class="pc">
-          <div class="pcname" style="color:var(--text)">📑 申込時に出せる書類</div>
+          <div class="pcname" style="color:var(--text)">申込時に出せる書類</div>
           <ul class="pcf" style="margin-top:14px">
             <li><span><strong>受講申込確認書（PDF）</strong>を法人一括申込フォームから自動発行します</span></li>
             <li><span>申込番号・受講者名簿・プラン・受講範囲・標準学習時間・金額を記載</span></li>
@@ -1995,7 +2010,7 @@
           </ul>
         </div>
         <div class="pc">
-          <div class="pcname" style="color:var(--text)">📊 実績報告に出せる書類</div>
+          <div class="pcname" style="color:var(--text)">実績報告に出せる書類</div>
           <ul class="pcf" style="margin-top:14px">
             <li><span><strong>受講実績レポート（PDF・CSV）</strong>を受講者ごとに出力できます</span></li>
             <li><span>受講日時・学習時間・回答内容・正誤・修了状況を記載</span></li>
@@ -2004,7 +2019,7 @@
           </ul>
         </div>
         <div class="pc">
-          <div class="pcname" style="color:var(--text)">⏱ 学習時間と評価方法</div>
+          <div class="pcname" style="color:var(--text)">学習時間と評価方法</div>
           <ul class="pcf" style="margin-top:14px">
             <li><span>標準学習時間は<strong>約18時間10分</strong>（全課程・休憩時間を除く）</span></li>
             <li><span>その<strong>積算の内訳を上表で公開</strong>しています</span></li>
@@ -2019,7 +2034,7 @@
            対象可否の判断はしない（このセクション全体の方針）。 -->
       <div class="pgcards" style="margin-top:20px">
         <div class="pc">
-          <div class="pcname" style="color:var(--text)">📝 課題の提出が必要です</div>
+          <div class="pcname" style="color:var(--text)">課題の提出が必要です</div>
           <ul class="pcf" style="margin-top:14px">
             <li><span>各レッスン（序章を除く）に<strong>理解度チェック（4肢択一）</strong>があり、<strong>回答しないと「受講済み」にできません</strong>（1問3回まで。正誤は記録に残ります）</span></li>
             <li><span>修了には<strong>章末ワーク（記述式・各章4問／150字または200字以上）の提出</strong>が必要です</span></li>
@@ -2028,7 +2043,7 @@
           </ul>
         </div>
         <div class="pc">
-          <div class="pcname" style="color:var(--text)">📈 評価結果が表示されます</div>
+          <div class="pcname" style="color:var(--text)">評価結果が表示されます</div>
           <ul class="pcf" style="margin-top:14px">
             <li><span>選択式は<strong>正誤と解説をその場で表示</strong>します（採点は当社サーバー）</span></li>
             <li><span>記述式は必要文字数を満たしているかを<strong>システムが判定</strong>したうえで提出できます</span></li>
@@ -2037,7 +2052,7 @@
           </ul>
         </div>
         <div class="pc">
-          <div class="pcname" style="color:var(--text)">📤 回答と評価結果を提出できます</div>
+          <div class="pcname" style="color:var(--text)">回答と評価結果を提出できます</div>
           <ul class="pcf" style="margin-top:14px">
             <li><span><strong>受講実績レポート</strong>に、設問ごとの<strong>回答内容と正誤</strong>を出力します</span></li>
             <li><span>章末ワークは<strong>回答全文</strong>と提出日時を出力します</span></li>
@@ -2054,7 +2069,7 @@
 
 
 
-    <div class="seye" style="margin-top:72px">// FAQ</div>
+    <div style="margin-top:72px"></div>
     <h2 class="stit" id="faq">よくあるご質問</h2>
     <p class="sdesc">受講のご検討や、社内での稟議・申請にあたってお問い合わせの多い内容をまとめました。</p>
 
@@ -2091,7 +2106,7 @@
       <details class="faq">
         <summary>受講の記録を書類として出力できますか</summary>
         <div class="faqa">
-          <p>できます。受講画面のサイドバー「📊 進捗」タブ →「📄 受講実績レポート」を開くと、<strong>PDF・CSVの2形式</strong>で出力できます。氏名・会社名を入力して出力する形式で、記載内容は次のとおりです。</p>
+          <p>できます。受講画面のサイドバー「進捗」タブ →「受講実績レポート」を開くと、<strong>PDF・CSVの2形式</strong>で出力できます。氏名・会社名を入力して出力する形式で、記載内容は次のとおりです。</p>
           <ul>
             <li>受講者情報（氏名・会社名・メールアドレス・講座名・受講範囲・標準学習時間・受講期間）</li>
             <li>レッスン別の受講履歴（開始日時・完了日時・学習時間）</li>
@@ -2169,22 +2184,22 @@
 <section class="sec" style="padding-top:0">
   <div class="conw">
     <div class="freebox">
-      <div class="fb-eye">// NEXT STEP</div>
+      <div class="fb-eye">次の一歩</div>
       <h3>決めるのは、中身を見てからで構いません。</h3>
       <p class="fb-lead">料金を見て迷われたなら、先に無料のものを使ってみてください。社内で配れるものばかりです。</p>
       <div class="fb-grid">
         <a class="fb-card" href="/checklist.html">
-          <div class="fb-ic">📋</div>
+          <div class="fb-ic"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></div>
           <div class="fb-t">入れてはいけない情報<br>チェックリスト</div>
           <div class="fb-d">A4一枚。印刷して席に貼れます</div>
         </a>
         <a class="fb-card" href="/articles/">
-          <div class="fb-ic">📖</div>
-          <div class="fb-t">記事を読む（全44本）</div>
+          <div class="fb-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></div>
+          <div class="fb-t">記事を読む（全46本）</div>
           <div class="fb-d">業種別・場面別。登録は要りません</div>
         </a>
         <a class="fb-card" href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer">
-          <div class="fb-ic">💬</div>
+          <div class="fb-ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
           <div class="fb-t">LINEで相談する</div>
           <div class="fb-d">平日10:00〜18:00に返します</div>
         </a>
@@ -2197,7 +2212,7 @@
 <!-- ===== 受講進捗ダッシュボード（ログイン時のみ表示） ===== -->
 <section id="progress-dashboard" style="display:none;padding:48px 32px;border-top:1px solid var(--border)">
   <div style="max-width:900px;margin:0 auto">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.18em;margin-bottom:14px">// PROGRESS</div>
+    <div style="font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.04em;margin-bottom:12px">学習の進み具合</div>
     <h2 style="font-family:'Noto Serif JP',serif;font-size:clamp(20px,2.8vw,28px);font-weight:700;margin-bottom:8px">受講進捗</h2>
     <!-- 全体進捗バー -->
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:24px">
@@ -2226,12 +2241,12 @@
     <!-- ヘッダー -->
     <div id="sb-header">
       <div id="sb-logo"><span>AI</span>SecurityLab</div>
-      <button type="button" id="sb-close" onclick="closeSbDrawer()" aria-label="目次を閉じる">✕</button>
+      <button type="button" id="sb-close" onclick="closeSbDrawer()" aria-label="目次を閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <!-- タブ切替 -->
     <div id="sb-tabs">
-      <button class="sb-tab active" onclick="setSbTab('lessons',this)">📖 学習</button>
-      <button class="sb-tab" onclick="setSbTab('progress',this)">📊 進捗</button>
+      <button class="sb-tab active" onclick="setSbTab('lessons',this)">学習</button>
+      <button class="sb-tab" onclick="setSbTab('progress',this)">進捗</button>
     </div>
     <!-- スクロールエリア -->
     <div id="sb-scroll">
@@ -2282,7 +2297,7 @@
 <!-- ===== 法的ページモーダル ===== -->
 <div id="legal-overlay" onclick="if(event.target===this)closeLegalModal()">
   <div id="legal-modal">
-    <button class="legal-close" onclick="closeLegalModal()">✕</button>
+    <button class="legal-close" onclick="closeLegalModal()" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="legal-content" id="legal-content"></div>
   </div>
 </div>
@@ -2303,6 +2318,6 @@
 
 <script src="/assets/ga-events.js" defer></script>
 <script src="/assets/vendor/supabase-js-2.112.3.js"></script>
-<script type="module" src="/assets/app.mjs?v=a22849bf01"></script>
+<script type="module" src="/assets/app.mjs?v=21e769c2bd"></script>
 </body>
 </html>

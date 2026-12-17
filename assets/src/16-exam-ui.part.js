@@ -107,10 +107,10 @@ function renderExam(){
   let html = `
     <div style="position:sticky;top:0;background:var(--bg);padding:16px 0;border-bottom:2px solid var(--purple);z-index:10;margin-bottom:24px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-        <div style="font-weight:700;font-size:18px">🏆 ${escHtml(COURSE.examName)}</div>
+        <div style="font-weight:700;font-size:18px">${escHtml(COURSE.examName)}</div>
         <div style="display:flex;gap:16px;align-items:center">
           <div style="font-weight:600;color:var(--text2)">回答済み <span id="examAnswered">${Object.keys(examState.answers).length}</span> / ${examState.questions.length}</div>
-          <div style="font-weight:700;color:var(--purple)">⏰ <span id="examTimer">${fmtTime(examState.remaining)}</span></div>
+          <div style="font-weight:700;color:var(--purple)">残り <span id="examTimer">${fmtTime(examState.remaining)}</span></div>
           <button onclick="submitExam()" style="background:var(--red-s);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:700;cursor:pointer">提出する</button>
         </div>
       </div>
@@ -133,7 +133,7 @@ function renderExam(){
     html += `</div></div>`;
   });
   html += `<div style="text-align:center;margin:40px 0">
-    <button onclick="submitExam()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:16px 48px;font-size:16px;font-weight:700;cursor:pointer">✅ 試験を提出する</button>
+    <button onclick="submitExam()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:16px 48px;font-size:16px;font-weight:700;cursor:pointer">試験を提出する</button>
   </div>`;
   container.innerHTML = html;
   container.style.display = 'block';
@@ -244,18 +244,18 @@ function renderExamResult(res){
 
   let html = `
     <div style="text-align:center;padding:40px 20px;background:${passed ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)'};border:2px solid ${passed ? 'var(--green)' : 'var(--red)'};border-radius:16px;margin-bottom:32px">
-      <div style="font-size:64px;margin-bottom:16px">${passed ? '🎉' : '😢'}</div>
+      <div style="font-size:56px;margin-bottom:16px;color:${passed ? 'var(--green)' : 'var(--text4)'}">${ic(passed ? 'check' : 'help')}</div>
       <div style="font-size:28px;font-weight:700;margin-bottom:8px;color:${passed ? 'var(--green)' : 'var(--red)'}">${passed ? '合格' : '不合格'}</div>
       <div style="font-size:20px;margin-bottom:16px">${correct} / ${total} 問正解（${pct}%）</div>
       <div style="color:var(--text3);font-size:14px">合格ライン: ${passMark}問以上（80%）${res.attemptNo ? '　／　受験回数: ' + res.attemptNo + '回目' : ''}</div>
       <div style="color:var(--text3);font-size:12px;margin-top:8px">採点は当社サーバーで行っており、受講者による自己採点ではありません。</div>
-      ${passed ? `<div style="margin-top:24px"><button onclick="requestCertificate()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer">📜 修了証を申請する</button></div>` : `<div style="margin-top:24px"><button onclick="retryExam()" style="background:var(--red-s);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer">🔄 受験の画面に戻る（再受験は ${nextExamAt()} ごろから）</button></div>`}
+      ${passed ? `<div style="margin-top:24px"><button onclick="requestCertificate()" style="background:var(--purple-s);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer">修了証を申請する</button></div>` : `<div style="margin-top:24px"><button onclick="retryExam()" style="background:var(--red-s);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer">受験の画面に戻る（再受験は ${nextExamAt()} ごろから）</button></div>`}
     </div>
   `;
 
   if(passed){
     // 合格者にだけ全問の解答と解説を出す。
-    html += `<div style="font-weight:700;font-size:18px;margin-bottom:16px">📋 全問題の解答と解説</div>`;
+    html += `<div style="font-weight:700;font-size:18px;margin-bottom:16px">全問題の解答と解説</div>`;
     // 受験者が見た順（出題順）で並べる
     QS.forEach((q, idx) => {
       const r = resById[q.id];
@@ -267,11 +267,11 @@ function renderExamResult(res){
       const bg = r.isCorrect ? 'rgba(34,197,94,0.05)' : 'rgba(239,68,68,0.05)';
       const bc = r.isCorrect ? 'var(--green)' : 'var(--red)';
       html += `<div style="margin-bottom:16px;padding:16px;background:${bg};border-left:4px solid ${bc};border-radius:8px">
-        <div style="font-size:12px;color:var(--text3);margin-bottom:4px">問題 ${idx+1} [${q.lesson}] ${r.isCorrect ? '✅ 正解' : '❌ 不正解'}</div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:4px">問題 ${idx+1} [${q.lesson}] <b style="color:${r.isCorrect ? 'var(--green)' : 'var(--red)'}">${r.isCorrect ? '正解' : '不正解'}</b></div>
         <div style="font-weight:700;margin-bottom:8px">${q.q}</div>
         <div style="font-size:14px;margin-bottom:4px"><strong>あなたの解答:</strong> ${r.selected !== null && r.selected !== undefined ? optText(r.selected) : '未回答'}</div>
         <div style="font-size:14px;margin-bottom:8px;color:var(--green)"><strong>正解:</strong> ${optText(r.correctIndex)}</div>
-        <div style="font-size:13px;color:var(--text3);line-height:1.6"><strong>解説:</strong> ${escHtml(r.explanation || '')}</div>
+        <div style="font-size:13px;color:var(--text3);line-height:1.6"><strong>解説:</strong> ${escHtml(stripEmoji(r.explanation || ''))}</div>
       </div>`;
     });
   } else {
@@ -281,7 +281,7 @@ function renderExamResult(res){
     // 設問ごとの正誤を返すと、受け直しの差分で正解が割り出せるため、サーバーも章単位でしか返さない。
     const wrongLessons = res.wrongByChapter || {};
     const keys = Object.keys(wrongLessons).sort((a, b) => (a === '序章' ? -1 : b === '序章' ? 1 : a.localeCompare(b, 'ja', {numeric:true})));
-    html += `<div style="font-weight:700;font-size:18px;margin-bottom:12px">📚 復習が必要な章</div>
+    html += `<div style="font-weight:700;font-size:18px;margin-bottom:12px">復習が必要な章</div>
       <p style="color:var(--text3);font-size:14px;line-height:1.8;margin:0 0 16px">
         公平な認定のため、正解と解説、どの設問を間違えたかは表示していません。誤答のあった章を読み直してから、あらためて受験してください。
       </p>`;
@@ -341,7 +341,7 @@ async function submitCertificate(){
       msg.style.display = 'block';
       msg.style.color = 'var(--green)';
       // サーバ応答をそのまま連結していたので、エスケープしてから埋める
-      msg.innerHTML = '✅ 申請を受け付けました。修了証PDFを <strong>' + escHtml(r.email || 'ご登録のメールアドレス') +
+      msg.innerHTML = '申請を受け付けました。修了証PDFを <strong>' + escHtml(r.email || 'ご登録のメールアドレス') +
                       '</strong> 宛にお送りします。<br>証明書番号：' + escHtml(r.certNo || '') ;
     }
     btn.textContent = '申請済み';

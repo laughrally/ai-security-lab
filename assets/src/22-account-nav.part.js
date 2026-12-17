@@ -1,5 +1,5 @@
 /* ===== アカウントのメニュー・ブラウザの「戻る」・レッスンの検索・領収書（2026-12-12 使い勝手の精査） =====
-   - ヘッダーの 👤 から、メールアドレスの確認・パスワードの変更・領収書・ログアウトなどを開く（L4・V4・V5）
+   - ヘッダーの人のアイコンから、メールアドレスの確認・パスワードの変更・領収書・ログアウトなどを開く（L4・V4・V5）
    - 学習画面の移動を履歴に積み、ブラウザの「戻る」で前の画面に戻す。URL は #learn/lesson12 の形（L1・L2）
    - レッスン本文の検索（X4）。用語とレッスン名はその場で、本文は Worker で探す
    - 法人の管理者・運営の入口を目次の先頭に出す（M2・O1） */
@@ -49,14 +49,14 @@ document.addEventListener('keydown', e => {
 /* ---------- アカウントのメニュー ---------- */
 function acctItems(){
   const items = [];
-  if(isCorpManager()) items.push(['corp', '👥 受講者の進捗（管理者用）']);
-  if(typeof isAdminUser === 'function' && isAdminUser()) items.push(['admin', '🛠 運営の画面']);
-  if(isPaidPlan(currentUserPlan || 'free')) items.push(['search', '🔎 レッスンを探す']);
-  else if(!isCorpManager()) items.push(['plans', '💳 料金プランを見る']);
-  items.push(['receipt', '🧾 領収書・請求書']);
-  items.push(['password', '🔑 パスワードを変える']);
-  items.push(['contact', '✉️ メールアドレスの変更・退会・お問い合わせ']);
-  items.push(['guide', '❓ 使い方ガイド']);
+  if(isCorpManager()) items.push(['corp', '受講者の進捗（管理者用）']);
+  if(typeof isAdminUser === 'function' && isAdminUser()) items.push(['admin', '運営の画面']);
+  if(isPaidPlan(currentUserPlan || 'free')) items.push(['search', 'レッスンを探す']);
+  else if(!isCorpManager()) items.push(['plans', '料金プランを見る']);
+  items.push(['receipt', '領収書・請求書']);
+  items.push(['password', 'パスワードを変える']);
+  items.push(['contact', 'メールアドレスの変更・退会・お問い合わせ']);
+  items.push(['guide', '使い方ガイド']);
   items.push(['logout', 'ログアウト']);
   return items;
 }
@@ -131,8 +131,8 @@ function renderSpecialRows(){
   if(!list || !currentUser) return;
   list.querySelector('[data-special]')?.remove();
   const rows = [];
-  if(isCorpManager()) rows.push(`<div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openCorpProgress();closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">👥</span><span class="sb-row-title">受講者の進捗（管理者用）</span></div>`);
-  if(isAdminUser()) rows.push(`<div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openAdminArea();closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">🛠</span><span class="sb-row-title">運営の画面</span></div>`);
+  if(isCorpManager()) rows.push(`<div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openCorpProgress();closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">${ic('users')}</span><span class="sb-row-title">受講者の進捗（管理者用）</span></div>`);
+  if(isAdminUser()) rows.push(`<div class="sb-row sb-row-special" tabindex="0" role="button" onclick="openAdminArea();closeSbDrawer()"><div class="sb-row-dot"></div><span class="sb-row-num">${ic('tool')}</span><span class="sb-row-title">運営の画面</span></div>`);
   if(!rows.length) return;
   const div = document.createElement('div');
   div.setAttribute('data-special', '1');

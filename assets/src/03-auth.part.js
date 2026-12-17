@@ -225,7 +225,7 @@ function updateCertificateUI(){
       const box = document.createElement('div');
       box.id = 'cert-upgrade-notice';
       box.style.cssText = 'background:var(--bg2);border:1.5px solid var(--amber,#f59e0b);border-radius:12px;padding:24px 28px;text-align:center;margin-top:16px;';
-      box.innerHTML = '<div style="font-size:22px;margin-bottom:10px">🎓</div>'
+      box.innerHTML = '<div style="font-size:26px;margin-bottom:10px;color:var(--red)">' + ic('cap') + '</div>'
         + '<div style="font-weight:600;font-size:15px;margin-bottom:8px">修了証は、個人プラン・法人プランで発行できます</div>'
         + '<div style="font-size:13px;color:var(--text3);margin-bottom:18px;line-height:1.7">無料登録では修了証を発行できません。<br>個人プラン（' + yen(COURSE.prices.personal) + '）なら、全' + ALL_LESSONS_LIST.length + 'レッスンと' + escHtml(COURSE.examName) + 'まで受講でき、修了証PDFを発行できます。</div>'
         + '<button type="button" class="form-submit" onclick="showPlans()" style="width:auto;padding:10px 28px">料金プランを見る →</button>';
@@ -402,7 +402,7 @@ async function sendPasswordReset(){
   if(error){
     setAuthMsg('error', '送信に失敗しました。メールアドレスをご確認ください。');
   } else {
-    setAuthMsg('success', '✅ リセットメールを送信しました。メール内のリンクをクリックしてください。');
+    setAuthMsg('success', 'リセットメールを送信しました。メール内のリンクをクリックしてください。');
   }
 }
 
@@ -428,7 +428,7 @@ async function updatePassword(){
       : detail;
     setAuthMsg('error', '更新に失敗しました。' + (hint ? '（' + hint + '）' : 'もう一度お試しください。'));
   } else {
-    setAuthMsg('success', '✅ パスワードを更新しました！');
+    setAuthMsg('success', 'パスワードを更新しました。');
     setTimeout(()=>{ toggleAuthMode('login'); }, 2000);
   }
 }

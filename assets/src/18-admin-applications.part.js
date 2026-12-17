@@ -38,7 +38,7 @@ async function loadCorpApplications(){
     corpAdminMsg('error', '申込一覧を取得できませんでした。' + (e.message ? `（${e.message}）` : ''));
     list.textContent = '';
   }finally{
-    if(btn){ btn.disabled = false; btn.textContent = '🔄 申込一覧を読み込む'; }
+    if(btn){ btn.disabled = false; btn.textContent = '申込一覧を読み込む'; }
   }
 }
 
@@ -108,7 +108,7 @@ document.addEventListener('input', e => { if(e.target && e.target.id === 'corp-s
 async function sendCorpInvoice(appNo, btn){
   const row = (await apiFetch('/api/admin/applications', { method: 'GET' })).rows.find(r => r.app_no === appNo);
   const to = row ? row.contact_email : '';
-  const wait = row?.billing === 'later' ? '⚠️ このお客さまは「あとで請求書を受け取る」を選んでいます。連絡が来ていることを確かめてください。\n\n' : '';
+  const wait = row?.billing === 'later' ? '注意：このお客さまは「あとで請求書を受け取る」を選んでいます。連絡が来ていることを確かめてください。\n\n' : '';
   if(!confirm(`${wait}${appNo} の請求書を確定して送信します。\n\n宛先：${to}\n金額：¥${Number(row?.total_price||0).toLocaleString('ja-JP')}（税込）\n\n送信後は取り消せません。よろしいですか？`)) return;
   if(btn){ btn.disabled = true; btn.textContent = '送信中…'; }
   corpAdminMsg('', '');
