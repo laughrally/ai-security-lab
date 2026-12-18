@@ -1770,3 +1770,26 @@ body.dark nav{background:rgba(20,20,22,.94)}
 
 /* レッスンの題名の副題（「主題——副題」の「——」をやめ、下の行に小さく出す） */
 .ltit .ltsub{display:block;font-size:.6em;font-weight:500;color:var(--text3);margin-top:10px;line-height:1.5;letter-spacing:0}
+
+/* 2026-12-18（2）：テンプレートどおりに見える部品をやめる */
+/* ファーストビュー：数字を箱に入れず、見出しを左・数字を右に。数字は線で区切るだけ */
+.hleft{order:1}
+.hright{order:2;gap:0!important}
+.hsc{background:none!important;border:0!important;border-top:1px solid var(--border)!important;border-radius:0!important;padding:18px 0!important;box-shadow:none!important}
+.hsc:last-child{border-bottom:1px solid var(--border)!important}
+.hsc:hover{transform:none!important;box-shadow:none!important}
+.hscn.cn-r,.hscn.cn-a,.hscn.cn-b{color:var(--text)!important}
+@media(min-width:1025px){.hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+@media(max-width:1024px){.hright{gap:0 20px!important}}
+/* 悩みの一覧：赤い番号をやめる */
+.pbadge,.pb1,.pb2,.pb3,.pb4,.pb5,.pb6{color:var(--text4)!important;font-weight:500!important}
+/* 調査の数字の段落：赤字の強調を重ねない */
+.sbanner strong{color:var(--text)!important}
+/* 料金・学習の進め方・補助金のリスト：赤い矢印の行頭記号をやめる */
+.pcf li::before{content:none!important}
+.pcf li{display:block!important}
+/* 料金：枠の上に浮かぶ丸いバッジと赤い枠をやめる */
+.pc.feat{border-color:var(--text3)!important;box-shadow:none!important}
+.pcbadge{position:static!important;transform:none!important;display:block;background:none!important;color:var(--text2)!important;padding:0!important;border-radius:0!important;font-size:12.5px!important;margin-bottom:6px}
+/* 小見出しの上のラベル：赤をやめる（赤はボタンと見出しの一語だけに） */
+.nowbox .nb-eye,.freebox .fb-eye{color:var(--text3)!important}
