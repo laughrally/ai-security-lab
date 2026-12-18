@@ -237,8 +237,8 @@ function fixLessonNav(tabId){
   const prev = idx > 0 ? order[idx - 1] : null;
   const next = idx >= 0 ? order[idx + 1] : null;
   let html = '';
-  if(prev) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',-1);return false;" class="lnbtn"><span class="lnl">← PREV</span><span class="lnt">${escHtml(tabLabel(prev))}</span></a>`;
-  if(next) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',1);return false;" class="lnbtn" style="text-align:right"><span class="lnl">NEXT →</span><span class="lnt">${escHtml(tabLabel(next))}</span></a>`;
+  if(prev) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',-1);return false;" class="lnbtn"><span class="lnl">← 前のレッスン</span><span class="lnt">${escHtml(tabLabel(prev))}</span></a>`;
+  if(next) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',1);return false;" class="lnbtn" style="text-align:right"><span class="lnl">次のレッスン →</span><span class="lnt">${escHtml(tabLabel(next))}</span></a>`;
   // 無料公開の終わりでは、料金プランの案内を開けるようにする
   else if(!isPaidPlan(currentUserPlan || 'free') && !isCorpManager()) html += `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">無料公開はここまで</span><span class="lnt">L02 以降はご購入後に受講できます →</span></a>`;
   nav.innerHTML = html;

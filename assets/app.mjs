@@ -195,7 +195,7 @@ async function aslFetch(url, opts){
 // 線のアイコン。index.html の先頭にある <symbol id="i-名前"> を使う（2026-12-18。絵文字のアイコンをやめた）
 function ic(name){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
 // 文章の中の絵文字を外す（✓ ✕ ☐ ☑ は記号として残す）。レッスン本文はデータベースから届くので、表示するときに外す
-const EMOJI_RE = /(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{2604}\u{2607}-\u{260F}\u{2612}-\u{26FF}\u{2702}\u{2705}\u{2708}-\u{270D}\u{270F}\u{2712}\u{2728}\u{2733}\u{2734}\u{2744}\u{2747}\u{274C}\u{274E}\u{2753}-\u{2755}\u{2757}\u{2763}\u{2764}\u{2795}-\u{2797}\u{27B0}\u{27BF}\u{2B05}-\u{2B07}\u{2B1B}\u{2B1C}\u{2B50}\u{2B55}\u{23E9}-\u{23FA}\u{231A}\u{231B}])\u{FE0F}?\u{20E3}?[ \u3000]?/gu;
+const EMOJI_RE = /(?:[\u{1F100}-\u{1F2FF}\u{1F300}-\u{1FAFF}\u{2600}-\u{2604}\u{2607}-\u{260F}\u{2612}-\u{26FF}\u{2702}\u{2705}\u{2708}-\u{270D}\u{270F}\u{2712}\u{2728}\u{2733}\u{2734}\u{2744}\u{2747}\u{274C}\u{274E}\u{2753}-\u{2755}\u{2757}\u{2763}\u{2764}\u{2795}-\u{2797}\u{27B0}\u{27BF}\u{2B05}-\u{2B07}\u{2B1B}\u{2B1C}\u{2B50}\u{2B55}\u{23E9}-\u{23FA}\u{231A}\u{231B}])\u{FE0F}?\u{20E3}?[ \u3000]?/gu;
 function stripEmoji(s){ return String(s).replace(EMOJI_RE, ''); }
 function stripEmojiIn(root){
   if(!root) return;
@@ -3525,8 +3525,8 @@ function fixLessonNav(tabId){
   const prev = idx > 0 ? order[idx - 1] : null;
   const next = idx >= 0 ? order[idx + 1] : null;
   let html = '';
-  if(prev) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',-1);return false;" class="lnbtn"><span class="lnl">← PREV</span><span class="lnt">${escHtml(tabLabel(prev))}</span></a>`;
-  if(next) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',1);return false;" class="lnbtn" style="text-align:right"><span class="lnl">NEXT →</span><span class="lnt">${escHtml(tabLabel(next))}</span></a>`;
+  if(prev) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',-1);return false;" class="lnbtn"><span class="lnl">← 前のレッスン</span><span class="lnt">${escHtml(tabLabel(prev))}</span></a>`;
+  if(next) html += `<a href="#lessons" onclick="lessonNavFrom('${tabId}',1);return false;" class="lnbtn" style="text-align:right"><span class="lnl">次のレッスン →</span><span class="lnt">${escHtml(tabLabel(next))}</span></a>`;
   // 無料公開の終わりでは、料金プランの案内を開けるようにする
   else if(!isPaidPlan(currentUserPlan || 'free') && !isCorpManager()) html += `<a href="#lessons" onclick="showPlans();return false;" class="lnbtn" style="text-align:right"><span class="lnl">無料公開はここまで</span><span class="lnt">L02 以降はご購入後に受講できます →</span></a>`;
   nav.innerHTML = html;
