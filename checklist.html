@@ -77,6 +77,14 @@ nav{background:var(--bg);border-bottom:1px solid var(--border);height:60px;displ
           text-decoration:none;padding:16px 18px;border-radius:8px;line-height:1.5}
 .btn-line:hover{background:#05b34c}
 .bnote{font-size:13px;color:var(--text3);margin-top:10px;line-height:1.7}
+.free{display:flex;align-items:center;gap:22px;margin:6px 0 24px}
+.free img{width:200px;height:auto;flex:none;border:1px solid var(--border2);border-radius:4px;
+          box-shadow:0 6px 18px rgba(28,28,30,.10);background:#fff}
+.free-t{font-size:14px;font-weight:700;color:var(--text2);line-height:1.6}
+.free-b{font-family:'Noto Serif JP',serif;font-size:clamp(26px,5.6vw,34px);font-weight:900;line-height:1.3;margin:4px 0 6px}
+.free-s{font-size:13px;color:var(--text3);line-height:1.7}
+.cases .lead{margin-bottom:6px}
+.ph{display:inline-block}
 
 .cases{border-top:1px solid var(--border);padding:36px 0 8px}
 .cases h2,.end h2{text-wrap:balance;font-family:'Noto Serif JP',serif;font-size:clamp(19px,3.6vw,23px);font-weight:900;line-height:1.5;margin-bottom:18px}
@@ -103,8 +111,10 @@ nav{background:var(--bg);border-bottom:1px solid var(--border);height:60px;displ
   .fv{padding:36px 0 34px}
   .lead{font-size:15px}
   .fv h1{font-size:22px}
+  .free{gap:16px}
+  .free img{width:132px}
 }
-@media(max-width:359px){.fv h1{font-size:19px}.nright a[href*="login"]{display:none}}
+@media(max-width:359px){.fv h1{font-size:19px}.free img{width:108px}.free-b{font-size:24px}.nright a[href*="login"]{display:none}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-38D23PV2DV"></script>
 <script>
@@ -131,13 +141,21 @@ nav{background:var(--bg);border-bottom:1px solid var(--border);height:60px;displ
   <section class="fv">
     <p class="kick">従業員向け 生成AIセキュリティ講座</p>
     <h1><span class="ph">禁止していた大企業でも、</span><span class="ph">生成AIへの入力は起きています</span></h1>
-    <p class="lead">社員が個人のChatGPT等に、顧客情報や社内情報を入れてしまう。会社が把握していない利用こそ、事故の入口になります。</p>
-    <a class="btn-line" href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer" data-line="fv">チェックリストの受け取りはこちらから（公式LINE）</a>
-    <p class="bnote">入れてはいけない情報チェックリスト（A4一枚）をLINEで無料配布中です。</p>
+    <div class="free">
+      <img src="/assets/checklist-preview.webp" width="480" height="610" alt="入れてはいけない情報チェックリストの見本（中身は公式LINEでお送りします）">
+      <div>
+        <div class="free-t"><span class="ph">入れてはいけない情報</span><br>チェックリスト</div>
+        <div class="free-b">A4一枚・無料</div>
+        <div class="free-s"><span class="ph">印刷して、</span><span class="ph">そのまま社内で配れます</span></div>
+      </div>
+    </div>
+    <a class="btn-line" href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer" data-line="fv">LINEで無料で受け取る</a>
+    <p class="bnote"><span class="ph">公式LINEを友だち追加したあと、</span><span class="ph">ボタン1つで受け取れます。</span></p>
   </section>
 
   <section class="cases" id="cases">
     <h2>2026年に公表された2件</h2>
+    <p class="lead">社員が個人のChatGPT等に、顧客情報や社内情報を入れてしまう。会社が把握していない利用こそ、事故の入口になります。</p>
     <div class="case">
       <div class="case-n">約33万4千人分</div>
       <div class="case-w">パナソニックグループ（2026年10月公表）</div>
@@ -155,7 +173,8 @@ nav{background:var(--bg);border-bottom:1px solid var(--border);height:60px;displ
   <section class="end">
     <h2>うちの社員は、何を入れてはいけないか分かっていますか</h2>
     <p>入れてはいけない情報と、迷ったときの判断、入れてしまったときの初動をA4一枚にまとめました。印刷してそのまま配れます。</p>
-    <a class="btn-line" href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer" data-line="end">チェックリストの受け取りはこちらから（公式LINE）</a>
+    <a class="btn-line" href="https://lin.ee/Zw4aNjn" target="_blank" rel="noopener noreferrer" data-line="end">LINEで無料で受け取る</a>
+    <p class="bnote"><span class="ph">公式LINEを友だち追加したあと、</span><span class="ph">ボタン1つで受け取れます。</span></p>
     <p class="more"><a href="https://ai-security-lab.com/#pricing" data-cta="plans">従業員向け講座の内容と料金を見る</a></p>
   </section>
 </main>
