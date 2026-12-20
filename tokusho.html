@@ -15,12 +15,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
-    --bg: #141416;
-    --surface: #1b1b1e;
-    --border: #313136;
-    --accent: #93b4dc;
-    --text: #d0cec8;
-    --muted: #a6a49e;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --head: #f7f6f3;
+    --border: #e4e1da;
+    --accent: #a51d1d;
+    --text: #1c1c1e;
+    --muted: #54545a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141416; --surface:#141416; --head:#1b1b1e; --border:#313136; --accent:#ec8c83; --text:#ecebe7; --muted:#a6a49e; }
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -37,9 +41,11 @@
     gap: 8px;
   }
   .logo {
-    font-size: 18px;
+    font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
   }
   .logo span { color: var(--accent); }
   .back {
@@ -61,8 +67,7 @@
   h1 {
     font-size: 28px;
     font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: -0.02em;
+    margin-bottom: 32px;
   }
   .subtitle {
     color: var(--muted);
@@ -73,9 +78,7 @@
     width: 100%;
     border-collapse: collapse;
     background: var(--surface);
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border);
+    border-top: 1px solid var(--border);
   }
   tr {
     border-bottom: 1px solid var(--border);
@@ -90,7 +93,7 @@
     white-space: nowrap;
     vertical-align: top;
     width: 180px;
-    background: rgba(14, 165, 233, 0.04);
+    background: var(--head);
   }
   td {
     padding: 20px 24px;
@@ -114,7 +117,6 @@
     header { padding: 16px 20px; }
     main { margin: 40px auto; }
     h1 { font-size: 22px; }
-    table { border-radius: 8px; }
     th {
       display: block;
       width: 100%;
@@ -139,12 +141,11 @@
 </head>
 <body>
 <header>
-  <div class="logo"><span>AI</span>SecurityLab</div>
-  <a href="https://ai-security-lab.com/" class="back">← サイトに戻る</a>
+  <a href="https://ai-security-lab.com/" class="logo">AI<span>Security</span>Lab</a>
+  <a href="https://ai-security-lab.com/" class="back">トップページへ</a>
 </header>
 <main>
   <h1>特定商取引法に基づく表記</h1>
-  <p class="subtitle">Act on Specified Commercial Transactions</p>
   <table>
     <tr>
       <th>販売業者</th>

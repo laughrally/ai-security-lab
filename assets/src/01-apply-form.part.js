@@ -81,7 +81,7 @@ async function submitForm(){
     setFormMsg('error', e.message || '送信に失敗しました。時間をおいて再度お試しください。');
   } finally {
     // 決済画面へ移る場合以外は、ボタンを押せる状態に戻す
-    if(btn.textContent === '処理中...'){ btn.disabled = false; btn.textContent = '決済画面へ進む →'; toggleSubmitBtn(); }
+    if(btn.textContent === '処理中...'){ btn.disabled = false; btn.textContent = '決済画面へ進む'; toggleSubmitBtn(); }
   }
 }
 
